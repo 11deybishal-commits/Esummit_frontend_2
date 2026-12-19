@@ -3,16 +3,25 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useScrollReveal } from "@/features/home/hooks/useScrollReveal";
+import { GlanceHeadingWordmark } from "./BlueprintHeadings";
 import type { ShutterState } from "./HomeHero";
 import styles from "./ToolboxSection.module.css";
 
 type ToolboxId = "about" | "events" | "workshops" | "speakers";
+
+interface ToolboxSecondaryOption {
+  label: string;
+  href: string;
+}
 
 interface ToolboxItem {
   id: ToolboxId;
   title: string;
   description: string;
   href: string;
+  ctaLabel: string;
+  secondaryLinks: ToolboxSecondaryOption[];
   side: "left" | "right";
   faceAsset: string;
   faceClassName: string;
@@ -33,12 +42,19 @@ export function ToolboxSection({
   const [hoveredId, setHoveredId] = useState<ToolboxId | null>(null);
   const [openId, setOpenId] = useState<ToolboxId | null>(null);
 
+  useScrollReveal(sectionRef);
+
   const items: ToolboxItem[] = [
     {
       id: "about",
       title: "ABOUT ESUMMIT",
       description: "Get to know more about ESummit!",
       href: "/about",
+      ctaLabel: "ABOUT",
+      secondaryLinks: [
+        { label: "Sponsors", href: "/sponsors" },
+        { label: "Contact", href: "/contact" },
+      ],
       side: "left",
       faceAsset: "/images/homepage/toolbox/face-about.svg",
       faceClassName: styles.faceAbout,
@@ -48,6 +64,11 @@ export function ToolboxSection({
       title: "EVENTS",
       description: `Here are the ${eventCount} amazing Events in ESummit’27`,
       href: "/events",
+      ctaLabel: "ALL EVENTS",
+      secondaryLinks: [
+        { label: "Hackathon", href: "/events/hackathon" },
+        { label: "Pitchers", href: "/events/pitchers" },
+      ],
       side: "right",
       faceAsset: "/images/homepage/toolbox/face-events.svg",
       faceClassName: styles.faceEvents,
@@ -57,6 +78,8 @@ export function ToolboxSection({
       title: "WORKSHOPS",
       description: "Get to know about various workshops conducted in ESummit’27",
       href: "/events/workshops",
+      ctaLabel: "WORKSHOPS",
+      secondaryLinks: [{ label: "All Events", href: "/events" }],
       side: "left",
       faceAsset: "/images/homepage/toolbox/face-workshops.svg",
       faceClassName: styles.faceWorkshops,
@@ -66,44 +89,13 @@ export function ToolboxSection({
       title: "SPEAKERS",
       description: "Have a look at our Guest speakers for ESummit’27!",
       href: "/speakers",
+      ctaLabel: "SPEAKERS",
+      secondaryLinks: [{ label: "Gallery", href: "/gallery" }],
       side: "right",
       faceAsset: "/images/homepage/toolbox/face-speakers.svg",
       faceClassName: styles.faceSpeakers,
     },
   ];
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-
-    function updateScrollMotion() {
-      frame = 0;
-      if (!section) return;
-      if (motionQuery.matches) {
-        section.style.setProperty("--toolbox-bg-y", "0px");
-        return;
-      }
-      const scrollY = Math.max(0, window.scrollY);
-      section.style.setProperty("--toolbox-bg-y", `${Math.min(scrollY * 0.08, 90).toFixed(2)}px`);
-    }
-
-    function handleScroll() {
-      if (!frame) frame = requestAnimationFrame(updateScrollMotion);
-    }
-
-    updateScrollMotion();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    motionQuery.addEventListener("change", updateScrollMotion);
-
-    return () => {
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", handleScroll);
-      motionQuery.removeEventListener("change", updateScrollMotion);
-    };
-  }, []);
 
   useEffect(() => {
     if (!openId) return;
@@ -124,13 +116,11 @@ export function ToolboxSection({
     <section
       ref={sectionRef}
       className={styles.section}
-      aria-label="Explore E-Summit sections"
+      aria-labelledby="toolbox-heading"
       aria-hidden={shutterState !== "open"}
       inert={shutterState !== "open"}
       data-spotlight={spotlightId !== null}
     >
-      <div className={styles.diamondBackdrop} aria-hidden="true" />
-      <div className={styles.topBlend} aria-hidden="true" />
 
       <button
         type="button"
@@ -142,6 +132,13 @@ export function ToolboxSection({
       />
 
       <div className={styles.stage}>
+        <header className={styles.header} data-reveal="">
+          <h2 id="toolbox-heading" className={styles.heading}>
+            <span className="sr-only">Everything at a Glance</span>
+            <GlanceHeadingWordmark />
+          </h2>
+        </header>
+
         <div className={styles.grid}>
           <div
             className={styles.centerGearWrap}
@@ -159,7 +156,7 @@ export function ToolboxSection({
             />
           </div>
 
-          {items.map((item) => {
+          {items.map((item, index) => {
             const isOpen = openId === item.id;
             const isHovered = hoveredId === item.id;
             const isFocused = !openId && isHovered;
@@ -171,6 +168,8 @@ export function ToolboxSection({
               <div
                 key={item.id}
                 className={styles.card}
+                data-reveal=""
+                data-stagger={index % 2 === 1 ? "right" : "left"}
                 data-focused={isFocused}
                 data-dimmed={isDimmed}
                 data-open={isOpen}
@@ -203,8 +202,11 @@ export function ToolboxSection({
 
                 <div className={styles.openAssembly}>
                   <div
-                    className={isMirrored ? styles.mirrorLayer : undefined}
-                    style={!isMirrored ? { position: "absolute", inset: 0, pointerEvents: "none" } : undefined}
+                    className={
+                      isMirrored
+                        ? `${styles.backAssembly} ${styles.mirrorLayer}`
+                        : styles.backAssembly
+                    }
                     aria-hidden="true"
                   >
                     <div className={styles.interiorLayer}>
@@ -220,18 +222,6 @@ export function ToolboxSection({
 
                     <div className={styles.lidClip}>
                       <div className={styles.lidArtwork}>
-                        <Image
-                          src="/images/homepage/toolbox/toolbox-closed.png"
-                          alt=""
-                          width={1200}
-                          height={675}
-                          className={styles.fillCover}
-                        />
-                      </div>
-                    </div>
-
-                    <div className={styles.baseClip}>
-                      <div className={styles.baseArtwork}>
                         <Image
                           src="/images/homepage/toolbox/toolbox-closed.png"
                           alt=""
@@ -263,13 +253,46 @@ export function ToolboxSection({
                     </div>
                     <h2 className={styles.panelTitle}>{item.title}</h2>
                     <p className={styles.panelDescription}>{item.description}</p>
-                    <Link
-                      href={item.href}
-                      className={styles.viewButton}
-                      tabIndex={isOpen ? 0 : -1}
-                    >
-                      VIEW
-                    </Link>
+                    <div className={styles.panelActions}>
+                      <Link
+                        href={item.href}
+                        className={styles.viewButton}
+                        tabIndex={isOpen ? 0 : -1}
+                      >
+                        {item.ctaLabel}
+                      </Link>
+                      {item.secondaryLinks.map((option) => (
+                        <Link
+                          key={option.href}
+                          href={option.href}
+                          className={styles.secondaryLink}
+                          tabIndex={isOpen ? 0 : -1}
+                        >
+                          {option.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div
+                    className={
+                      isMirrored
+                        ? `${styles.frontAssembly} ${styles.mirrorLayer}`
+                        : styles.frontAssembly
+                    }
+                    aria-hidden="true"
+                  >
+                    <div className={styles.baseClip}>
+                      <div className={styles.baseArtwork}>
+                        <Image
+                          src="/images/homepage/toolbox/toolbox-closed.png"
+                          alt=""
+                          width={1200}
+                          height={675}
+                          className={styles.fillCover}
+                        />
+                      </div>
+                    </div>
                   </div>
                 </div>
 

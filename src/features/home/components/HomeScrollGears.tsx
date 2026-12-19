@@ -24,11 +24,13 @@ export function HomeScrollGears({ shutterState, dimmed = false }: HomeScrollGear
       frame = 0;
       if (!cluster) return;
       if (motionQuery.matches) {
-        cluster.style.setProperty("--wheel-scroll-deg", "0deg");
+        cluster.style.setProperty("--large-wheel-deg", "0deg");
+        cluster.style.setProperty("--gold-wheel-deg", "0deg");
         return;
       }
       const scrollY = Math.max(0, window.scrollY);
-      cluster.style.setProperty("--wheel-scroll-deg", `${(scrollY * 0.22).toFixed(2)}deg`);
+      cluster.style.setProperty("--large-wheel-deg", `${(scrollY * 0.025).toFixed(2)}deg`);
+      cluster.style.setProperty("--gold-wheel-deg", `${(-scrollY * 0.075).toFixed(2)}deg`);
     }
 
     function handleScroll() {

@@ -25,13 +25,13 @@
 
 .goldGear {
   position: absolute;
-  top: 25%;
-  left: 28%;
+  top: 22%;
+  left: 26%;
   z-index: 5;
-  width: 24%;
+  width: 25%;
   aspect-ratio: 1;
   opacity: 0.75;
-  transform: scaleY(-1) rotate(calc(var(--wheel-scroll-deg, 0deg) * -2.2));
+  transform: scaleY(-1) rotate(var(--gold-wheel-deg, 0deg));
   will-change: transform;
   pointer-events: none;
   user-select: none;
@@ -45,7 +45,7 @@
   width: 100%;
   aspect-ratio: 1;
   opacity: 0.4;
-  transform: rotate(calc(116.54deg + var(--wheel-scroll-deg, 0deg)));
+  transform: rotate(calc(116.54deg + var(--large-wheel-deg, 0deg)));
   will-change: transform;
   pointer-events: none;
   user-select: none;
@@ -59,9 +59,9 @@
   pointer-events: none;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .gearsCluster {
-    width: clamp(34rem, min(66vw, 102svh), 72rem);
+    width: clamp(23rem, min(42vw, 68svh), 44rem);
   }
 
   .goldGear {

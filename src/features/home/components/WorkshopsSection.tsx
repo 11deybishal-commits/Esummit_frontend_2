@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useScrollReveal } from "@/features/home/hooks/useScrollReveal";
+import { WorkshopsHeadingWordmark } from "./BlueprintHeadings";
 import type { ShutterState } from "./HomeHero";
 import styles from "./WorkshopsSection.module.css";
 
@@ -59,10 +61,13 @@ interface WorkshopsSectionProps {
 }
 
 export function WorkshopsSection({ shutterState = "open" }: WorkshopsSectionProps) {
+  const sectionRef = useRef<HTMLElement>(null);
   const router = useRouter();
   const [unpackingId, setUnpackingId] = useState<string | null>(null);
   const [washActive, setWashActive] = useState(false);
   const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  useScrollReveal(sectionRef);
 
   useEffect(() => {
     router.prefetch("/events/workshops");
@@ -104,6 +109,7 @@ export function WorkshopsSection({ shutterState = "open" }: WorkshopsSectionProp
 
   return (
     <section
+      ref={sectionRef}
       id="workshops"
       className={styles.section}
       aria-labelledby="workshops-heading"
@@ -114,9 +120,10 @@ export function WorkshopsSection({ shutterState = "open" }: WorkshopsSectionProp
       <div className={styles.portalWash} data-active={washActive} aria-hidden="true" />
 
       <div className={styles.container}>
-        <header className={styles.header}>
+        <header className={styles.header} data-reveal="">
           <h2 id="workshops-heading" className={styles.heading}>
-            Workshops
+            <span className="sr-only">Workshops</span>
+            <WorkshopsHeadingWordmark />
           </h2>
         </header>
 
@@ -128,6 +135,7 @@ export function WorkshopsSection({ shutterState = "open" }: WorkshopsSectionProp
               <article
                 key={shipment.number}
                 className={styles.shipmentRow}
+                data-reveal=""
                 data-active={isUnpacking}
               >
                 <div className={styles.hoistRail} aria-hidden="true">

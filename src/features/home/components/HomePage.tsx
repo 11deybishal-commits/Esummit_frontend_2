@@ -103,6 +103,11 @@ export default function HomePage({ eventCount = 8 }: HomePageProps) {
     <>
       <CursorGlow />
       <audio ref={shutterAudio} src="/audio/garage-opening.mp3" preload="auto" aria-hidden="true" />
+      <div
+        className={styles.pageDiamondBackdrop}
+        data-spotlight={isToolboxSpotlight}
+        aria-hidden="true"
+      />
       <HomeScrollGears shutterState={shutterState} dimmed={isToolboxSpotlight} />
       <HomeHero shutterState={shutterState} headingRef={homeHeading} />
       <ToolboxSection
