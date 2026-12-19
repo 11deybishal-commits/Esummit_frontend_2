@@ -67,6 +67,11 @@
   text-transform: uppercase;
 }
 
+.registerTitle {
+  font-size: clamp(1.9rem, 4.5vw, 3.1rem);
+  white-space: nowrap;
+}
+
 .divider {
   width: 100%;
   margin: clamp(0.65rem, 1.8vw, 1rem) 0 clamp(1.75rem, 4.5vw, 2.75rem);
