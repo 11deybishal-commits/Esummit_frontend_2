@@ -8,7 +8,7 @@
   padding: clamp(2.5rem, 6vh, 5rem) clamp(1.25rem, 4vw, 2.5rem);
   overflow: hidden;
   background:
-    url("/images/login/login-bg.jpg") center / cover no-repeat,
+    url("/images/login/login-bg.webp") center / cover no-repeat,
     linear-gradient(180deg, #423f38 0%, #41403b 45.19%, #3a3630 100%);
 }
 
