@@ -86,39 +86,21 @@
 
 .gearBloom {
   position: absolute;
-  inset: -16%;
+  inset: -55%;
   opacity: 0;
   background: radial-gradient(
-    ellipse 62% 46% at 50% 12%,
-    rgba(255, 178, 36, 0.56) 0%,
-    rgba(255, 163, 5, 0.2) 45%,
-    transparent 76%
+    circle at center,
+    rgba(255, 196, 110, 0.25) 0%,
+    rgba(246, 151, 46, 0.11) 36%,
+    transparent 70%
   );
-  transform: rotate(0deg);
-  transition:
-    opacity 260ms ease-out,
-    transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: blur(18px);
+  transition: opacity 320ms ease-out;
   pointer-events: none;
 }
 
-.centerGearWrap[data-hovered="about"] .gearBloom {
+.centerGearWrap[data-hovered] .gearBloom {
   opacity: 1;
-  transform: rotate(-52.03deg);
-}
-
-.centerGearWrap[data-hovered="events"] .gearBloom {
-  opacity: 1;
-  transform: rotate(52.03deg);
-}
-
-.centerGearWrap[data-hovered="workshops"] .gearBloom {
-  opacity: 1;
-  transform: rotate(-127.97deg);
-}
-
-.centerGearWrap[data-hovered="speakers"] .gearBloom {
-  opacity: 1;
-  transform: rotate(127.97deg);
 }
 
 .centerGearImg {
@@ -181,7 +163,7 @@
 .card[data-focused="true"] {
   z-index: 25;
   transform: translateY(-6px) scale(1.025);
-  filter: drop-shadow(0 0 26px rgba(255, 166, 5, 0.42));
+  filter: drop-shadow(0 0 20px rgba(255, 188, 103, 0.18));
   transition-delay: 0ms;
   transition-duration: 260ms;
 }
@@ -196,15 +178,16 @@
 
 .hoverHalo {
   position: absolute;
-  inset: 6% 4% 4%;
+  inset: -8% -6% -12%;
   z-index: 0;
-  border-radius: 1.5rem;
+  border-radius: 50%;
   background: radial-gradient(
     ellipse at center,
-    rgba(255, 179, 56, 0.32) 0%,
-    rgba(241, 69, 0, 0.14) 55%,
-    transparent 76%
+    rgba(255, 195, 115, 0.2) 0%,
+    rgba(241, 118, 36, 0.08) 48%,
+    transparent 74%
   );
+  filter: blur(18px);
   opacity: 0;
   transition: opacity 260ms ease-out;
   pointer-events: none;
