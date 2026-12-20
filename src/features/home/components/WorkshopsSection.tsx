@@ -117,6 +117,9 @@ export function WorkshopsSection({ shutterState = "open" }: WorkshopsSectionProp
       inert={shutterState !== "open"}
     >
       <div className={styles.backdrop} aria-hidden="true" />
+      <div className={styles.bayMarker} aria-hidden="true">
+        <span>CARGO BAY / 02</span>
+      </div>
       <Image
         src="/images/events/crane-hook.png"
         alt=""

@@ -121,6 +121,9 @@ export function ToolboxSection({
       inert={shutterState !== "open"}
       data-spotlight={spotlightId !== null}
     >
+      <div className={styles.bayMarker} aria-hidden="true">
+        <span>SERVICE BAY / 01</span>
+      </div>
       <Image
         src="/images/homepage/garage-air-hose.svg"
         alt=""

@@ -4,8 +4,34 @@
   overflow-x: clip;
   overflow-y: visible;
   background: radial-gradient(ellipse 27% 25% at 91% 27%, rgb(222 130 57 / 0.08), transparent 78%);
-  padding: clamp(9rem, 22svh, 16rem) clamp(1.25rem, 4.86vw, 5.25rem) clamp(9rem, 20svh, 15rem);
+  padding: clamp(5rem, 9svh, 7rem) clamp(1.25rem, 4.86vw, 5.25rem) clamp(5rem, 9svh, 7rem);
   color: #ffffff;
+}
+
+.bayMarker {
+  position: absolute;
+  top: 24px;
+  right: clamp(1.25rem, 4.86vw, 5.25rem);
+  left: clamp(1.25rem, 4.86vw, 5.25rem);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #766c5a 12%, #766c5a 88%, transparent);
+  opacity: 0.76;
+  pointer-events: none;
+}
+
+.bayMarker span {
+  position: absolute;
+  top: -11px;
+  right: 4%;
+  padding: 4px 12px;
+  border: 1px solid #766c5a;
+  background: #151716;
+  color: #c9b895;
+  font-family: var(--font-anybody), sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
 }
 
 .airStation {
@@ -48,7 +74,7 @@
 }
 
 .header {
-  margin-bottom: clamp(3.5rem, 8svh, 6rem);
+  margin-bottom: clamp(2.5rem, 5svh, 4rem);
   opacity: 0;
   transform: translateY(28px);
   transition:
@@ -537,6 +563,10 @@
   .section {
     padding-left: clamp(1.25rem, 6vw, 6.5rem);
     padding-right: clamp(7rem, 26vw, 27rem);
+  }
+
+  .bayMarker {
+    right: clamp(7rem, 26vw, 27rem);
   }
 
   .stage {
