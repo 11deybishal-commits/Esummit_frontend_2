@@ -4,6 +4,7 @@ export const publicNavigation = [
   { label: "Events", href: "/events" },
   { label: "Sponsors", href: "/sponsors" },
   { label: "Speakers", href: "/speakers" },
+  { label: "Team", href: "/team" },
   { label: "Contact", href: "/contact" },
   { label: "Gallery", href: "/gallery" },
 ] as const;
