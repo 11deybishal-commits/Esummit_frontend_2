@@ -33,7 +33,7 @@ export function SpeakerDetails({
       <HangingTie />
 
       <div className={styles.detailWrap}>
-        <Link href="/speakers/all" className={styles.showAllLink}>
+        <Link href="/speakers" className={styles.showAllLink}>
           ← All speakers
         </Link>
 

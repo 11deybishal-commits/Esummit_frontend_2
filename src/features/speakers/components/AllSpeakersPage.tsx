@@ -2,7 +2,6 @@ import { Roboto_Slab } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import type { Speaker } from "../data/speakers";
-import { HangingTie } from "./HangingTie";
 import styles from "./SpeakersPage.module.css";
 
 const robotoSlab = Roboto_Slab({
@@ -20,13 +19,8 @@ export function AllSpeakersPage({ speakers }: { speakers: Speaker[] }) {
       <div className={styles.pageDiamondBackdrop} aria-hidden="true" />
       <div className={styles.backdropVignette} aria-hidden="true" />
 
-      <HangingTie />
-
       <div className={styles.allSection}>
         <div className={styles.allHeader}>
-          <Link href="/speakers" className={styles.showAllLink}>
-            ← Back
-          </Link>
           <h1 id="all-speakers-heading" className={styles.allTitle}>
             ALL SPEAKERS
           </h1>
