@@ -25,6 +25,87 @@
   pointer-events: none;
 }
 
+.garageScene {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 900ms ease 1050ms;
+}
+
+.hero[data-state="opening"] .garageScene,
+.hero[data-state="open"] .garageScene {
+  opacity: 1;
+}
+
+.toolWall {
+  position: absolute;
+  z-index: 1;
+  top: clamp(155px, 20svh, 230px);
+  right: clamp(205px, 17vw, 360px);
+  width: clamp(340px, 29vw, 510px);
+  height: auto;
+  opacity: 0.94;
+  filter: brightness(1.08) drop-shadow(0 24px 26px rgb(0 0 0 / 0.72));
+  transform: rotate(-1.5deg);
+}
+
+.workLamp {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: clamp(340px, 31vw, 610px);
+  width: 140px;
+  height: 55svh;
+}
+
+.lampCord {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: clamp(150px, 20svh, 215px);
+  background: linear-gradient(90deg, #090b0c, #696159 45%, #161719);
+  box-shadow: 2px 0 6px rgb(0 0 0 / 0.65);
+}
+
+.lampShade {
+  position: absolute;
+  top: clamp(142px, 19svh, 207px);
+  left: 10px;
+  width: 120px;
+  height: 59px;
+  background: linear-gradient(135deg, #3e3d38, #111718 45%, #655b4b 80%, #1b1d1d);
+  clip-path: polygon(37% 0, 63% 0, 100% 78%, 100% 91%, 0 91%, 0 78%);
+  filter: drop-shadow(0 8px 9px rgb(0 0 0 / 0.75));
+}
+
+.lampShade::after {
+  position: absolute;
+  right: 5px;
+  bottom: 4px;
+  left: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e7c58d;
+  box-shadow: 0 0 12px 3px rgb(255 206 113 / 0.5);
+  content: "";
+}
+
+.lampBeam {
+  position: absolute;
+  top: clamp(194px, calc(19svh + 52px), 259px);
+  left: -116px;
+  width: 370px;
+  height: 340px;
+  background: radial-gradient(ellipse at 50% 0, rgb(255 193 98 / 0.18), rgb(255 193 98 / 0.055) 45%, transparent 74%);
+  clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%);
+  mix-blend-mode: screen;
+}
+
 @keyframes heroBgDrift {
   0% {
     background-position: 0% 0%, 100% 100%, 50% 0%;
@@ -544,6 +625,12 @@
   }
 }
 
+@media (max-width: 1100px) {
+  .garageScene {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .heroMain,
   .heroWordmark,
@@ -555,5 +642,9 @@
   .heroBackdrop {
     animation: none;
     transform: none;
+  }
+
+  .garageScene {
+    transition: none;
   }
 }

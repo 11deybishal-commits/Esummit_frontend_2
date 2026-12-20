@@ -57,6 +57,20 @@ export function HomeHero({ shutterState = "open", headingRef }: HomeHeroProps) {
       inert={shutterState !== "open"}
     >
       <div className={styles.heroBackdrop} aria-hidden="true" />
+      <div className={styles.garageScene} aria-hidden="true">
+        <div className={styles.workLamp}>
+          <span className={styles.lampCord} />
+          <span className={styles.lampShade} />
+          <span className={styles.lampBeam} />
+        </div>
+        <Image
+          src="/images/homepage/garage-tool-wall.svg"
+          alt=""
+          width={560}
+          height={600}
+          className={styles.toolWall}
+        />
+      </div>
       <div id="hero-content" className={styles.heroMain}>
         <div className={styles.heroColumn}>
           <h1 id="home-heading" ref={headingRef} tabIndex={-1} className="sr-only">

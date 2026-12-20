@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 600" fill="none">
+  <defs>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#776858"/><stop offset=".15" stop-color="#2c2927"/>
+      <stop offset=".55" stop-color="#71675d"/><stop offset="1" stop-color="#171819"/>
+    </linearGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#292927"/><stop offset=".5" stop-color="#151a1b"/><stop offset="1" stop-color="#26221e"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d1c4ab"/><stop offset=".22" stop-color="#746f67"/><stop offset=".55" stop-color="#b3aa99"/><stop offset="1" stop-color="#3b3c3a"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f1c574"/><stop offset=".5" stop-color="#9a6224"/><stop offset="1" stop-color="#e7ac4b"/>
+    </linearGradient>
+    <pattern id="holes" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="2.2" fill="#080d0d" stroke="#4a4740" stroke-width=".7"/>
+    </pattern>
+    <pattern id="warning" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="skewX(-28)">
+      <rect width="20" height="20" fill="#b98731"/><rect width="10" height="20" fill="#17191a"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="15" stdDeviation="13" flood-color="#000" flood-opacity=".68"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <rect x="25" y="26" width="510" height="548" rx="12" fill="url(#frame)" stroke="#9a8972" stroke-width="2"/>
+    <rect x="39" y="41" width="482" height="517" rx="5" fill="url(#board)" stroke="#080b0b" stroke-width="3"/>
+    <rect x="43" y="101" width="474" height="448" fill="url(#holes)" opacity=".68"/>
+    <rect x="41" y="41" width="478" height="56" fill="#101416"/>
+    <path d="M42 97h476" stroke="#8e7657" stroke-width="2"/>
+    <rect x="54" y="54" width="106" height="27" rx="3" fill="#d4a34f"/>
+    <text x="107" y="73" text-anchor="middle" fill="#171512" font-family="Arial,sans-serif" font-size="13" font-weight="900" letter-spacing="2">BAY 01</text>
+    <text x="184" y="73" fill="#c9c0ae" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="3">TOOLS / SERVICE</text>
+    <rect x="48" y="104" width="464" height="6" fill="url(#warning)" opacity=".9"/>
+
+    <path d="M78 174h404" stroke="#9c9484" stroke-width="9" stroke-linecap="round"/>
+    <path d="M82 183h396" stroke="#080a0b" stroke-width="3"/>
+    <circle cx="80" cy="175" r="5" fill="#bdb09a" stroke="#232421" stroke-width="2"/>
+    <circle cx="480" cy="175" r="5" fill="#bdb09a" stroke="#232421" stroke-width="2"/>
+
+    <!-- Open-end spanner -->
+    <path d="M152 175v34l-16 37-4 95c-1 12 7 20 19 20s20-8 19-20l-4-95-16-37" fill="url(#steel)" stroke="#242422" stroke-width="4"/>
+    <path d="M139 231l-10-20-3-21 13 9 9-9 9 9 13-9-3 21-10 20" fill="url(#steel)" stroke="#242422" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="151" cy="336" r="9" fill="#1c2120" stroke="#d2c3a4" stroke-width="3"/>
+    <path d="M146 255v62" stroke="#e1d0ad" stroke-width="2" opacity=".5"/>
+
+    <!-- Hammer and handle -->
+    <path d="M276 188v177" stroke="#131414" stroke-width="27" stroke-linecap="round"/>
+    <path d="M276 188v177" stroke="#a97838" stroke-width="19" stroke-linecap="round"/>
+    <path d="M270 278v73" stroke="#dfaa56" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+    <path d="M220 220h112l12 25-12 25H220l-12-25z" fill="url(#steel)" stroke="#20211f" stroke-width="5"/>
+    <path d="M220 232h113M221 259h109" stroke="#f1e0bf" stroke-opacity=".45" stroke-width="2"/>
+    <path d="M267 310h18M267 322h18M267 334h18M267 346h18" stroke="#26231f" stroke-width="3"/>
+
+    <!-- Screwdriver -->
+    <path d="M405 178v48" stroke="#bbb3a2" stroke-width="9" stroke-linecap="round"/>
+    <rect x="390" y="223" width="30" height="98" rx="11" fill="url(#brass)" stroke="#25201b" stroke-width="4"/>
+    <path d="M396 240h18M396 251h18M396 262h18M396 273h18M396 284h18M396 295h18" stroke="#3f2816" stroke-width="3"/>
+    <path d="M405 321v68" stroke="#aaa393" stroke-width="8"/>
+    <path d="M400 390h10l-5 16z" fill="#cfc4ae"/>
+
+    <rect x="77" y="444" width="406" height="11" rx="3" fill="url(#frame)" stroke="#95806a"/>
+    <path d="M92 458h376l-20 49H112z" fill="#202423" stroke="#796e5c" stroke-width="3"/>
+    <path d="M115 478h330" stroke="#c4ad85" stroke-width="2" opacity=".5"/>
+    <circle cx="141" cy="481" r="7" fill="url(#steel)" stroke="#171918" stroke-width="2"/>
+    <circle cx="174" cy="481" r="7" fill="url(#steel)" stroke="#171918" stroke-width="2"/>
+    <circle cx="207" cy="481" r="7" fill="url(#steel)" stroke="#171918" stroke-width="2"/>
+    <rect x="346" y="465" width="77" height="30" rx="3" fill="#443c2b" stroke="#a38957"/>
+    <text x="385" y="484" text-anchor="middle" fill="#d7bd85" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1">PARTS</text>
+
+    <circle cx="48" cy="49" r="4" fill="#b9a990"/><circle cx="512" cy="49" r="4" fill="#b9a990"/>
+    <circle cx="48" cy="550" r="4" fill="#b9a990"/><circle cx="512" cy="550" r="4" fill="#b9a990"/>
+  </g>
+</svg>
