@@ -1004,6 +1004,32 @@
 }
 
 @media (max-width: 720px) {
+  .workshopDetailToolbar > span {
+    display: none;
+  }
+
+  .workshopsKicker {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .workshopsKicker::before,
+  .workshopsHeaderAside {
+    display: none;
+  }
+
+  .workshopSection ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workshopGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workshopCard {
+    min-height: 170px;
+  }
+
   .containerInner {
     min-height: 440px;
   }
