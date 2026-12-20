@@ -6,6 +6,12 @@
   display: none;
 }
 
+:global(body):has(.page) :global(.site-navbar) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 :global(main):has(> .page) {
   max-width: none;
   margin: 0;
@@ -30,6 +36,8 @@
   pointer-events: none;
   overflow: hidden;
   opacity: 0.72;
+  filter: blur(7px);
+  transform: scale(1.04);
 }
 
 .shade {
@@ -47,12 +55,12 @@
   position: relative;
   z-index: 5;
   width: 100%;
-  padding: clamp(92px, 8.8vw, 136px) clamp(16px, 3vw, 48px) 32px;
+  padding: 16px clamp(16px, 3vw, 48px) 28px;
 }
 
 .inner {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1480px;
   margin: 0 auto;
 }
 
@@ -88,6 +96,8 @@
   --spot-x: 50%;
   --spot-y: 50%;
   position: relative;
+  display: flex;
+  min-height: max(620px, calc(100svh - 112px));
   overflow: hidden;
   border-radius: 8px;
   padding: clamp(34px, 3.8vw, 48px) clamp(40px, 4.8vw, 64px);
