@@ -13,8 +13,10 @@ const HOOK_CENTER_X = 0.10337;
 const HOOK_TIP_Y = 0.2672;
 const HOOK_HALF_SPAN = 0.071;
 const HOOK_ROOF_GAP = 6;
+const HOOK_LATCH_GAP = 1;
+const HOOK_START_OFFSET = -0.157;
 
-// Deterministic bottom-to-top gravity choreography (~1.45s total).
+// Deterministic bottom-to-top gravity choreography (~1.56s total).
 const DROP_CHOREOGRAPHY: Record<
   string,
   { delayMs: number; startY: string; driftX: string; tumbleDeg: number; joltDelayMs?: number }
@@ -28,6 +30,8 @@ const DROP_CHOREOGRAPHY: Record<
   crash: { delayMs: 515, startY: "-134vh", driftX: "54px", tumbleDeg: -18, joltDelayMs: 1145 },
   "nagpur-startup": { delayMs: 585, startY: "-148vh", driftX: "-52px", tumbleDeg: 14 },
   workshops: { delayMs: 740, startY: "-150vh", driftX: "32px", tumbleDeg: -15 },
+  monopoly: { delayMs: 810, startY: "-144vh", driftX: "-28px", tumbleDeg: -10 },
+  "case-study": { delayMs: 880, startY: "-140vh", driftX: "30px", tumbleDeg: 10 },
 };
 
 const CONTAINER_PALETTES: Record<string, { top: string; side: string; dark: string }> = {
@@ -147,17 +151,24 @@ export default function EventsPage({
         const swingAngle = ((Math.abs(crane.swing) + 1) * Math.PI) / 180;
         const halfSpan = sceneRect.width * (HOOK_HALF_SPAN + HOOK_TIP_Y * Math.sin(swingAngle));
         const tipSwingY = sceneRect.width * HOOK_HALF_SPAN * Math.sin(swingAngle);
-        let lowestTipY = sceneRect.bottom - HOOK_ROOF_GAP;
-
-        for (const cube of Object.values(cubeRefs.current)) {
+        const grabbingSlug = launchingSlugRef.current;
+        const roofGap = grabbingSlug ? HOOK_LATCH_GAP : HOOK_ROOF_GAP;
+        let lowestTipY = sceneRect.bottom - roofGap;
+        for (const [slug, cube] of Object.entries(cubeRefs.current)) {
+          // During a grab the selected roof is the landing point. Other boxes
+          // may appear in front of the hook as it travels to that roof.
+          if (grabbingSlug && slug !== grabbingSlug) continue;
           const roof = cube?.getBoundingClientRect();
           if (roof && hookX + halfSpan > roof.left && hookX - halfSpan < roof.right) {
-            lowestTipY = Math.min(lowestTipY, roof.top - HOOK_ROOF_GAP);
+            lowestTipY = Math.min(lowestTipY, roof.top - roofGap);
           }
         }
 
-        const minY = -sceneRect.width * 0.18;
-        const maxY = Math.max(minY, lowestTipY - sceneRect.top - sceneRect.width * HOOK_TIP_Y - tipSwingY);
+        const clearanceY = lowestTipY - sceneRect.top - sceneRect.width * HOOK_TIP_Y - tipSwingY;
+        // The top row can require more hoist than the usual travel limit. Let
+        // the hook rise above it so the sling tips never cross a container roof.
+        const minY = Math.min(-sceneRect.width * 0.18, clearanceY);
+        const maxY = clearanceY;
         targetY = Math.max(minY, Math.min(targetY, maxY));
         crane.y = Math.min(crane.y + (targetY - crane.y) * crane.speed, maxY);
       }
@@ -287,6 +298,8 @@ export default function EventsPage({
     }
 
     const crane = craneState.current;
+    crane.y = (sceneRectRef.current?.width ?? 0) * HOOK_START_OFFSET;
+    crane.targetY = crane.y;
 
     const onPointerMove = (e: PointerEvent) => {
       if (reducedMotion.matches || !finePointer.matches || e.pointerType !== "mouse") return;
@@ -308,7 +321,7 @@ export default function EventsPage({
       if (reducedMotion.matches || !finePointer.matches || launchingSlugRef.current) return;
       crane.speed = 0.24;
       crane.targetX = 0;
-      crane.targetY = 0;
+      crane.targetY = (sceneRectRef.current?.width ?? 0) * HOOK_START_OFFSET;
       crane.active = true;
       scheduleFrame();
     };
@@ -414,13 +427,20 @@ export default function EventsPage({
           const roof = cubeRefs.current[slug]?.getBoundingClientRect();
           if (!roof) return;
           sceneRectRef.current = currentScene;
-          const centerX = (roof.left + roof.right) / 2;
+
+          const halfSling = currentScene.width * (HOOK_HALF_SPAN + 0.012);
+          const railMinX = currentScene.left + currentScene.width * (HOOK_CENTER_X - 0.04);
+          const railMaxX = currentScene.left + currentScene.width * (HOOK_CENTER_X + 0.85);
+          const minLandingX = Math.max(roof.left + halfSling + HOOK_ROOF_GAP, railMinX);
+          const maxLandingX = Math.min(roof.right - halfSling - HOOK_ROOF_GAP, railMaxX);
+          const preferredX = (roof.left + roof.right) / 2;
+          const landingX = minLandingX <= maxLandingX
+            ? Math.max(minLandingX, Math.min(maxLandingX, preferredX))
+            : Math.max(railMinX, Math.min(railMaxX, preferredX));
+
           crane.speed = 0.38;
-          crane.targetX = Math.max(
-            -currentScene.width * 0.04,
-            Math.min(currentScene.width * 0.85, centerX - currentScene.left - currentScene.width * HOOK_CENTER_X)
-          );
-          crane.targetY = roof.top - HOOK_ROOF_GAP - currentScene.top - currentScene.width * HOOK_TIP_Y;
+          crane.targetX = landingX - currentScene.left - currentScene.width * HOOK_CENTER_X;
+          crane.targetY = roof.top - HOOK_LATCH_GAP - currentScene.top - currentScene.width * HOOK_TIP_Y;
           crane.active = true;
           scheduleFrame();
         };
@@ -447,15 +467,11 @@ export default function EventsPage({
 
         const tNav = setTimeout(() => {
           router.push(eventPath(slug));
-        }, straightenDelay + 680);
+        }, straightenDelay + 800);
 
         launchTimers.current.push(tDrop, tLatch, tLift, tNav);
       } else {
-        if (btnEl) btnEl.dataset.latchPhase = "lifting";
-        const tNav = setTimeout(() => {
-          router.push(eventPath(slug));
-        }, 280);
-        launchTimers.current.push(tNav);
+        router.push(eventPath(slug));
       }
     },
     [animateEntrance, router, scheduleFrame]
@@ -526,9 +542,6 @@ export default function EventsPage({
     >
       <div ref={sceneRef} className={styles.scene}>
         <h1 className={styles.srOnly}>E-Summit ’27 Events</h1>
-        <a href="#event-containers" className={styles.skip}>
-          Skip to events
-        </a>
 
         <div ref={craneTrackRef} className={styles.craneTrack} aria-hidden="true">
           <div ref={craneSwingRef} className={styles.craneSwing}>

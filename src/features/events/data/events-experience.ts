@@ -37,7 +37,7 @@ const defaultOrganizers: EventOrganizer[] = [
 ];
 
 /**
- * Mock events ordered bottom-to-top to match the Figma stacking order (node 2007:479).
+ * Mock events ordered bottom-to-top to match the Events canvas stacking order.
  * Admins can replace the loader in `src/features/events/api/events.ts` with a backend API later.
  */
 export const mockEvents: SummitEvent[] = [
@@ -176,15 +176,67 @@ export const mockEvents: SummitEvent[] = [
     color: "yellow",
     status: "published",
   },
+  {
+    slug: "monopoly",
+    title: "Monopoly",
+    subtitle: "E-Cell, IIIT Nagpur • Business Strategy",
+    description:
+      "Discover Monopoly at E-Summit ’27. The programme, format, eligibility, and registration details will be announced soon.",
+    timeline: defaultTimeline,
+    rules: defaultRules,
+    prizePool: defaultPrizePool,
+    organizers: defaultOrganizers,
+    registrationUrl: null,
+    asset: "/images/events/container-nagpur-startup.png",
+    color: "yellow",
+    status: "published",
+  },
+  {
+    slug: "case-study",
+    title: "Case Study",
+    subtitle: "E-Cell, IIIT Nagpur • Problem Solving",
+    description:
+      "Discover Case Study at E-Summit ’27. The programme, format, eligibility, and registration details will be announced soon.",
+    timeline: defaultTimeline,
+    rules: defaultRules,
+    prizePool: defaultPrizePool,
+    organizers: defaultOrganizers,
+    registrationUrl: null,
+    asset: "/images/events/container-merger-crash.png",
+    color: "blue",
+    status: "published",
+  },
 ];
 
 // Frame 2007:479 exact container placements and label coordinates.
 export const eventLayouts: Record<string, EventCanvasLayout> = {
+  monopoly: {
+    label: "MONOPOLY",
+    rotation: 5,
+    x: 150,
+    y: 218,
+    labelX: 109,
+    labelY: 145,
+    labelWidth: 420,
+    labelRotation: 0,
+    fontSize: 52,
+  },
+  "case-study": {
+    label: "CASE STUDY",
+    rotation: 4,
+    x: 379,
+    y: 20,
+    labelX: 93,
+    labelY: 145,
+    labelWidth: 450,
+    labelRotation: 0,
+    fontSize: 50,
+  },
   workshops: {
     label: "WORKSHOPS",
     rotation: -4.132696615384939,
-    x: 821,
-    y: 209.4740447998047,
+    x: 866,
+    y: 65,
     labelX: 82,
     labelY: 144,
     labelWidth: 466,
@@ -194,8 +246,8 @@ export const eventLayouts: Record<string, EventCanvasLayout> = {
   "nagpur-startup": {
     label: "NAGPUR\nSTARTUP",
     rotation: -51.20269658809699,
-    x: -8,
-    y: 791.7808837890625,
+    x: -133,
+    y: 884,
     labelX: 156.99538525589742,
     labelY: 122,
     labelWidth: 317,
@@ -205,8 +257,8 @@ export const eventLayouts: Record<string, EventCanvasLayout> = {
   "startup-street": {
     label: "STARTUP\nSTREET",
     rotation: 0,
-    x: 582,
-    y: 403,
+    x: 613,
+    y: 266,
     labelX: 158,
     labelY: 118,
     labelWidth: 317,
@@ -216,8 +268,8 @@ export const eventLayouts: Record<string, EventCanvasLayout> = {
   crash: {
     label: "CRASH",
     rotation: 47.73241131794387,
-    x: 1362.7041015625,
-    y: 308,
+    x: 1410,
+    y: 170,
     labelX: 144.00220303893002,
     labelY: 146,
     labelWidth: 317,
@@ -227,8 +279,8 @@ export const eventLayouts: Record<string, EventCanvasLayout> = {
   merger: {
     label: "MERGER",
     rotation: 0,
-    x: 328,
-    y: 601,
+    x: 351,
+    y: 468,
     labelX: 157,
     labelY: 146,
     labelWidth: 317,
@@ -238,8 +290,8 @@ export const eventLayouts: Record<string, EventCanvasLayout> = {
   "rebranding-wars": {
     label: "REBRANDING\nWARS",
     rotation: 0,
-    x: 813,
-    y: 601,
+    x: 849,
+    y: 470,
     labelX: 96,
     labelY: 128,
     labelWidth: 440,
@@ -249,8 +301,8 @@ export const eventLayouts: Record<string, EventCanvasLayout> = {
   pitchers: {
     label: "PITCHERS",
     rotation: 0,
-    x: 92,
-    y: 798,
+    x: 105,
+    y: 672,
     labelX: 123,
     labelY: 150,
     labelWidth: 386,
@@ -260,8 +312,8 @@ export const eventLayouts: Record<string, EventCanvasLayout> = {
   hackathon: {
     label: "HACKATHON",
     rotation: 0,
-    x: 582,
-    y: 798,
+    x: 611,
+    y: 678,
     labelX: 98,
     labelY: 148,
     labelWidth: 435,
@@ -271,8 +323,8 @@ export const eventLayouts: Record<string, EventCanvasLayout> = {
   "ipl-auction": {
     label: "IPL\nAUCTION",
     rotation: 0,
-    x: 1057,
-    y: 798,
+    x: 1101,
+    y: 676,
     labelX: 123,
     labelY: 124,
     labelWidth: 386,
