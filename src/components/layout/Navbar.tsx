@@ -7,10 +7,11 @@ import { useState } from "react";
 import { publicNavigation } from "@/config/navigation";
 import styles from "./Navbar.module.css";
 
-const primaryLinks = publicNavigation.filter(({ href }) => href !== "/gallery");
+const primaryLinks = publicNavigation.filter(({ href }) =>
+  href !== "/" && href !== "/contact" && href !== "/gallery"
+);
 
 function isRouteActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -25,22 +26,12 @@ export function Navbar() {
       </a>
       <div className={styles.header}>
         <Link href="/" className={styles.brandGroup} aria-label="E-Summit home" onClick={() => setMenuOpen(false)}>
-          <span className={styles.summitLogo}>
-            <Image
-              src="/images/events/e-summit-logo.png"
-              alt="E-Summit"
-              fill
-              sizes="(min-width: 901px) 12vw, 130px"
-              priority
-            />
-            <span className={styles.summitCaption}>IIIT NAGPUR’S</span>
-          </span>
           <span className={styles.cellLogo}>
             <Image
               src="/images/events/e-cell-logo.png"
               alt="E-Cell"
               fill
-              sizes="(min-width: 901px) 5vw, 44px"
+              sizes="(min-width: 901px) 3vw, 34px"
               priority
             />
           </span>
@@ -90,6 +81,9 @@ export function Navbar() {
               </Link>
             );
           })}
+          <Link href="/signup" className={styles.registerLink} onClick={() => setMenuOpen(false)}>
+            Register
+          </Link>
         </nav>
       </div>
     </header>
