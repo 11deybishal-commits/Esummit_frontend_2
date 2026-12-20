@@ -1,0 +1,35 @@
+.footer {
+  position: relative;
+  z-index: 10;
+  color: #f3ede1;
+  background: linear-gradient(rgb(0 0 0 / 0.54), rgb(0 0 0 / 0.8)), url('/images/homepage/toolbox/diamond-plate-bg.jpg') repeat;
+  background-size: auto, clamp(320px, 42vw, 560px) auto;
+  font-family: var(--font-anybody), sans-serif;
+}
+.footer::before {
+  content: "";
+  display: block;
+  height: 10px;
+  border-top: 2px solid #756c5c;
+  border-bottom: 2px solid #29241e;
+  background: linear-gradient(#47423a, #181915 50%, #34312a);
+  box-shadow: 0 5px 12px #000b;
+}
+.inner { width: min(100% - 48px, 1320px); margin: 0 auto; }
+.top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: clamp(30px, 6vw, 100px); padding: 50px 0 40px; }
+.logo { display: block; width: min(260px, 100%); }
+.logo img { display: block; width: 100%; height: auto; margin: -18px 0 -20px; }
+.edition { color: #e8ac50; font-family: var(--font-cta), sans-serif; font-size: 1.05rem; letter-spacing: .06em; }
+.edition span { color: #7d786c; }
+.brand p, .visit p { margin: 12px 0 0; color: #c0bcb3; font-family: var(--font-cuprum), sans-serif; font-size: 1.1rem; line-height: 1.45; }
+.navigation h2, .visit h2 { margin: 0 0 18px; color: #e9b355; font-family: var(--font-cuprum), sans-serif; font-size: .85rem; letter-spacing: .16em; }
+.links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+.links a { color: #eee9df; font-family: var(--font-cuprum), sans-serif; font-size: 1.06rem; text-decoration: none; }
+.links a:hover, .bottom a:hover { color: #e9b355; }
+.visit p { margin-top: 0; }
+.register { display: inline-flex; align-items: center; gap: 24px; margin-top: 18px; padding: 9px 16px; border-radius: 2px; background: #e8ab4a; color: #15130f; font-family: var(--font-cta), sans-serif; font-size: .85rem; letter-spacing: .04em; text-decoration: none; }
+.register:hover { background: #f7c36e; }
+.bottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 58px; border-top: 1px solid #77706580; color: #aaa59c; font-family: var(--font-cuprum), sans-serif; font-size: .75rem; letter-spacing: .08em; }
+.bottom a { color: #d3c4a7; text-decoration: none; white-space: nowrap; }
+@media (max-width: 700px) { .top { grid-template-columns: 1fr 1fr; gap: 34px; padding: 38px 0; } .brand { grid-column: 1 / -1; } }
+@media (max-width: 400px) { .inner { width: calc(100% - 36px); } .top { gap: 30px 16px; } .links { grid-template-columns: 1fr; } .bottom { font-size: .65rem; } }

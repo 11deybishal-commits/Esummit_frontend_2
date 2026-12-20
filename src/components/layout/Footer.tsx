@@ -1,21 +1,40 @@
-"use client";
+import Image from "next/image";
+import Link from "next/link";
+import styles from "./Footer.module.css";
 
-import { usePathname } from "next/navigation";
-import { site } from "@/config/site";
+const links = [
+  { label: "About", href: "/about" },
+  { label: "Events", href: "/events" },
+  { label: "Workshops", href: "/events/workshops" },
+  { label: "Speakers", href: "/speakers" },
+  { label: "Sponsors", href: "/sponsors" },
+  { label: "Contact", href: "/contact" },
+];
 
 export function Footer() {
-  const pathname = usePathname();
-  const isHome = pathname === "/";
-
   return (
-    <footer
-      className={
-        isHome
-          ? "site-footer relative z-10 border-t border-white/10 bg-[#0b0c0e]/90 px-6 py-4 text-sm text-neutral-400 backdrop-blur-sm"
-          : "site-footer border-t p-4"
-      }
-    >
-      {site.name}
+    <footer className={`site-footer ${styles.footer}`}>
+      <div className={styles.inner}>
+        <div className={styles.top}>
+          <div className={styles.brand}>
+            <Link href="/" aria-label="E-Summit home" className={styles.logo}>
+              <Image src="/images/homepage/esummit-wordmark.png" alt="E-Summit" width={300} height={129} />
+            </Link>
+            <span className={styles.edition}>2027 <span> / </span> THE GARAGE EDITION</span>
+            <p>E-Cell, IIIT Nagpur</p>
+          </div>
+          <nav className={styles.navigation} aria-label="Footer navigation">
+            <h2>QUICK LINKS</h2>
+            <div className={styles.links}>{links.map(({ href, label }) => <Link href={href} key={href}>{label}</Link>)}</div>
+          </nav>
+          <div className={styles.visit}>
+            <h2>MEET US AT</h2>
+            <p>IIIT Nagpur<br />Nagpur, Maharashtra</p>
+            <Link className={styles.register} href="/signup">REGISTER <span aria-hidden="true">↗</span></Link>
+          </div>
+        </div>
+        <div className={styles.bottom}><span>© 2027 E-CELL, IIIT NAGPUR</span><a href="#main">BACK TO TOP ↑</a></div>
+      </div>
     </footer>
   );
 }
