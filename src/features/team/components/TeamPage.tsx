@@ -23,11 +23,14 @@ export default function TeamPage() {
     <div className={styles.page}>
       <div className={styles.inner}>
         <header className={styles.header}>
-          <div><span className={styles.stamp}>E-SUMMIT ’27 / IIIT NAGPUR</span><h1>THE <span>TEAM.</span></h1><p>Meet the people behind the build.</p></div>
-          <div className={styles.headerTag} aria-hidden="true"><span>THE GARAGE EDITION</span><strong>07 / CREW</strong></div>
+          <div className={styles.headerCopy}>
+            <span className={styles.stamp}>E-SUMMIT ’27 <span aria-hidden="true">/</span> IIIT NAGPUR</span>
+            <h1>THE <span>TEAM.</span></h1>
+            <p>Meet the people behind the build.</p>
+          </div>
         </header>
         <section className={styles.section} aria-label="Team members">
-          <div className={styles.sectionBar}><span>CREW MANIFEST</span><span>IIIT NAGPUR / 2027</span></div>
+          <div className={styles.sectionBar}><span>DEVELOPMENT TEAM</span><span>{team.length} MEMBERS</span></div>
           {groups.map((group) => (
             <section className={styles.group} key={group.title} aria-label={group.title}>
               <h2 className={styles.groupTitle}>{group.title}</h2>
