@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { workshops, workshopPath } from "@/features/events/data/workshops";
 import { useScrollReveal } from "@/features/home/hooks/useScrollReveal";
 import { WorkshopsHeadingWordmark } from "./BlueprintHeadings";
 import type { ShutterState } from "./HomeHero";
@@ -20,41 +21,19 @@ interface WorkshopShipment {
   href: string;
 }
 
-const shipments: WorkshopShipment[] = [
-  {
-    number: "01",
-    code: "SHIPMENT // 01",
-    bay: "Product Forge",
-    title: "Idea to MVP",
-    description:
-      "Unpack raw problem statements into working prototypes through rapid scoping and user validation.",
-    schedule: "Schedule TBA",
-    containerAsset: "/images/events/container-startup-street.png",
-    href: "/events/workshops",
-  },
-  {
-    number: "02",
-    code: "SHIPMENT // 02",
-    bay: "Founder Studio",
-    title: "Pitch & Fundraising",
-    description:
-      "Stress-test investor decks, unit economics, and founder storytelling built to survive live Q&A.",
-    schedule: "Schedule TBA",
-    containerAsset: "/images/events/container-nagpur-startup.png",
-    href: "/events/workshops",
-  },
-  {
-    number: "03",
-    code: "SHIPMENT // 03",
-    bay: "Tech & Growth Bay",
-    title: "AI, Stack & GTM",
-    description:
-      "Ship AI-native workflows, zero-to-one distribution loops, and lean early-user playbooks.",
-    schedule: "Schedule TBA",
-    containerAsset: "/images/events/container-hackathon.png",
-    href: "/events/workshops",
-  },
-];
+const shipments: WorkshopShipment[] = workshops.map((workshop, index) => {
+  const number = String(index + 1).padStart(2, "0");
+  return {
+    number,
+    code: `SHIPMENT // ${number}`,
+    bay: workshop.category,
+    title: workshop.shortTitle,
+    description: workshop.summary,
+    schedule: workshop.date,
+    containerAsset: workshop.containerAsset,
+    href: workshopPath(workshop.slug),
+  };
+});
 
 interface WorkshopsSectionProps {
   shutterState?: ShutterState;
@@ -70,7 +49,7 @@ export function WorkshopsSection({ shutterState = "open" }: WorkshopsSectionProp
   useScrollReveal(sectionRef);
 
   useEffect(() => {
-    router.prefetch("/events/workshops");
+    shipments.forEach((shipment) => router.prefetch(shipment.href));
     function handlePageShow() {
       setUnpackingId(null);
       setWashActive(false);
