@@ -121,6 +121,14 @@ export function ToolboxSection({
       inert={shutterState !== "open"}
       data-spotlight={spotlightId !== null}
     >
+      <Image
+        src="/images/homepage/garage-air-hose.svg"
+        alt=""
+        width={320}
+        height={590}
+        className={styles.airStation}
+        aria-hidden="true"
+      />
 
       <button
         type="button"
