@@ -4,10 +4,12 @@ import { absoluteUrl } from "@/config/site";
 import { getEvents } from "@/features/events/api/events";
 import type { SummitEvent } from "@/features/events/types/event";
 import { eventPath } from "@/features/events/utils/event-path";
+import { workshops, workshopPath, type Workshop } from "@/features/events/data/workshops";
 import { EventDetailsContent } from "./EventDetailsContent";
 import { EventDetailsStage } from "./EventDetailsStage";
 import EventsPage from "./EventsPage";
 import { WorkshopsContent } from "./WorkshopsContent";
+import { WorkshopDetails } from "./WorkshopDetails";
 import styles from "./EventDetails.module.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -36,7 +38,7 @@ const cuprum = Cuprum({
   display: "swap",
 });
 
-export async function EventDetails({ event }: { event: SummitEvent }) {
+export async function EventDetails({ event, workshop }: { event: SummitEvent; workshop?: Workshop }) {
   const events = await getEvents();
   const bayIndex = Math.max(
     1,
@@ -53,7 +55,9 @@ export async function EventDetails({ event }: { event: SummitEvent }) {
       </div>
       <div className={styles.shade} aria-hidden="true" />
 
-      {event.slug === "workshops" ? (
+      {workshop ? (
+        <WorkshopDetails workshop={workshop} index={workshops.findIndex((item) => item.slug === workshop.slug)} />
+      ) : event.slug === "workshops" ? (
         <WorkshopsContent asset={event.asset} bayLabel={bayLabel} />
       ) : (
         <EventDetailsStage asset={event.asset} title={event.title}>
@@ -65,11 +69,11 @@ export async function EventDetails({ event }: { event: SummitEvent }) {
         data={{
           "@context": "https://schema.org",
           "@type": "Event",
-          name: event.title,
-          description: event.description,
-          url: absoluteUrl(eventPath(event.slug)),
-          startDate: event.startDate,
-          location: event.venue ? { "@type": "Place", name: event.venue } : undefined,
+          name: workshop?.title ?? event.title,
+          description: workshop?.summary ?? event.description,
+          url: absoluteUrl(workshop ? workshopPath(workshop.slug) : eventPath(event.slug)),
+          startDate: workshop?.startDate ?? event.startDate,
+          location: workshop ? { "@type": "Place", name: "IIIT Nagpur" } : event.venue ? { "@type": "Place", name: event.venue } : undefined,
         }}
       />
     </article>

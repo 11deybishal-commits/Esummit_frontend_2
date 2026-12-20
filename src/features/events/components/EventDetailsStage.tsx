@@ -9,9 +9,17 @@ interface EventDetailsStageProps {
   asset: string;
   title: string;
   children: ReactNode;
+  backHref?: string;
+  backLabel?: string;
 }
 
-export function EventDetailsStage({ asset, title, children }: EventDetailsStageProps) {
+export function EventDetailsStage({
+  asset,
+  title,
+  children,
+  backHref = "/events",
+  backLabel = "Back to events",
+}: EventDetailsStageProps) {
   const containerRef = useRef<HTMLElement | null>(null);
   const rafRef = useRef(0);
 
@@ -52,9 +60,9 @@ export function EventDetailsStage({ asset, title, children }: EventDetailsStageP
     <div className={styles.stageRoot}>
       <div className={styles.inner}>
         <div className={styles.topRow}>
-          <Link className={styles.back} href="/events">
+          <Link className={styles.back} href={backHref}>
             <span aria-hidden="true">←</span>
-            <span>Back to events</span>
+            <span>{backLabel}</span>
           </Link>
         </div>
 
