@@ -8,7 +8,7 @@ interface SignInPageProps {
 export default function SignInPage({ callbackUrl }: SignInPageProps) {
   return (
     <div
-      className="flex min-h-dvh w-full items-center justify-center bg-neutral-950 bg-cover bg-center bg-no-repeat px-4 py-12"
+      className="flex min-h-dvh w-full items-center justify-center bg-neutral-950 bg-cover bg-center bg-no-repeat px-4 pb-12 pt-28 lg:pt-36"
       style={{ backgroundImage: "url('/images/signin/bg.png')" }}
     >
       <section
