@@ -2,10 +2,6 @@
   background: #e9dfc9;
 }
 
-:global(body):has(.page) > :global(.site-footer) {
-  display: none;
-}
-
 :global(body):has(.page) :global(.site-navbar) {
   opacity: 0;
   visibility: hidden;

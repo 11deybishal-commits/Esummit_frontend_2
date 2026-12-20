@@ -1,6 +1,5 @@
 /* Ancestor overrides apply only while the Events page is mounted. */
 :global(body):has(.page) { background: #e9dfc9; }
-:global(body):has(.page) > :global(.site-footer) { display: none; }
 :global(main):has(> .page) { max-width: none; padding: 0; margin: 0; }
 
 .page {
