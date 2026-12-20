@@ -8,6 +8,8 @@ import { HomeHero, type ShutterState } from "./HomeHero";
 import { HomeScrollGears } from "./HomeScrollGears";
 import { ToolboxSection } from "./ToolboxSection";
 import { WorkshopsSection } from "./WorkshopsSection";
+import SpeakersPage from "@/features/speakers/components/SpeakersPage";
+import { speakers } from "@/features/speakers/data/speakers";
 
 // Persists across client-side navigation so returning to Home doesn't re-lock behind the welcome shutter,
 // while resetting automatically on a full page load/refresh.
@@ -116,6 +118,7 @@ export default function HomePage({ eventCount = 8 }: HomePageProps) {
         onSpotlightChange={setIsToolboxSpotlight}
       />
       <WorkshopsSection shutterState={shutterState} />
+      <SpeakersPage speakers={speakers} home shutterState={shutterState} />
 
       {shutterState !== "open" && (
         <div className={styles.shutterStage} data-state={shutterState} role="dialog" aria-modal="true" aria-label="Welcome to E-Summit 2K27" onKeyDown={keepFocusInIntro}>

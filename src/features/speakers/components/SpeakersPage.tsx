@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import type { Speaker } from "../data/speakers";
 import { HangingTie } from "./HangingTie";
+import type { ShutterState } from "@/features/home/components/HomeHero";
 import styles from "./SpeakersPage.module.css";
 
 const robotoSlab = Roboto_Slab({
@@ -28,7 +29,15 @@ function getShortName(fullName: string) {
   return fullName.replace(/^(Mr\.|Ms\.|Mrs\.|Dr\.|Prof\.)\s+/i, "");
 }
 
-export default function SpeakersPage({ speakers }: { speakers: Speaker[] }) {
+export default function SpeakersPage({
+  speakers,
+  home = false,
+  shutterState = "open",
+}: {
+  speakers: Speaker[];
+  home?: boolean;
+  shutterState?: ShutterState;
+}) {
   const [flowIndex, setFlowIndex] = useState(0);
   const [isHoveringCard, setIsHoveringCard] = useState(false);
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
@@ -42,7 +51,7 @@ export default function SpeakersPage({ speakers }: { speakers: Speaker[] }) {
     : -1;
   const activeSpeaker = selectedIndex >= 0 ? speakers[selectedIndex] : null;
 
-  const isFlowActive = !activeSpeaker && !isHoveringCard && total > 1;
+  const isFlowActive = shutterState === "open" && !activeSpeaker && !isHoveringCard && total > 1;
 
   useEffect(() => {
     if (!isFlowActive) return;
@@ -109,26 +118,37 @@ export default function SpeakersPage({ speakers }: { speakers: Speaker[] }) {
 
   return (
     <section
-      className={`${styles.page} ${robotoSlab.className}`}
+      className={`${home ? styles.homeShowcase : styles.page} ${robotoSlab.className}`}
       aria-labelledby="speakers-legacy-heading"
+      aria-hidden={shutterState !== "open"}
+      inert={shutterState !== "open"}
     >
-      <div
-        className={styles.pageDiamondBackdrop}
-        data-spotlight={Boolean(activeSpeaker)}
-        aria-hidden="true"
-      />
-      <div className={styles.backdropVignette} aria-hidden="true" />
+      {!home && (
+        <>
+          <div
+            className={styles.pageDiamondBackdrop}
+            data-spotlight={Boolean(activeSpeaker)}
+            aria-hidden="true"
+          />
+          <div className={styles.backdropVignette} aria-hidden="true" />
+          <HangingTie />
+        </>
+      )}
 
-      <HangingTie />
+      {home && (
+        <div className={styles.archiveRail} aria-hidden="true">
+          <span className={styles.archiveTag}>GUEST ARCHIVE / {String(total).padStart(2, "0")}</span>
+        </div>
+      )}
 
       <div className={`${styles.flowShell} ${activeSpeaker ? styles.contentDimmed : ""}`}>
         <div className={styles.flowCopy}>
-          <h1 id="speakers-legacy-heading" className={styles.legacyTitle}>
+          <h2 id="speakers-legacy-heading" className={styles.legacyTitle}>
             <span>OUR</span>
             <span>LEGACY</span>
-          </h1>
-          <Link href="/speakers/all" className={styles.showAllLink}>
-            Show all {total}
+          </h2>
+          <Link href="/speakers" className={styles.showAllLink}>
+            Show all {total} speakers
           </Link>
         </div>
 

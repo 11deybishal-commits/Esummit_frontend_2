@@ -22,6 +22,67 @@
   padding: clamp(88px, 8vw, 118px) clamp(20px, 4vw, 68px) 52px;
 }
 
+.homeShowcase {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: clamp(3.5rem, 7svh, 5rem) clamp(1.25rem, 4.86vw, 5.25rem);
+  background: radial-gradient(ellipse 55% 52% at 50% 55%, rgb(230 169 78 / 0.08), transparent 75%);
+  color: #f4f1ea;
+}
+
+.homeShowcase .flowShell {
+  min-height: 0;
+  padding-right: 0;
+}
+
+.archiveRail {
+  position: absolute;
+  top: 22px;
+  right: clamp(1.25rem, 4.86vw, 5.25rem);
+  left: clamp(1.25rem, 4.86vw, 5.25rem);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #746b5d 15%, #746b5d 85%, transparent);
+  opacity: 0.78;
+}
+
+.archiveRail::before,
+.archiveRail::after {
+  position: absolute;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b59869;
+  box-shadow: 0 0 0 2px #232321;
+  content: "";
+}
+
+.archiveRail::before {
+  left: 12%;
+}
+
+.archiveRail::after {
+  right: 12%;
+}
+
+.archiveTag {
+  position: absolute;
+  top: -11px;
+  right: 4%;
+  padding: 4px 12px;
+  border: 1px solid #746b5d;
+  background: #151716;
+  color: #c9b895;
+  font-family: var(--font-cta), sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+
 .pageDiamondBackdrop {
   position: fixed;
   inset: -10% -4%;
@@ -436,7 +497,6 @@
   z-index: 10;
   width: min(100%, 1280px);
   margin: 0 auto;
-  padding-right: clamp(0px, 16vw, 238px);
 }
 
 .allHeader {
@@ -918,13 +978,18 @@
   }
 
   .flowShell,
-  .allSection,
   .detailWrap {
     padding-right: clamp(92px, 20vw, 144px);
   }
 
   .simpleGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1020px) {
+  .homeShowcase .flowShell {
+    min-height: auto;
   }
 }
 
