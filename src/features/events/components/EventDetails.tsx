@@ -7,6 +7,7 @@ import { eventPath } from "@/features/events/utils/event-path";
 import { EventDetailsContent } from "./EventDetailsContent";
 import { EventDetailsStage } from "./EventDetailsStage";
 import EventsPage from "./EventsPage";
+import { WorkshopsContent } from "./WorkshopsContent";
 import styles from "./EventDetails.module.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -52,9 +53,13 @@ export async function EventDetails({ event }: { event: SummitEvent }) {
       </div>
       <div className={styles.shade} aria-hidden="true" />
 
-      <EventDetailsStage asset={event.asset} title={event.title}>
-        <EventDetailsContent event={event} bayLabel={bayLabel} />
-      </EventDetailsStage>
+      {event.slug === "workshops" ? (
+        <WorkshopsContent asset={event.asset} bayLabel={bayLabel} />
+      ) : (
+        <EventDetailsStage asset={event.asset} title={event.title}>
+          <EventDetailsContent event={event} bayLabel={bayLabel} />
+        </EventDetailsStage>
+      )}
 
       <JsonLd
         data={{
