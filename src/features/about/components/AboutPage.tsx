@@ -50,9 +50,11 @@ const drawers = [
 ];
 
 const years = [
-  { year: "2025", highlighted: true, metric: "2000+ REGISTRATIONS", metricStyle: "primary" },
+  { year: "2026", highlighted: true, metric: "2500+ REGISTRATIONS", metricStyle: "primary" },
+  { year: "2025", highlighted: false, metric: "2000+ REGISTRATIONS", metricStyle: "outline" },
   { year: "2024", highlighted: false, metric: "1000+ REGISTRATIONS", metricStyle: "outline" },
-  { year: "2023", highlighted: false, metric: "INAUGURAL EDITION", metricStyle: "note" },
+  { year: "2023", highlighted: false, metric: "800+ REGISTRATIONS", metricStyle: "outline" },
+  { year: "2022", highlighted: false, metric: "500+ REGISTRATIONS", metricStyle: "outline" },
 ] as const;
 
 const stats = [
@@ -99,7 +101,7 @@ export default function AboutPage() {
               <span className={styles.signDot} />
             </div>
             <p className={styles.signTitle}>WORKSHOP OPEN</p>
-            <p className={styles.signSub}>EST. 2023</p>
+            <p className={styles.signSub}>EST. 2022</p>
           </div>
         </div>
 
@@ -329,9 +331,6 @@ export default function AboutPage() {
                       )}
                       {entry.metricStyle === "outline" && (
                         <span className={styles.metricOutline}>{entry.metric}</span>
-                      )}
-                      {entry.metricStyle === "note" && (
-                        <span className={styles.metricNote}>{entry.metric}</span>
                       )}
                     </div>
                   </div>
