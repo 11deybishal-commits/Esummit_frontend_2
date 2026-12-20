@@ -117,6 +117,14 @@ export function WorkshopsSection({ shutterState = "open" }: WorkshopsSectionProp
       inert={shutterState !== "open"}
     >
       <div className={styles.backdrop} aria-hidden="true" />
+      <Image
+        src="/images/events/crane-hook.png"
+        alt=""
+        width={1024}
+        height={1280}
+        className={styles.yardHoist}
+        aria-hidden="true"
+      />
       <div className={styles.portalWash} data-active={washActive} aria-hidden="true" />
 
       <div className={styles.container}>

@@ -3,9 +3,23 @@
   width: 100%;
   overflow-x: clip;
   overflow-y: hidden;
-  background: transparent;
+  background: radial-gradient(ellipse 28% 27% at 90% 23%, rgb(241 178 68 / 0.07), transparent 78%);
   padding: clamp(9rem, 22svh, 16rem) clamp(1.25rem, 4.86vw, 5.25rem) clamp(9rem, 20svh, 15rem);
   color: #ffffff;
+}
+
+.yardHoist {
+  position: absolute;
+  z-index: 1;
+  top: 17%;
+  right: clamp(16px, 3.5vw, 70px);
+  width: clamp(195px, 18vw, 300px);
+  height: auto;
+  opacity: 0.78;
+  filter: drop-shadow(0 24px 30px rgb(0 0 0 / 0.65));
+  transform: rotate(-5deg);
+  pointer-events: none;
+  user-select: none;
 }
 
 .backdrop {
@@ -541,6 +555,12 @@
     gap: 0.4rem;
     border-top: 0;
     padding-top: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .yardHoist {
+    display: none;
   }
 }
 
