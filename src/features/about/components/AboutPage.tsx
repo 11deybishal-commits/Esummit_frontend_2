@@ -386,33 +386,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      {/* 6. Closing — Shutter sign-off */}
-      <section aria-labelledby="closing-heading" className={styles.closing}>
-        <div className={styles.closingInner}>
-          <div>
-            <div className={styles.closingRule} />
-            <h2 id="closing-heading" className={styles.closingTitle}>
-              BUILD THE
-              <br />
-              FUTURE.
-            </h2>
-            <p className={styles.closingText}>Every great venture begins with an idea.</p>
-          </div>
-
-          <div aria-hidden="true" className={styles.closingDetail}>
-            <div className={styles.closingSign}>
-              <span>IIIT NAGPUR</span>
-            </div>
-            <div className={styles.closingLatch}>
-              <span className={styles.closingLatchBar} />
-              <span className={styles.closingLatchBolt} />
-            </div>
-          </div>
-        </div>
-
-        <div aria-hidden="true" className={styles.closingSeal} />
-      </section>
     </div>
   );
 }
