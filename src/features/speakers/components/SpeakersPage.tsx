@@ -1,212 +1,357 @@
 "use client";
 
+import { Roboto_Slab } from "next/font/google";
+import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, type PointerEvent } from "react";
+import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import type { Speaker } from "../data/speakers";
+import { HangingTie } from "./HangingTie";
 import styles from "./SpeakersPage.module.css";
 
-export interface SpeakerItem {
-  slug: string;
-  name: string;
-  role?: string;
-  company?: string;
-  edition?: string;
+const robotoSlab = Roboto_Slab({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  display: "swap",
+});
+
+const FLOW_INTERVAL_MS = 2000;
+
+function formatIndex(index: number) {
+  return String(index + 1).padStart(2, "0");
 }
 
-export default function SpeakersPage({ speakers }: { speakers: SpeakerItem[] }) {
-  const tieRef = useRef<HTMLDivElement | null>(null);
-  const rafRef = useRef(0);
+function formatTotal(total: number) {
+  return String(total).padStart(2, "0");
+}
+
+function getShortName(fullName: string) {
+  return fullName.replace(/^(Mr\.|Ms\.|Mrs\.|Dr\.|Prof\.)\s+/i, "");
+}
+
+export default function SpeakersPage({ speakers }: { speakers: Speaker[] }) {
+  const [flowIndex, setFlowIndex] = useState(0);
+  const [isHoveringCard, setIsHoveringCard] = useState(false);
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const [showAbout, setShowAbout] = useState(false);
+
+  const total = speakers.length;
+  const currentSpeaker = speakers[flowIndex] ?? speakers[0];
+
+  const selectedIndex = selectedSlug
+    ? speakers.findIndex((speaker) => speaker.slug === selectedSlug)
+    : -1;
+  const activeSpeaker = selectedIndex >= 0 ? speakers[selectedIndex] : null;
+
+  const isFlowActive = !activeSpeaker && !isHoveringCard && total > 1;
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (!isFlowActive) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let lastY = window.scrollY;
-    let settleTimer: ReturnType<typeof setTimeout> | null = null;
+    const timer = window.setTimeout(() => {
+      setFlowIndex((prev) => (prev + 1) % total);
+    }, FLOW_INTERVAL_MS);
 
-    const onScroll = () => {
-      const el = tieRef.current;
-      if (!el) return;
-      const dy = window.scrollY - lastY;
-      lastY = window.scrollY;
-      const sway = Math.max(-2.6, Math.min(2.6, -dy * 0.14));
-      el.style.setProperty("--tie-rz", `${sway.toFixed(2)}deg`);
-      if (settleTimer) clearTimeout(settleTimer);
-      settleTimer = setTimeout(() => {
-        el.style.setProperty("--tie-rz", "0deg");
-      }, 180);
-    };
+    return () => window.clearTimeout(timer);
+  }, [isFlowActive, flowIndex, total]);
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (settleTimer) clearTimeout(settleTimer);
-    };
+  const openSpotlight = useCallback((slug: string) => {
+    setSelectedSlug(slug);
+    setShowAbout(false);
   }, []);
 
-  const handleTieMove = (e: PointerEvent<HTMLDivElement>) => {
-    const el = tieRef.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const closeSpotlight = useCallback(() => {
+    setSelectedSlug(null);
+    setShowAbout(false);
+  }, []);
 
-    const rect = e.currentTarget.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
+  const navigateSpotlight = useCallback(
+    (delta: number) => {
+      if (selectedIndex < 0 || total === 0) return;
+      const nextIndex = (selectedIndex + delta + total) % total;
+      setSelectedSlug(speakers[nextIndex].slug);
+      setFlowIndex(nextIndex);
+      setShowAbout(false);
+    },
+    [selectedIndex, speakers, total],
+  );
 
-    const px = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-    const py = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+  useEffect(() => {
+    if (!activeSpeaker) return;
 
-    // Gentle pendulum + 3D cloth tilt reacting to pointer position
-    const rz = (0.5 - px) * 5.2;
-    const ry = (px - 0.5) * 14;
-    const rx = (0.5 - py) * 7;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
-    if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
-    rafRef.current = window.requestAnimationFrame(() => {
-      rafRef.current = 0;
-      el.style.setProperty("--tie-rz", `${rz.toFixed(2)}deg`);
-      el.style.setProperty("--tie-ry", `${ry.toFixed(2)}deg`);
-      el.style.setProperty("--tie-rx", `${rx.toFixed(2)}deg`);
-      el.style.setProperty("--sheen-x", `${(px * 100).toFixed(1)}%`);
-      el.style.setProperty("--sheen-y", `${(py * 100).toFixed(1)}%`);
-    });
-  };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeSpotlight();
+      } else if (event.key === "ArrowRight") {
+        navigateSpotlight(1);
+      } else if (event.key === "ArrowLeft") {
+        navigateSpotlight(-1);
+      }
+    };
 
-  const handleTieLeave = () => {
-    if (rafRef.current) {
-      window.cancelAnimationFrame(rafRef.current);
-      rafRef.current = 0;
-    }
-    const el = tieRef.current;
-    if (!el) return;
-    el.style.setProperty("--tie-rz", "0deg");
-    el.style.setProperty("--tie-ry", "0deg");
-    el.style.setProperty("--tie-rx", "0deg");
-  };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [activeSpeaker, closeSpotlight, navigateSpotlight]);
+
+  const activeCardVars = currentSpeaker
+    ? ({
+        "--card-tilt": `${currentSpeaker.tilt}deg`,
+        "--tape-left": currentSpeaker.tapeOffset,
+        "--tape-tilt": `${currentSpeaker.tapeTilt}deg`,
+      } as CSSProperties)
+    : undefined;
 
   return (
-    <section className={styles.page} aria-labelledby="speakers-legacy-heading">
-      <div className={styles.backdropGlow} aria-hidden="true" />
-
-      {/* Hanging maroon, navy & white regimental striped silk tie */}
+    <section
+      className={`${styles.page} ${robotoSlab.className}`}
+      aria-labelledby="speakers-legacy-heading"
+    >
       <div
-        className={styles.tieAnchor}
-        onPointerMove={handleTieMove}
-        onPointerLeave={handleTieLeave}
+        className={styles.pageDiamondBackdrop}
+        data-spotlight={Boolean(activeSpeaker)}
         aria-hidden="true"
-      >
-        <div ref={tieRef} className={styles.tieSwing}>
-          <svg
-            className={styles.tieSvg}
-            viewBox="0 0 220 700"
-            preserveAspectRatio="none"
-            fill="none"
-          >
-            <defs>
-              <clipPath id="tie-silhouette">
-                <polygon points="36,0 184,0 206,568 110,698 14,568" />
-              </clipPath>
+      />
+      <div className={styles.backdropVignette} aria-hidden="true" />
 
-              {/* Diagonal woven silk twill regimental stripes */}
-              <pattern
-                id="tie-stripes"
-                width="160"
-                height="160"
-                patternUnits="userSpaceOnUse"
-                patternTransform="rotate(-42)"
-              >
-                <rect width="160" height="160" fill="#5e1b22" />
-                {/* Subtle woven twill rib lines */}
-                <rect x="0" y="0" width="160" height="3" fill="#461117" opacity="0.35" />
-                <rect x="0" y="8" width="160" height="2" fill="#7c2830" opacity="0.22" />
-                <rect x="0" y="16" width="160" height="3" fill="#461117" opacity="0.32" />
-                {/* Navy stripe flanked by crisp white pinstripes */}
-                <rect x="0" y="54" width="160" height="4" fill="#f2f3f7" />
-                <rect x="0" y="58" width="160" height="28" fill="#171b2b" />
-                <rect x="0" y="86" width="160" height="4" fill="#f2f3f7" />
-              </pattern>
+      <HangingTie />
 
-              {/* Micro silk weave texture */}
-              <pattern
-                id="tie-weave"
-                width="6"
-                height="6"
-                patternUnits="userSpaceOnUse"
-                patternTransform="rotate(45)"
-              >
-                <line x1="0" y1="0" x2="0" y2="6" stroke="#000000" strokeOpacity="0.16" strokeWidth="1.2" />
-                <line x1="3" y1="0" x2="3" y2="6" stroke="#ffffff" strokeOpacity="0.06" strokeWidth="1" />
-              </pattern>
-
-              {/* Cylindrical fabric fold shading */}
-              <linearGradient id="tie-shade" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#050304" stopOpacity="0.46" />
-                <stop offset="22%" stopColor="#ffffff" stopOpacity="0.08" />
-                <stop offset="52%" stopColor="#ffffff" stopOpacity="0.03" />
-                <stop offset="82%" stopColor="#000000" stopOpacity="0.18" />
-                <stop offset="100%" stopColor="#000000" stopOpacity="0.52" />
-              </linearGradient>
-
-              <linearGradient id="tie-vertical-depth" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#000000" stopOpacity="0.34" />
-                <stop offset="26%" stopColor="#000000" stopOpacity="0.04" />
-                <stop offset="85%" stopColor="#000000" stopOpacity="0.08" />
-                <stop offset="100%" stopColor="#000000" stopOpacity="0.28" />
-              </linearGradient>
-            </defs>
-
-            <g clipPath="url(#tie-silhouette)">
-              <rect width="220" height="700" fill="url(#tie-stripes)" />
-              <rect width="220" height="700" fill="url(#tie-weave)" />
-              <rect width="220" height="700" fill="url(#tie-shade)" />
-              <rect width="220" height="700" fill="url(#tie-vertical-depth)" />
-            </g>
-
-            {/* Subtle crisp white stitched border along the blade & V-tip */}
-            <polygon
-              points="36,0 184,0 206,568 110,698 14,568"
-              stroke="rgba(244, 245, 248, 0.55)"
-              strokeWidth="2.2"
-              fill="none"
-            />
-          </svg>
-          <div className={styles.tieClothWave} />
-          <div className={styles.tieSheen} />
-        </div>
-      </div>
-
-      <div className={styles.content}>
-        <header className={styles.legacyHero}>
-          <div className={styles.eyebrow}>
-            <span className={styles.eyebrowLine} aria-hidden="true" />
-            <span>E-Summit ’27 • Speakers</span>
-          </div>
+      <div className={`${styles.flowShell} ${activeSpeaker ? styles.contentDimmed : ""}`}>
+        <div className={styles.flowCopy}>
           <h1 id="speakers-legacy-heading" className={styles.legacyTitle}>
-            OUR LEGACY
+            <span>OUR</span>
+            <span>LEGACY</span>
           </h1>
-          <p className={styles.subtitle}>
-            Founders, investors, and industry leaders who have taken the E-Summit stage at IIIT Nagpur—sharing hard-won playbooks, candid lessons, and bold visions.
-          </p>
-        </header>
+          <Link href="/speakers/all" className={styles.showAllLink}>
+            Show all {total}
+          </Link>
+        </div>
 
-        <ul className={styles.rosterGrid} aria-label="Speakers roster">
-          {speakers.map(({ slug, name, role, company, edition }) => (
-            <li key={slug}>
-              <Link href={`/speakers/${slug}`} className={styles.speakerCard}>
-                <div>
-                  <div className={styles.cardTop}>
-                    <span className={styles.editionTag}>{edition ?? "E-Summit ’27"}</span>
-                    <span className={styles.cardArrow} aria-hidden="true">→</span>
+        {currentSpeaker && (
+          <div className={styles.flowStage}>
+            <div
+              className={styles.flowCardSlot}
+              onMouseEnter={() => setIsHoveringCard(true)}
+              onMouseLeave={() => setIsHoveringCard(false)}
+            >
+              <button
+                key={currentSpeaker.slug}
+                type="button"
+                onClick={() => openSpotlight(currentSpeaker.slug)}
+                className={`${styles.postcardWrap} ${styles.flowPostcardWrap}`}
+                style={activeCardVars}
+                aria-haspopup="dialog"
+                aria-label={`Highlight postcard for ${currentSpeaker.name}`}
+              >
+                <span className={styles.postcardShadow} aria-hidden="true" />
+                <span className={styles.postcardTape} aria-hidden="true" />
+
+                <div className={styles.postcard}>
+                  <div className={styles.postcardMeta}>
+                    <span className={styles.stampIndex}>NO. {formatIndex(flowIndex)}</span>
+                    <span className={styles.stampTag}>{currentSpeaker.tag}</span>
                   </div>
-                  <h2 className={styles.speakerName}>{name}</h2>
-                  <p className={styles.speakerRole}>
-                    {role ?? "Keynote Speaker"}
-                    {company ? ` • ${company}` : " • Speaker lineup announcement coming soon"}
-                  </p>
+
+                  <div className={styles.photoFrame}>
+                    <Image
+                      src={currentSpeaker.image}
+                      alt={currentSpeaker.name}
+                      fill
+                      sizes="(max-width: 640px) 84vw, 380px"
+                      className={styles.portrait}
+                      priority
+                    />
+                  </div>
+
+                  <div className={styles.postcardDivider} aria-hidden="true" />
+
+                  <div className={styles.postcardBody}>
+                    <h2 className={styles.speakerName}>{currentSpeaker.name}</h2>
+                    <p className={styles.speakerRole}>{currentSpeaker.role}</p>
+                    <p className={styles.speakerCompany}>{currentSpeaker.company}</p>
+                  </div>
                 </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
+              </button>
+            </div>
+
+            <div className={styles.dotRail} role="tablist" aria-label="Choose speaker">
+              {speakers.map((speaker, idx) => {
+                const active = idx === flowIndex;
+                return (
+                  <button
+                    key={speaker.slug}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    aria-label={`Show ${speaker.name}`}
+                    title={speaker.name}
+                    onClick={() => setFlowIndex(idx)}
+                    className={`${styles.dotButton} ${active ? styles.dotActive : ""}`}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
+
+      {activeSpeaker && (
+        <div
+          className={styles.spotlightBackdrop}
+          role="presentation"
+          onClick={closeSpotlight}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="spotlight-speaker-name"
+            className={styles.spotlightWrap}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className={styles.spotlightShadow} aria-hidden="true" />
+            <div className={styles.spotlightTape} aria-hidden="true" />
+
+            <div className={styles.spotlightCard}>
+              <button
+                type="button"
+                onClick={closeSpotlight}
+                className={styles.closeButton}
+                aria-label="Close speaker postcard"
+              >
+                ×
+              </button>
+
+              <div className={styles.spotlightGrid}>
+                <div className={styles.spotlightMedia}>
+                  <div className={styles.spotlightStampRow}>
+                    <span className={styles.stampIndex}>
+                      SPEAKER {formatIndex(selectedIndex)} / {formatTotal(total)}
+                    </span>
+                    <span className={styles.stampTag}>{activeSpeaker.tag}</span>
+                  </div>
+
+                  <div className={styles.spotlightPhotoFrame}>
+                    <Image
+                      src={activeSpeaker.image}
+                      alt={activeSpeaker.name}
+                      fill
+                      sizes="(max-width: 760px) 84vw, 320px"
+                      className={styles.portrait}
+                      priority
+                    />
+                  </div>
+                </div>
+
+                <div className={styles.spotlightInfo}>
+                  <h2 id="spotlight-speaker-name" className={styles.spotlightName}>
+                    {activeSpeaker.name}
+                  </h2>
+                  <p className={styles.spotlightRoleLine}>
+                    {activeSpeaker.role} — <strong>{activeSpeaker.company}</strong>
+                  </p>
+
+                  <div className={styles.spotlightDivider} aria-hidden="true" />
+
+                  {!showAbout ? (
+                    <div className={styles.summaryView}>
+                      <p className={styles.summaryLead}>{activeSpeaker.shortBio}</p>
+
+                      <button
+                        type="button"
+                        onClick={() => setShowAbout(true)}
+                        className={styles.aboutTrigger}
+                      >
+                        <span className={styles.aboutTriggerLabel}>ABOUT</span>
+                        <span className={styles.aboutTriggerText}>
+                          Read about {getShortName(activeSpeaker.name)}
+                        </span>
+                        <span className={styles.aboutTriggerArrow} aria-hidden="true">
+                          →
+                        </span>
+                      </button>
+
+                      <div className={styles.spotlightMetaLinks}>
+                        <Link
+                          href={`/speakers/${activeSpeaker.slug}`}
+                          className={styles.fullPageLink}
+                        >
+                          Open full speaker page ↗
+                        </Link>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className={styles.aboutView}>
+                      <div className={styles.aboutHeader}>
+                        <span className={styles.aboutBadge}>
+                          ABOUT {getShortName(activeSpeaker.name).toUpperCase()}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setShowAbout(false)}
+                          className={styles.backToSummaryBtn}
+                        >
+                          ← Summary
+                        </button>
+                      </div>
+
+                      <div className={styles.aboutScroll}>
+                        {activeSpeaker.about.map((paragraph, i) => (
+                          <p key={i} className={styles.aboutParagraph}>
+                            {paragraph}
+                          </p>
+                        ))}
+
+                        <div className={styles.highlightsBox}>
+                          <p className={styles.highlightsHeading}>HIGHLIGHTS</p>
+                          <ul className={styles.highlightsList}>
+                            {activeSpeaker.highlights.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+
+                      <div className={styles.spotlightMetaLinks}>
+                        <Link
+                          href={`/speakers/${activeSpeaker.slug}`}
+                          className={styles.fullPageLink}
+                        >
+                          Open dedicated page ↗
+                        </Link>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className={styles.spotlightNav}>
+                <button
+                  type="button"
+                  onClick={() => navigateSpotlight(-1)}
+                  className={styles.navButton}
+                >
+                  ← Prev Speaker
+                </button>
+                <span className={styles.navCounter}>
+                  {formatIndex(selectedIndex)} / {formatTotal(total)}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => navigateSpotlight(1)}
+                  className={styles.navButton}
+                >
+                  Next Speaker →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
