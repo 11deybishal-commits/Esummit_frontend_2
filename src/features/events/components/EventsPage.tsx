@@ -9,6 +9,10 @@ import { eventPath } from "@/features/events/utils/event-path";
 import styles from "./EventsPage.module.css";
 
 const unit = (value: number) => `${value / 17.28}cqw`;
+const HOOK_CENTER_X = 0.10337;
+const HOOK_TIP_Y = 0.2672;
+const HOOK_HALF_SPAN = 0.071;
+const HOOK_ROOF_GAP = 6;
 
 // Deterministic bottom-to-top gravity choreography (~1.45s total).
 const DROP_CHOREOGRAPHY: Record<
@@ -81,6 +85,7 @@ export default function EventsPage({
   const rotatorRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const rotationsRef = useRef<Record<string, number>>({});
   const shadowRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const cubeRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const buttonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const positionsRef = useRef<Record<string, { x: number; y: number; z: number }>>({});
   const sceneRectRef = useRef<DOMRect | null>(null);
@@ -94,7 +99,9 @@ export default function EventsPage({
 
   const craneState = useRef({
     x: 0,
+    y: 0,
     targetX: 0,
+    targetY: 0,
     swing: 0,
     speed: 0.24,
     active: false,
@@ -106,43 +113,7 @@ export default function EventsPage({
     rafIdRef.current = 0;
     let keepRunning = false;
 
-    // 1. Crane tracking & pendulum lag
-    const crane = craneState.current;
-    if (crane.active) {
-      const dx = crane.targetX - crane.x;
-      const vx = dx * crane.speed;
-      crane.x += vx;
-
-      const desiredSwing = Math.max(-18, Math.min(18, -vx * 0.46));
-      crane.swing += (desiredSwing - crane.swing) * 0.22;
-
-      if (craneTrackRef.current) {
-        craneTrackRef.current.style.willChange = "transform";
-        craneTrackRef.current.style.transform = `translate3d(${crane.x.toFixed(1)}px, 0, 0)`;
-      }
-      if (craneSwingRef.current) {
-        craneSwingRef.current.style.willChange = "transform";
-        craneSwingRef.current.style.transform = `rotate(${crane.swing.toFixed(2)}deg)`;
-      }
-
-      if (Math.abs(dx) > 0.2 || Math.abs(crane.swing) > 0.08) {
-        keepRunning = true;
-      } else {
-        crane.x = crane.targetX;
-        crane.swing = 0;
-        crane.active = false;
-        if (craneTrackRef.current) {
-          craneTrackRef.current.style.transform = `translate3d(${crane.x.toFixed(1)}px, 0, 0)`;
-          craneTrackRef.current.style.willChange = "auto";
-        }
-        if (craneSwingRef.current) {
-          craneSwingRef.current.style.transform = "rotate(0deg)";
-          craneSwingRef.current.style.willChange = "auto";
-        }
-      }
-    }
-
-    // 2. Active container drag (pure style.transform, zero React state)
+    // Apply the dragged box position before checking where the hook can descend.
     const g = gesture.current;
     if (g && g.moved && g.dirty) {
       g.dirty = false;
@@ -158,7 +129,77 @@ export default function EventsPage({
       }
     }
 
-    // 3. Active container 3D hover tilt (cached rect, zero layout thrash)
+    // 1. Crane tracking, vertical hoist, and pendulum lag.
+    const crane = craneState.current;
+    if (crane.active) {
+      const dx = crane.targetX - crane.x;
+      const vx = dx * crane.speed;
+      crane.x += vx;
+      const desiredSwing = launchingSlugRef.current
+        ? 0
+        : Math.max(-5, Math.min(5, -vx * 0.13));
+      crane.swing += (desiredSwing - crane.swing) * 0.22;
+
+      const sceneRect = sceneRectRef.current;
+      let targetY = crane.targetY;
+      if (sceneRect) {
+        const hookX = sceneRect.left + sceneRect.width * HOOK_CENTER_X + crane.x;
+        const swingAngle = ((Math.abs(crane.swing) + 1) * Math.PI) / 180;
+        const halfSpan = sceneRect.width * (HOOK_HALF_SPAN + HOOK_TIP_Y * Math.sin(swingAngle));
+        const tipSwingY = sceneRect.width * HOOK_HALF_SPAN * Math.sin(swingAngle);
+        let lowestTipY = sceneRect.bottom - HOOK_ROOF_GAP;
+
+        for (const cube of Object.values(cubeRefs.current)) {
+          const roof = cube?.getBoundingClientRect();
+          if (roof && hookX + halfSpan > roof.left && hookX - halfSpan < roof.right) {
+            lowestTipY = Math.min(lowestTipY, roof.top - HOOK_ROOF_GAP);
+          }
+        }
+
+        const minY = -sceneRect.width * 0.18;
+        const maxY = Math.max(minY, lowestTipY - sceneRect.top - sceneRect.width * HOOK_TIP_Y - tipSwingY);
+        targetY = Math.max(minY, Math.min(targetY, maxY));
+        crane.y = Math.min(crane.y + (targetY - crane.y) * crane.speed, maxY);
+      }
+
+      if (craneTrackRef.current) {
+        craneTrackRef.current.style.willChange = "transform";
+        craneTrackRef.current.style.transform = `translate3d(${crane.x.toFixed(1)}px, 0, 0)`;
+      }
+      if (craneSwingRef.current) {
+        craneSwingRef.current.style.willChange = "transform";
+        craneSwingRef.current.style.transform = `rotate(${crane.swing.toFixed(2)}deg)`;
+      }
+      if (craneDropRef.current) {
+        craneDropRef.current.style.willChange = "transform";
+        craneDropRef.current.style.transform = `translate3d(0, ${crane.y.toFixed(1)}px, 0)`;
+      }
+      if (cableSpoolRef.current && sceneRect) {
+        cableSpoolRef.current.style.willChange = "transform";
+        cableSpoolRef.current.style.transform = `scale3d(1, ${(Math.max(0, crane.y) / sceneRect.width).toFixed(4)}, 1)`;
+      }
+
+      if (Math.abs(dx) > 0.2 || Math.abs(targetY - crane.y) > 0.2 || Math.abs(crane.swing) > 0.08) {
+        keepRunning = true;
+      } else {
+        crane.x = crane.targetX;
+        crane.y = targetY;
+        crane.swing = 0;
+        crane.active = false;
+        if (craneTrackRef.current) {
+          craneTrackRef.current.style.transform = `translate3d(${crane.x.toFixed(1)}px, 0, 0)`;
+          craneTrackRef.current.style.willChange = "auto";
+        }
+        if (craneSwingRef.current) {
+          craneSwingRef.current.style.transform = "rotate(0deg)";
+          craneSwingRef.current.style.willChange = "auto";
+        }
+        if (craneDropRef.current) craneDropRef.current.style.willChange = "auto";
+        if (cableSpoolRef.current) cableSpoolRef.current.style.willChange = "auto";
+      }
+    }
+
+    // 2. Active container 3D hover tilt (cached rect, zero layout thrash)
     const h = hoverTarget.current;
     if (h && h.dirty && (!g || !g.moved)) {
       h.dirty = false;
@@ -258,6 +299,7 @@ export default function EventsPage({
       const relX = e.clientX - rect.left - rect.width * 0.1023;
       crane.speed = 0.24;
       crane.targetX = Math.max(minX, Math.min(maxX, relX));
+      crane.targetY = e.clientY - rect.top - rect.width * HOOK_TIP_Y;
       crane.active = true;
       scheduleFrame();
     };
@@ -266,6 +308,7 @@ export default function EventsPage({
       if (reducedMotion.matches || !finePointer.matches || launchingSlugRef.current) return;
       crane.speed = 0.24;
       crane.targetX = 0;
+      crane.targetY = 0;
       crane.active = true;
       scheduleFrame();
     };
@@ -364,58 +407,47 @@ export default function EventsPage({
           rotatorEl.style.transform = `translate3d(${straightenDx.toFixed(1)}px, ${straightenDy.toFixed(1)}px, 0) rotate(0deg)`;
         }
 
-        // Compute crane target on the straightened container's center & top steel roof.
-        const targetCenterX = slotRect.left + straightenDx + slotRect.width * 0.5;
-        const restCableX = sceneRect.left + sceneRect.width * 0.10228;
-        const targetCraneX = Math.max(
-          -sceneRect.width * 0.04,
-          Math.min(sceneRect.width * 0.85, targetCenterX - restCableX)
-        );
-
-        const restHookGrabY = sceneRect.top + sceneRect.width * 0.255;
-        const targetTopY = slotRect.top + straightenDy + slotRect.height * 0.215;
-        const dropY = Math.max(0, targetTopY - restHookGrabY);
-        const spoolScale = sceneRect.width > 0 ? dropY / sceneRect.width : 0;
-
-        // Trolley glides over the target immediately while tilted boxes straighten first.
+        // Aim at the rendered roof, which includes any drag and straightening transforms.
         const crane = craneState.current;
-        crane.speed = 0.38;
-        crane.targetX = targetCraneX;
-        crane.active = true;
-        scheduleFrame();
+        const aimAtRoof = () => {
+          const currentScene = sceneEl.getBoundingClientRect();
+          const roof = cubeRefs.current[slug]?.getBoundingClientRect();
+          if (!roof) return;
+          sceneRectRef.current = currentScene;
+          const centerX = (roof.left + roof.right) / 2;
+          crane.speed = 0.38;
+          crane.targetX = Math.max(
+            -currentScene.width * 0.04,
+            Math.min(currentScene.width * 0.85, centerX - currentScene.left - currentScene.width * HOOK_CENTER_X)
+          );
+          crane.targetY = roof.top - HOOK_ROOF_GAP - currentScene.top - currentScene.width * HOOK_TIP_Y;
+          crane.active = true;
+          scheduleFrame();
+        };
+
+        // Start the trolley while tilted boxes straighten, then correct to their final roof.
+        aimAtRoof();
 
         const straightenDelay = isTilted ? 280 : 0;
 
         const tDrop = setTimeout(() => {
-          if (craneDropRef.current) {
-            craneDropRef.current.style.willChange = "transform";
-            craneDropRef.current.style.transform = `translate3d(0, ${dropY.toFixed(1)}px, 0)`;
-          }
-          if (cableSpoolRef.current) {
-            cableSpoolRef.current.style.willChange = "transform";
-            cableSpoolRef.current.style.transform = `scale3d(1, ${spoolScale.toFixed(4)}, 1)`;
-          }
+          aimAtRoof();
         }, straightenDelay);
 
         const tLatch = setTimeout(() => {
           btnEl.dataset.latchPhase = "latched";
-        }, straightenDelay + 190);
+        }, straightenDelay + 250);
 
         const tLift = setTimeout(() => {
-          const liftedY = Math.max(0, dropY - 18);
-          const liftedScale = sceneRect.width > 0 ? liftedY / sceneRect.width : 0;
-          if (craneDropRef.current) {
-            craneDropRef.current.style.transform = `translate3d(0, ${liftedY.toFixed(1)}px, 0)`;
-          }
-          if (cableSpoolRef.current) {
-            cableSpoolRef.current.style.transform = `scale3d(1, ${liftedScale.toFixed(4)}, 1)`;
-          }
+          crane.targetY -= 18;
+          crane.active = true;
+          scheduleFrame();
           btnEl.dataset.latchPhase = "lifting";
-        }, straightenDelay + 310);
+        }, straightenDelay + 390);
 
         const tNav = setTimeout(() => {
           router.push(eventPath(slug));
-        }, straightenDelay + 560);
+        }, straightenDelay + 680);
 
         launchTimers.current.push(tDrop, tLatch, tLift, tNav);
       } else {
@@ -726,7 +758,13 @@ export default function EventsPage({
                         aria-label={`Explore ${event.title}`}
                       >
                         {animateEntrance && (
-                          <div className={styles.cube} aria-hidden="true">
+                          <div
+                            ref={(el) => {
+                              cubeRefs.current[event.slug] = el;
+                            }}
+                            className={styles.cube}
+                            aria-hidden="true"
+                          >
                             <div className={styles.faceBack} />
                             <div className={styles.faceTop} />
                             <div className={styles.faceBottom} />

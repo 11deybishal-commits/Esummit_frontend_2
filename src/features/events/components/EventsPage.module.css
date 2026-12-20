@@ -69,12 +69,10 @@
   transform-origin: top center;
   transform: scale3d(1, 0, 1);
   background: linear-gradient(90deg, #16181d, #484d57 50%, #16181d);
-  transition: transform 190ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .craneDrop {
   position: absolute;
   inset: 0;
-  transition: transform 190ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .connector { position: absolute; left: 9.43955cqw; top: 8.63102cqw; width: 1.75185cqw; height: .34722cqw; }
 .hook { position: absolute; left: 2.25696cqw; top: 8.97824cqw; width: 16.16083cqw; height: 18.39444cqw; object-fit: cover; }
