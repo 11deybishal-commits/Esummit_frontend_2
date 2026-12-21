@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useScrollReveal } from "@/features/home/hooks/useScrollReveal";
+import { AirPressureStation } from "./AirPressureStation";
 import { GlanceHeadingWordmark } from "./BlueprintHeadings";
 import type { ShutterState } from "./HomeHero";
 import styles from "./ToolboxSection.module.css";
@@ -124,14 +125,7 @@ export function ToolboxSection({
       <div className={styles.bayMarker} aria-hidden="true">
         <span>SERVICE BAY / 01</span>
       </div>
-      <Image
-        src="/images/homepage/garage-air-hose.svg"
-        alt=""
-        width={320}
-        height={590}
-        className={styles.airStation}
-        aria-hidden="true"
-      />
+      <AirPressureStation dimmed={spotlightId !== null} />
 
       <button
         type="button"

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type RefObject } from "react";
 import Image from "next/image";
+import { ESummitLogo } from "./ESummitLogo";
 import styles from "./HomeHero.module.css";
 
 export type ShutterState = "closed" | "opening" | "open";
@@ -78,15 +79,7 @@ export function HomeHero({ shutterState = "open", headingRef }: HomeHeroProps) {
           </h1>
 
           <div className={styles.heroWordmark}>
-            <Image
-              src="/images/homepage/esummit-wordmark.png"
-              alt=""
-              aria-hidden="true"
-              width={1792}
-              height={768}
-              priority
-              className={styles.wordmarkImage}
-            />
+            <ESummitLogo variant="hero" />
           </div>
 
           <p className={styles.heroYear} aria-hidden="true">

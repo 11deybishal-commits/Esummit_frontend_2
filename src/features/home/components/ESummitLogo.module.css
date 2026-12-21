@@ -7,6 +7,12 @@
   animation: logoEntrance 1100ms cubic-bezier(0.16, 1, 0.3, 1) 140ms backwards;
 }
 
+.logoWrap[data-variant="hero"] {
+  width: 100%;
+  margin-top: 0;
+  animation: none;
+}
+
 @keyframes logoEntrance {
   from {
     opacity: 0;

@@ -34,7 +34,7 @@ export function SpeakerDetails({
 
       <div className={styles.detailWrap}>
         <Link href="/speakers" className={styles.showAllLink}>
-          ← All speakers
+          ← Our speakers
         </Link>
 
         <div className={styles.detailPostcardWrap}>
