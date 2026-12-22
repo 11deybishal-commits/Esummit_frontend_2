@@ -34,20 +34,6 @@
   white-space: nowrap;
 }
 
-.airStation {
-  position: absolute;
-  z-index: 1;
-  top: 24%;
-  right: clamp(24px, 4vw, 84px);
-  width: clamp(185px, 17vw, 275px);
-  height: auto;
-  opacity: 0.76;
-  filter: brightness(1.08) drop-shadow(0 25px 25px rgb(0 0 0 / 0.65));
-  transform: rotate(4deg);
-  pointer-events: none;
-  user-select: none;
-}
-
 .scrim {
   position: fixed;
   inset: 0;

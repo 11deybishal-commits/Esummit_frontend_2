@@ -146,13 +146,95 @@
 }
 
 .wordmarkLetter {
+  cursor: pointer;
+  outline: none;
   animation: wordmarkRise 0.28s var(--ease) var(--letter-delay, 0.03s) both;
+}
+
+.wordmarkLetterBody {
+  transform-box: fill-box;
+  transform-origin: 50% 65%;
+  transition: transform 240ms cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+.wordmarkLetter:hover .wordmarkLetterBody,
+.wordmarkLetter[data-active="true"] .wordmarkLetterBody {
+  transform: translateY(-7px) scale(1.03);
+}
+
+.sponsorN:hover .wordmarkLetterBody,
+.sponsorN[data-active="true"] .wordmarkLetterBody {
+  transform: translateY(-9px) rotate(-2deg) scale(1.035);
+}
+
+.sponsorO2:hover .wordmarkLetterBody,
+.sponsorO2[data-active="true"] .wordmarkLetterBody {
+  transform: translateY(-9px) rotate(2deg) scale(1.035);
+}
+
+.sponsorR:hover .wordmarkLetterBody,
+.sponsorR[data-active="true"] .wordmarkLetterBody {
+  transform: translateY(-8px) rotate(1.8deg) scale(1.03);
+}
+
+.sponsorRackUpper,
+.sponsorRackLower {
+  transition: transform 320ms cubic-bezier(0.22, 1.28, 0.36, 1);
+}
+
+.sponsorS1:hover .sponsorRackUpper,
+.sponsorS1[data-active="true"] .sponsorRackUpper {
+  transform: translateX(7px);
+}
+
+.sponsorS1:hover .sponsorRackLower,
+.sponsorS1[data-active="true"] .sponsorRackLower {
+  transform: translateX(-7px);
+}
+
+.sponsorCrane {
+  transform-box: fill-box;
+  transform-origin: 25% 20%;
+  transition: transform 340ms cubic-bezier(0.22, 1.28, 0.36, 1);
+}
+
+.sponsorP:hover .sponsorCrane,
+.sponsorP[data-active="true"] .sponsorCrane {
+  transform: rotate(-1.6deg) translateY(-2px);
+}
+
+.sponsorBeacon {
+  transition: fill 200ms ease, transform 200ms ease;
+}
+
+.sponsorP:hover .sponsorBeacon,
+.sponsorP[data-active="true"] .sponsorBeacon {
+  fill: #ffe07d;
 }
 
 .wordmarkPendulum {
   transform-box: fill-box;
   transform-origin: 50% 0%;
   animation: pendulumSettle 0.38s var(--ease) 0.07s both;
+  transition: transform 360ms cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+.sponsorO1:hover .wordmarkPendulum,
+.sponsorO1[data-active="true"] .wordmarkPendulum {
+  animation: containerPlayfulSwing 1100ms ease-in-out infinite;
+}
+
+@keyframes containerPlayfulSwing {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  25% {
+    transform: rotate(-3.2deg) translateY(-4px);
+  }
+  65% {
+    transform: rotate(3.2deg) translateY(-2px);
+  }
 }
 
 /* 4x4 Bay Grid */
