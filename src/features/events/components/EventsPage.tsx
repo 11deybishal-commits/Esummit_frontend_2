@@ -803,7 +803,12 @@ export default function EventsPage({
                               <span className={styles.hoverGlare} aria-hidden="true" />
                             </>
                           )}
-                          <span className={styles.label}>{layout.label}</span>
+                          <span
+                            className={styles.label}
+                            data-color={event.color.trim().toLowerCase().replace(/\s+/g, "-")}
+                          >
+                            {layout.label}
+                          </span>
                         </div>
                       </button>
                     </div>

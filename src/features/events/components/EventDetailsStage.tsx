@@ -8,6 +8,7 @@ import styles from "./EventDetails.module.css";
 interface EventDetailsStageProps {
   asset: string;
   title: string;
+  color?: string;
   children: ReactNode;
   backHref?: string;
   backLabel?: string;
@@ -16,10 +17,12 @@ interface EventDetailsStageProps {
 export function EventDetailsStage({
   asset,
   title,
+  color,
   children,
   backHref = "/events",
   backLabel = "Back to events",
 }: EventDetailsStageProps) {
+  const containerTone = color?.trim().toLowerCase().replace(/\s+/g, "-");
   const containerRef = useRef<HTMLElement | null>(null);
   const rafRef = useRef(0);
 
@@ -69,6 +72,7 @@ export function EventDetailsStage({
         <section
           ref={containerRef}
           className={styles.container}
+          data-color={containerTone}
           aria-label={`${title} container`}
           onPointerMove={handleMove}
           onPointerLeave={handleLeave}
