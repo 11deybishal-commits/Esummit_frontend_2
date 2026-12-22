@@ -506,7 +506,7 @@
     width: 100%;
     aspect-ratio: auto;
     min-height: 100svh;
-    padding: 96px 16px 64px;
+    padding: 96px 16px 72px;
     display: flex;
     flex-direction: column;
     gap: 18px;
@@ -526,7 +526,7 @@
   .dustPuff { left: 4%; right: 4%; bottom: -8%; height: 26%; }
   .shockwaveRing { left: 6%; right: 6%; bottom: -6%; height: 20%; }
   .contactShadow { left: 6%; right: 6%; bottom: -6%; height: 14%; }
-  .container { --depth: 10px; }
+  .container { --depth: 10px; touch-action: pan-y; cursor: pointer; }
   .cube { inset: 0; }
   .faceFront { clip-path: none; overflow: hidden; border-radius: 4px; }
   .faceFront img { width: 148.122% !important; height: 177.5% !important; max-width: none; left: -23.944% !important; top: -40% !important; }

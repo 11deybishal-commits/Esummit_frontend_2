@@ -187,7 +187,7 @@
   margin: 0;
   color: #fff;
   font-family: var(--font-event-display), sans-serif;
-  font-size: clamp(2.8rem, 5.4vw, 5rem);
+  font-size: clamp(1.85rem, 8.5vw, 5rem);
   font-weight: 900;
   letter-spacing: -0.055em;
   line-height: 0.95;
@@ -287,7 +287,7 @@
 .workshopStandaloneIntro h1 {
   margin: 0;
   font-family: var(--font-event-display), sans-serif;
-  font-size: clamp(2.6rem, 6vw, 5.5rem);
+  font-size: clamp(1.85rem, 8vw, 5.5rem);
   font-weight: 900;
   line-height: 1;
   letter-spacing: -0.05em;
@@ -629,7 +629,7 @@
   column-gap: 0.32em;
   row-gap: 0.06em;
   font-family: var(--font-event-display), sans-serif;
-  font-size: clamp(2.6rem, 6.2vw, 5.2rem);
+  font-size: clamp(1.8rem, 8vw, 5.2rem);
   font-weight: 900;
   line-height: 0.96;
   letter-spacing: -0.025em;
@@ -736,7 +736,7 @@
 .eventTitle {
   margin: 0;
   font-family: var(--font-event-display), sans-serif;
-  font-size: clamp(2rem, 4.4vw, 3.7rem);
+  font-size: clamp(1.65rem, 7vw, 3.7rem);
   font-weight: 900;
   line-height: 0.98;
   letter-spacing: -0.02em;
@@ -1065,6 +1065,16 @@
     display: none;
   }
 
+  .workshopDetailPanel {
+    padding: 22px 18px;
+  }
+
+  .workshopRegister {
+    width: 100%;
+    max-width: 320px;
+    gap: 16px;
+  }
+
   .workshopSection ul {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1074,23 +1084,31 @@
   }
 
   .workshopCard {
-    min-height: 170px;
+    min-height: 160px;
+    padding: 18px 16px;
+  }
+
+  .container {
+    min-height: auto;
+    padding: 24px 18px;
   }
 
   .containerInner {
-    min-height: 440px;
+    min-height: 360px;
+  }
+
+  .manifestTopBar {
+    padding: 12px 14px;
   }
 
   .manifestBody {
-    height: 280px;
+    height: auto;
+    min-height: 180px;
+    padding: 16px 14px;
   }
 
   .specsRow {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .container {
-    padding: 28px 24px;
   }
 }
 
