@@ -1152,7 +1152,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 24px;
+  gap: 38px;
 }
 
 .detailPostcardWrap {
@@ -1214,6 +1214,11 @@
     grid-template-columns: 1fr;
   }
 
+  .spotlightBackdrop .spotlightStampRow {
+    padding-right: 48px;
+    flex-wrap: wrap;
+  }
+
   .spotlightPhotoFrame {
     max-width: 260px;
     margin: 0 auto;
@@ -1230,10 +1235,7 @@
 
 @media (max-width: 600px) {
   .tieAnchor {
-    right: -18px;
-    width: 82px;
-    height: 390px;
-    opacity: 0.7;
+    display: none;
   }
 
   .flowShell,
@@ -1246,12 +1248,22 @@
     align-items: center;
   }
 
-  .spotlightWrap {
+  .spotlightWrap,
+  .detailPostcardWrap {
     transform: rotate(0deg);
+  }
+
+  .spotlightCard {
+    padding: 24px 18px 20px;
   }
 
   .spotlightShadow {
     transform: translate(8px, 10px);
+  }
+
+  .spotlightNav {
+    gap: 8px;
+    flex-wrap: wrap;
   }
 
   .navButton {
