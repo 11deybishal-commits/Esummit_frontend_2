@@ -10,6 +10,12 @@
   user-select: none;
 }
 
+@media (max-width: 767px) {
+  .workshopsWrap {
+    width: min(100%, 420px);
+  }
+}
+
 .svg {
   display: block;
   width: 100%;

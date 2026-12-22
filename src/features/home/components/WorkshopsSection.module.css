@@ -460,9 +460,10 @@
 
 .placardAction {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.65rem 1rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding-top: 0.85rem;
 }
