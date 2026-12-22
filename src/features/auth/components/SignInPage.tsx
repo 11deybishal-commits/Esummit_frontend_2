@@ -8,12 +8,12 @@ interface SignInPageProps {
 export default function SignInPage({ callbackUrl }: SignInPageProps) {
   return (
     <div
-      className="flex min-h-dvh w-full items-center justify-center bg-neutral-950 bg-cover bg-center bg-no-repeat px-4 pb-12 pt-28 lg:pt-36"
+      className="flex min-h-dvh w-full items-center justify-center bg-neutral-950 bg-cover bg-center bg-no-repeat px-4 pb-12 pt-24 sm:pt-28 lg:pt-36"
       style={{ backgroundImage: "url('/images/signin/bg.png')" }}
     >
       <section
         aria-labelledby="sign-in-heading"
-        className="w-full max-w-md rounded-3xl border border-white/20 bg-neutral-900/20 px-7 py-10 text-center shadow-2xl backdrop-blur-sm sm:px-10 sm:py-12"
+        className="w-full max-w-md rounded-3xl border border-white/20 bg-neutral-900/20 px-5 py-8 text-center shadow-2xl backdrop-blur-sm sm:px-10 sm:py-12"
       >
         <h1
           id="sign-in-heading"
