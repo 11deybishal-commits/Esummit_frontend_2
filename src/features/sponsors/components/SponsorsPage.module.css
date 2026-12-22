@@ -1270,6 +1270,9 @@
 }
 
 @media (max-width: 639px) {
+  .card {
+    aspect-ratio: 16 / 10;
+  }
   .plate {
     padding: 15px 15px 12px;
   }
@@ -1294,6 +1297,22 @@
   }
   .nameplateName {
     font-size: 11.5px;
+  }
+  .nameplateTag {
+    max-width: 120px;
+  }
+  .modalBody {
+    padding: 56px 20px 32px;
+  }
+  .modalLogoStage {
+    height: 170px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 379px) {
+  .nameplateTag {
+    display: none;
   }
 }
 
