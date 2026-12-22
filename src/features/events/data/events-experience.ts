@@ -208,7 +208,7 @@ export const mockEvents: SummitEvent[] = [
   },
 ];
 
-// Frame 2007:479 exact container placements and label coordinates.
+// Frame 2007:479 exact container placements and label coordinates (with nagpur-startup seated cleanly without overlap).
 export const eventLayouts: Record<string, EventCanvasLayout> = {
   monopoly: {
     label: "MONOPOLY",
@@ -245,14 +245,14 @@ export const eventLayouts: Record<string, EventCanvasLayout> = {
   },
   "nagpur-startup": {
     label: "NAGPUR\nSTARTUP",
-    rotation: -51.20269658809699,
-    x: -133,
-    y: 884,
-    labelX: 156.99538525589742,
-    labelY: 122,
+    rotation: 0,
+    x: -92,
+    y: 466,
+    labelX: 157,
+    labelY: 120,
     labelWidth: 317,
-    labelRotation: 0.3348406637181611,
-    fontSize: 56,
+    labelRotation: 0,
+    fontSize: 54,
   },
   "startup-street": {
     label: "STARTUP\nSTREET",
