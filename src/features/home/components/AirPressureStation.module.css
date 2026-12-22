@@ -1,6 +1,6 @@
 .airStation {
   position: absolute;
-  z-index: 5;
+  z-index: 3;
   top: 24%;
   right: clamp(24px, 4vw, 84px);
   width: clamp(185px, 17vw, 275px);
