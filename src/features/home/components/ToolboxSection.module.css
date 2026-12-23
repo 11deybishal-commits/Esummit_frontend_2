@@ -576,9 +576,26 @@
   }
 }
 
-@media (max-width: 1100px) {
-  .airStation {
-    display: none;
+@media (max-width: 899px) {
+  .header {
+    margin-bottom: clamp(3rem, 6svh, 4.25rem);
+  }
+
+  .card[data-open="true"] {
+    scroll-margin-top: 160px;
+  }
+
+  .risingPanel {
+    padding: clamp(0.5rem, 2cqw, 0.85rem) clamp(0.75rem, 2.5cqw, 1.15rem) clamp(0.85rem, 3cqw, 1.35rem);
+  }
+
+  .panelTitle {
+    font-size: clamp(1rem, 6.4cqw, 1.85rem);
+  }
+
+  .panelDescription {
+    margin: clamp(0.2rem, 1.2cqw, 0.4rem) 0 clamp(0.4rem, 2cqw, 0.75rem);
+    font-size: clamp(0.75rem, 4cqw, 1.1rem);
   }
 }
 

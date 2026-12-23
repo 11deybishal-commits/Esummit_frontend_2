@@ -625,6 +625,13 @@
   }
 }
 
+@media (max-width: 640px) {
+  .heroColumn {
+    width: 100%;
+    max-width: 26rem;
+  }
+}
+
 @media (max-width: 1100px) {
   .garageScene {
     display: none;

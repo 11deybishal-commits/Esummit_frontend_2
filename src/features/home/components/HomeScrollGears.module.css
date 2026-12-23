@@ -59,6 +59,12 @@
   pointer-events: none;
 }
 
+@media (max-width: 639px) {
+  .gearsCluster {
+    width: clamp(13rem, min(54vw, 40svh), 20rem);
+  }
+}
+
 @media (min-width: 900px) {
   .gearsCluster {
     width: clamp(23rem, min(42vw, 68svh), 44rem);

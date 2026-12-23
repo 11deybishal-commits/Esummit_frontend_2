@@ -245,6 +245,14 @@
   }
 }
 
+@media (max-width: 640px) {
+  .airStation {
+    top: 18%;
+    right: 4px;
+    width: clamp(110px, 25vw, 155px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .airStation,
   .needleGroup,

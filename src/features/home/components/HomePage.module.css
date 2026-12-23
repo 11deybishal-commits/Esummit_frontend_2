@@ -268,10 +268,10 @@
   .startButton { font-size: clamp(1.1rem, 5vw, 1.6rem); padding: 0.45em 1.4em; }
 }
 
-@media (max-height: 550px) and (min-width: 641px) {
-  .shutterContent { min-height: 0; }
-  .welcome { font-size: clamp(1.1rem, 4.2vh, 2rem); }
-  .startButton { margin-top: 1rem; font-size: clamp(1rem, 4.5vh, 1.6rem); }
+@media (max-height: 550px) {
+  .shutterContent { min-height: 0; padding: 20px 16px; }
+  .welcome { font-size: clamp(1rem, 4.2vh, 1.8rem); }
+  .startButton { margin-top: 0.9rem; font-size: clamp(1rem, 4.2vh, 1.5rem); }
 }
 
 .pageDiamondBackdrop {
