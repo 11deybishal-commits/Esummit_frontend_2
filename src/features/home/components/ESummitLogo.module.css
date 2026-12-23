@@ -1,7 +1,7 @@
 .logoWrap {
   position: relative;
-  width: min(92vw, 900px, 115svh);
-  max-width: 100%;
+  width: 100%;
+  max-width: min(92vw, 900px, 115svh);
   margin-top: clamp(0.15rem, 1vh, 0.5rem);
   user-select: none;
   animation: logoEntrance 1100ms cubic-bezier(0.16, 1, 0.3, 1) 140ms backwards;

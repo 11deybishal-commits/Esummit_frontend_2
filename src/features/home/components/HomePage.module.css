@@ -74,6 +74,7 @@
   position: absolute;
   inset: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   transform: translate3d(0, 0, 0);
   transition: transform 1550ms cubic-bezier(0.66, 0.02, 0.18, 1) 300ms;
@@ -131,6 +132,8 @@
   position: relative;
   display: flex;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   height: 100%;
   min-height: 0;
   flex-direction: column;
@@ -166,8 +169,8 @@
   font-size: clamp(1.45rem, min(3.6vw, 5.4svh), 3.25rem);
   letter-spacing: 0.16em;
   text-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.32),
-    4px 6px 0 rgba(0, 0, 0, 0.24);
+    0 1px 0 rgba(255, 255, 255, 0.42),
+    0 3px 8px rgba(0, 0, 0, 0.28);
   animation: titleZoom 1100ms cubic-bezier(.16, 1, .3, 1) 80ms backwards;
 }
 
@@ -181,6 +184,8 @@
   display: flex;
   justify-content: center;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   margin-top: clamp(0.15rem, 1.2vh, 0.65rem);
 }
 
@@ -263,9 +268,76 @@
 }
 
 @media (max-width: 640px) {
-  .shutterContent { min-height: 0; }
-  .welcome { font-size: clamp(1.15rem, 5.2vw, 1.8rem); letter-spacing: 0.14em; }
-  .startButton { font-size: clamp(1.1rem, 5vw, 1.6rem); padding: 0.45em 1.4em; }
+  .shutterStage {
+    transition: background-color 650ms ease 550ms;
+  }
+
+  .shutterStage[data-state="opening"]::before {
+    animation: topMaskClear 380ms ease 920ms forwards;
+  }
+
+  .shutterViewport {
+    perspective: none;
+    transition: opacity 360ms ease 980ms;
+  }
+
+  .shutter {
+    transition: transform 1150ms cubic-bezier(0.66, 0.02, 0.18, 1) 140ms;
+  }
+
+  .shutterStage[data-state="opening"] .shutter {
+    transform: translate3d(0, -104%, 0);
+  }
+
+  .shutterStage[data-state="opening"] .welcome {
+    animation: letteringAwayMobile 380ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  .shutterStage[data-state="opening"] .summit {
+    animation: letteringAwayMobile 420ms cubic-bezier(0.4, 0, 0.2, 1) 40ms both;
+  }
+
+  .shutterStage[data-state="opening"] .startButton {
+    animation: letteringAwayMobile 320ms ease both;
+  }
+
+  .shutterContent {
+    min-height: 0;
+    padding: 28px 26px;
+    perspective: none;
+  }
+
+  .welcome {
+    font-size: clamp(1.05rem, 4.8vw, 1.6rem);
+    letter-spacing: 0.14em;
+  }
+
+  .summit {
+    padding-inline: 2px;
+  }
+
+  .startButton {
+    font-size: clamp(1rem, 4.6vw, 1.45rem);
+    padding: 0.48em 1.45em;
+  }
+}
+
+@keyframes letteringAwayMobile {
+  to {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.97);
+  }
+}
+
+@keyframes rollerSpinMobile {
+  30% {
+    transform: scaleY(1.08);
+    filter: brightness(1.1);
+  }
+  100% {
+    transform: translateY(-18px) scaleY(1.14);
+    opacity: 0;
+  }
 }
 
 @media (max-height: 550px) {
@@ -346,4 +418,15 @@
   20% { transform: scaleY(1.1); }
   70% { transform: scaleY(1.6); filter: brightness(1.2); }
   100% { transform: translateY(-35px) scaleY(1.8); }
+}
+
+@media (max-width: 640px) {
+  .railLeft,
+  .railRight {
+    transition: opacity 360ms ease 920ms;
+  }
+
+  .shutterStage[data-state="opening"] .roller {
+    animation: rollerSpinMobile 1250ms ease both;
+  }
 }
