@@ -677,7 +677,10 @@ export default function EventsPage({
                         onPointerEnter={(e) => handleContainerPointerEnter(event.slug, e)}
                         onPointerDown={(e) => {
                           if (e.button !== 0 || launchingSlugRef.current) return;
-                          e.currentTarget.setPointerCapture(e.pointerId);
+                          const canDrag = e.pointerType === "mouse" && window.innerWidth > 900;
+                          if (canDrag) {
+                            e.currentTarget.setPointerCapture(e.pointerId);
+                          }
                           const current = positionsRef.current[event.slug];
                           gesture.current = {
                             slug: event.slug,
@@ -706,6 +709,14 @@ export default function EventsPage({
                           const dy = e.clientY - g.startY;
                           const vx = e.clientX - g.lastX;
                           g.lastX = e.clientX;
+
+                          const canDrag = e.pointerType === "mouse" && window.innerWidth > 900;
+                          if (!canDrag) {
+                            if (!g.moved && Math.hypot(dx, dy) >= 10) {
+                              g.moved = true;
+                            }
+                            return;
+                          }
 
                           if (!g.moved && Math.hypot(dx, dy) >= 6) {
                             g.moved = true;
