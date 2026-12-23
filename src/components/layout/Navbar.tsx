@@ -8,7 +8,7 @@ import { publicNavigation } from "@/config/navigation";
 import styles from "./Navbar.module.css";
 
 const primaryLinks = publicNavigation.filter(({ href }) =>
-  href !== "/" && href !== "/contact" && href !== "/gallery"
+  href !== "/" && href !== "/contact" && href !== "/gallery" && href !== "/team"
 );
 
 function isRouteActive(pathname: string, href: string) {
