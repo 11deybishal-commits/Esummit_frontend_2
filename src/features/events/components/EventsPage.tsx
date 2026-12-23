@@ -36,7 +36,7 @@ const DROP_CHOREOGRAPHY: Record<
 
 const CONTAINER_PALETTES: Record<string, { top: string; side: string; dark: string }> = {
   purple: { top: "#8d2cc0", side: "#5a167f", dark: "#340a4d" },
-  yellow: { top: "#ffd426", side: "#c89707", dark: "#846102" },
+  yellow: { top: "#b88706", side: "#8a6204", dark: "#573d02" },
   orange: { top: "#ff721c", side: "#c84a05", dark: "#802b01" },
   blue: { top: "#3b6fd0", side: "#22468d", dark: "#122958" },
   pink: { top: "#ff66a6", side: "#c53b76", dark: "#7f2049" },
@@ -786,7 +786,10 @@ export default function EventsPage({
                           </div>
                         )}
 
-                        <div className={styles.faceFront}>
+                        <div
+                          className={styles.faceFront}
+                          data-color={event.color.trim().toLowerCase().replace(/\s+/g, "-")}
+                        >
                           <Image
                             src={event.asset}
                             alt=""

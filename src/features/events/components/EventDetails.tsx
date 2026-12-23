@@ -60,7 +60,7 @@ export async function EventDetails({ event, workshop }: { event: SummitEvent; wo
       ) : event.slug === "workshops" ? (
         <WorkshopsContent asset={event.asset} bayLabel={bayLabel} />
       ) : (
-        <EventDetailsStage asset={event.asset} title={event.title}>
+        <EventDetailsStage asset={event.asset} title={event.title} color={event.color}>
           <EventDetailsContent event={event} bayLabel={bayLabel} />
         </EventDetailsStage>
       )}

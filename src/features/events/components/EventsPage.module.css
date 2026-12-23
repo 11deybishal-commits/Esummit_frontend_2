@@ -340,6 +340,10 @@
 
 .faceFront img { object-fit: cover; pointer-events: none; }
 
+.faceFront[data-color="yellow"] img {
+  filter: brightness(0.62) saturate(1.2) contrast(1.06) hue-rotate(-6deg);
+}
+
 .faceFront::after {
   content: "";
   position: absolute;
@@ -417,6 +421,7 @@
   line-height: 0.96;
   text-align: center;
   white-space: pre-line;
+  color: #ffffff;
   text-shadow: 0 .23148cqw .26cqw rgb(0 0 0 / 0.9);
   pointer-events: none;
 }

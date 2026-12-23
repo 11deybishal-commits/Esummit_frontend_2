@@ -91,6 +91,15 @@
   --ry: 0deg;
   --spot-x: 50%;
   --spot-y: 50%;
+  --stage-ink: #ffffff;
+  --stage-presents: #f4ead8;
+  --stage-accent: #ffffff;
+  --stage-subtitle: rgb(255 255 255 / 0.94);
+  --stage-title-shadow: 0 6px 18px rgb(0 0 0 / 0.58);
+  --stage-text-shadow: 0 2px 10px rgb(0 0 0 / 0.58);
+  --stage-scrim: linear-gradient(105deg, rgb(0 0 0 / 0.16) 0%, transparent 65%);
+  --stage-stamp-bg: rgb(1 1 2 / 0.78);
+  --stage-stamp-ink: #f4e9d6;
   position: relative;
   display: flex;
   min-height: max(620px, calc(100svh - 112px));
@@ -103,6 +112,39 @@
   transform: perspective(1400px) rotateX(var(--rx)) rotateY(var(--ry));
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
   animation: containerArrive 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.container[data-color="yellow"] .art {
+  filter: brightness(0.62) saturate(1.2) contrast(1.06) hue-rotate(-6deg);
+}
+
+.container[data-color="yellow"] {
+  --stage-scrim: linear-gradient(105deg, rgb(64 40 0 / 0.28) 0%, transparent 65%);
+}
+
+.container[data-color="pink"] {
+  --stage-scrim: linear-gradient(105deg, rgb(68 10 38 / 0.24) 0%, transparent 65%);
+}
+
+.container[data-color="orange"] {
+  --stage-scrim: linear-gradient(105deg, rgb(56 18 0 / 0.24) 0%, transparent 65%);
+}
+
+.container[data-color="red"] {
+  --stage-scrim: linear-gradient(105deg, rgb(58 0 0 / 0.26) 0%, transparent 65%);
+}
+
+.container[data-color="dark-green"] {
+  --stage-scrim: linear-gradient(105deg, rgb(0 20 8 / 0.24) 0%, transparent 65%);
+}
+
+.container[data-color="royal-blue"],
+.container[data-color="blue"] {
+  --stage-scrim: linear-gradient(105deg, rgb(4 16 42 / 0.24) 0%, transparent 65%);
+}
+
+.container[data-color="purple"] {
+  --stage-scrim: linear-gradient(105deg, rgb(24 6 38 / 0.28) 0%, transparent 65%);
 }
 
 /* Exact container-image framing so corner twistlocks, hazard bars & ribs frame the card cleanly */
@@ -122,12 +164,14 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(
-    460px circle at var(--spot-x) var(--spot-y),
-    rgb(255 255 255 / 0.14) 0%,
-    transparent 70%
-  );
-  mix-blend-mode: soft-light;
+  background:
+    radial-gradient(
+      460px circle at var(--spot-x) var(--spot-y),
+      rgb(255 255 255 / 0.14) 0%,
+      transparent 70%
+    ),
+    var(--stage-scrim);
+  mix-blend-mode: normal;
 }
 
 .containerInner {
@@ -608,8 +652,8 @@
   font-weight: 800;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #f4ead8;
-  text-shadow: 0 2px 8px rgb(0 0 0 / 0.55);
+  color: var(--stage-presents);
+  text-shadow: var(--stage-text-shadow);
 }
 
 .wordReveal {
@@ -619,7 +663,7 @@
 }
 
 .presentsWord {
-  color: #ffffff;
+  color: var(--stage-accent);
 }
 
 .introTitle {
@@ -634,8 +678,8 @@
   line-height: 0.96;
   letter-spacing: -0.025em;
   text-transform: uppercase;
-  color: #ffffff;
-  text-shadow: 0 6px 18px rgb(0 0 0 / 0.55);
+  color: var(--stage-ink);
+  text-shadow: var(--stage-title-shadow);
 }
 
 .titleWordClip {
@@ -654,8 +698,8 @@
   margin: 4px 0 0;
   font-size: clamp(0.96rem, 1.35vw, 1.15rem);
   font-weight: 700;
-  color: rgb(255 255 255 / 0.9);
-  text-shadow: 0 2px 8px rgb(0 0 0 / 0.52);
+  color: var(--stage-subtitle);
+  text-shadow: var(--stage-text-shadow);
   opacity: 0;
   animation: wordSlideUp 620ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 1000ms) both;
 }
@@ -718,8 +762,8 @@
   display: inline-block;
   padding: 3px 10px;
   border-radius: 4px;
-  background: rgb(1 1 2 / 0.78);
-  color: #f4e9d6;
+  background: var(--stage-stamp-bg);
+  color: var(--stage-stamp-ink);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -729,8 +773,8 @@
 .subtitlePill {
   font-size: 13px;
   font-weight: 700;
-  color: rgb(255 255 255 / 0.94);
-  text-shadow: 0 2px 6px rgb(0 0 0 / 0.55);
+  color: var(--stage-subtitle);
+  text-shadow: var(--stage-text-shadow);
 }
 
 .eventTitle {
@@ -741,8 +785,8 @@
   line-height: 0.98;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: #ffffff;
-  text-shadow: 0 4px 12px rgb(0 0 0 / 0.5);
+  color: var(--stage-ink);
+  text-shadow: var(--stage-title-shadow);
 }
 
 /* ================= CREAM / PARCHMENT MANIFEST PLATE ================= */
