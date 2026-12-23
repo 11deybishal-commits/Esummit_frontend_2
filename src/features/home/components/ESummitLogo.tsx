@@ -299,7 +299,7 @@ export function ESummitLogo({ variant = "shutter" }: ESummitLogoProps) {
           {...letterProps("M1", "Top M box")}
         >
           <rect x="570" y="42" width="176" height="138" fill="transparent" />
-          <g className={styles.letterBody} filter={active === "M1" || active === "M2" ? "url(#esummit-gold-glow)" : "url(#esummit-cast-shadow)"}>
+          <g className={styles.letterBody} filter={active === "M1" || active === "M2" ? `url(#${goldGlowId})` : `url(#${castShadowId})`}>
             {/* Right 3D Side Face */}
             <polygon points="722,52 742,56 742,174 722,176" fill="#ffffff" stroke="#1b1d1e" strokeWidth="2.4" strokeLinejoin="round" />
             {/* Front Upper M Box with two vertical arch slots */}
