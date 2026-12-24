@@ -2,11 +2,11 @@ import { Mail, Phone } from "lucide-react";
 import styles from "./ContactPage.module.css";
 
 const contacts = [
-  { name: "Lissa Jain", role: "General Contact", phone: "8247356294", email: "esummit@iiitn.ac.in" },
-  { name: "Lakshya Rajdev", role: "Corporate Team", phone: "7889296396", email: "esummit.externalrelations@iiitn.ac.in" },
-  { name: "Chakshu Shetty", role: "Marketing Team", phone: "8328036108", email: "esummit.externalrelations@iiitn.ac.in" },
-  { name: "Priyanka Pawar", role: "Hospitality Team", phone: "8055016110", email: "esummit.externalrelations@iiitn.ac.in" },
-  { name: "Dhruv Khandelwal", role: "Technical Support", phone: "9389884955", email: "esummit@iiitn.ac.in" },
+  { name: "Priya Basumatary", role: "General Contact", phone: "863817 9305", email: "bt25cse056@iiitn.ac.in" },
+  { name: "Harshit Soni", role: "Corporate Team", phone: "63996 53369", email: "bt25eci010@iiitn.ac.in" },
+  { name: "Udbhav Krishn", role: "Marketing Team", phone: "95714 14072", email: "bt25csd003@iiitn.ac.in" },
+  { name: "Balwant Yadav", role: "Hospitality Team", phone: "81035 41189", email: "bt25ece052@iiitn.ac.in" },
+  { name: "Lakshit Verma", role: "Technical Support", phone: "81078 30244", email: "bt25csh002@iiitn.ac.in" },
 ];
 
 export default function ContactPage() {
