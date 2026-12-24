@@ -4,7 +4,7 @@ This repository holds the shared frontend foundation for E-Summit. Each feature 
 
 ## Local development
 
-Use npm and commit changes to `package-lock.json` together with dependency updates. Use a current Node.js LTS release (Node 24 recommended).
+Use npm 12.2.3, as declared in `package.json`, and commit changes to `package-lock.json` together with dependency updates. Use Node.js 24.15 or newer. Older npm versions can rewrite lockfile metadata even when dependencies have not changed. Run `npm ci` for a clean install from the committed lockfile.
 
 ```sh
 npm ci
