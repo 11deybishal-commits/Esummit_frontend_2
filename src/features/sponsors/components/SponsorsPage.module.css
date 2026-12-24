@@ -245,7 +245,6 @@
   padding: 0;
   margin: 0;
   list-style: none;
-  perspective: 1200px;
 }
 
 .slot {
@@ -263,7 +262,6 @@
   position: relative;
   aspect-ratio: 5 / 4;
   filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.48));
-  will-change: transform;
 }
 
 .plate {
@@ -775,7 +773,7 @@
   transition: transform 0.25s var(--ease), color 0.25s var(--ease);
 }
 
-/* Specular Sheen & Pointer Glare */
+/* Specular Sheen & Hover Glare */
 .hoverSheen {
   position: absolute;
   inset: 0;
@@ -800,7 +798,7 @@
   z-index: 6;
   pointer-events: none;
   background: radial-gradient(
-    180px circle at var(--mx, 50%) var(--my, 0%),
+    180px circle at 50% 0%,
     rgba(255, 240, 213, 0.11),
     transparent 75%
   );
@@ -1161,11 +1159,9 @@
 
 @keyframes bayEntry {
   from {
-    transform: perspective(1200px) rotateX(14deg) translateY(24px) scale(0.96);
     opacity: 0;
   }
   to {
-    transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1);
     opacity: 1;
   }
 }

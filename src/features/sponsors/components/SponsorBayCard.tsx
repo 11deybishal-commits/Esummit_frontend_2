@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, type CSSProperties, type PointerEvent } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import type { CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import type { SponsorSlot } from "@/features/sponsors/data/sponsorsData";
 import styles from "./SponsorsPage.module.css";
@@ -14,62 +13,7 @@ interface SponsorBayCardProps {
   onInquire: (slot: SponsorSlot) => void;
 }
 
-const TILT_SPRING = { stiffness: 260, damping: 24, mass: 0.6 };
-
 export function SponsorBayCard({ slot, index, ignited, onInquire }: SponsorBayCardProps) {
-  const frameRef = useRef(0);
-  const boundsRef = useRef<DOMRect | null>(null);
-  const cardRef = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
-
-  const rawRotateX = useMotionValue(0);
-  const rawRotateY = useMotionValue(0);
-  const rawLiftY = useMotionValue(0);
-
-  const rotateX = useSpring(rawRotateX, TILT_SPRING);
-  const rotateY = useSpring(rawRotateY, TILT_SPRING);
-  const liftY = useSpring(rawLiftY, TILT_SPRING);
-
-  useEffect(() => {
-    return () => cancelAnimationFrame(frameRef.current);
-  }, []);
-
-  function updateTilt(event: PointerEvent<HTMLDivElement>) {
-    if (event.pointerType !== "mouse" || shouldReduceMotion) return;
-    const rect = boundsRef.current;
-    if (!rect || rect.width === 0 || rect.height === 0) return;
-
-    const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-    const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-
-    // ±5deg max spring-damped 3D tilt
-    rawRotateX.set((0.5 - y) * 10);
-    rawRotateY.set((x - 0.5) * 10);
-
-    const node = cardRef.current;
-    if (!node) return;
-    cancelAnimationFrame(frameRef.current);
-    frameRef.current = requestAnimationFrame(() => {
-      node.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
-      node.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
-    });
-  }
-
-  function handlePointerEnter(event: PointerEvent<HTMLDivElement>) {
-    if (event.pointerType !== "mouse" || shouldReduceMotion) return;
-    boundsRef.current = event.currentTarget.getBoundingClientRect();
-    rawLiftY.set(-4);
-    updateTilt(event);
-  }
-
-  function handlePointerLeave() {
-    cancelAnimationFrame(frameRef.current);
-    boundsRef.current = null;
-    rawRotateX.set(0);
-    rawRotateY.set(0);
-    rawLiftY.set(0);
-  }
-
   const diagonalStep = Math.floor(index / 4) + (index % 4);
   const hasName = Boolean(slot.name?.trim());
   const displayName = slot.name?.trim() || "SLOT AVAILABLE";
@@ -85,25 +29,7 @@ export function SponsorBayCard({ slot, index, ignited, onInquire }: SponsorBayCa
         } as CSSProperties
       }
     >
-      <motion.div
-        ref={cardRef}
-        className={styles.card}
-        data-open={ignited}
-        style={
-          shouldReduceMotion
-            ? undefined
-            : {
-                transformPerspective: 1200,
-                rotateX,
-                rotateY,
-                y: liftY,
-              }
-        }
-        onPointerEnter={handlePointerEnter}
-        onPointerMove={updateTilt}
-        onPointerLeave={handlePointerLeave}
-        onPointerCancel={handlePointerLeave}
-      >
+      <div className={styles.card} data-open={ignited}>
         <button
           type="button"
           className={styles.plate}
@@ -190,7 +116,7 @@ export function SponsorBayCard({ slot, index, ignited, onInquire }: SponsorBayCa
           <span className={styles.hoverSheen} aria-hidden="true" />
           <span className={styles.glare} aria-hidden="true" />
         </button>
-      </motion.div>
+      </div>
     </li>
   );
 }
