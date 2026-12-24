@@ -505,32 +505,6 @@
   transform: scale(1.05);
 }
 
-.secondaryLink {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: clamp(1.55rem, 8cqw, 2.3rem);
-  border: 1px solid rgba(242, 181, 68, 0.42);
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.06);
-  padding-inline: clamp(0.6rem, 2.8cqw, 0.95rem);
-  font-family: var(--font-anybody), sans-serif;
-  font-size: clamp(0.62rem, 2.7cqw, 0.85rem);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #e9dfc9;
-  text-decoration: none;
-  transition: border-color 160ms ease-out, background-color 160ms ease-out, color 160ms ease-out;
-}
-
-.secondaryLink:hover,
-.secondaryLink:focus-visible {
-  border-color: #f2b544;
-  background: rgba(242, 181, 68, 0.16);
-  color: #ffffff;
-}
-
 .triggerButton {
   position: absolute;
   inset: 2% 1% 2% 1%;
