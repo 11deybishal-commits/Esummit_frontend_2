@@ -18,23 +18,13 @@ const defaultTimeline = [
   { title: "Results", description: "Winner announcement details coming soon." },
 ];
 
-const defaultRules = [
-  "Open to registered E-Summit ’27 participants; team size and eligibility will be confirmed soon.",
-  "Participants must carry a valid college ID and report before the round briefing.",
-  "All submissions and pitches must be original; judges’ decisions will be final.",
-];
+const defaultRules: string[] = [];
 
 const defaultPrizePool: EventPrizePool = {
   total: "TBA",
-  first: "1st • TBA",
-  second: "2nd • TBA",
-  third: "3rd • TBA",
 };
 
-const defaultOrganizers: EventOrganizer[] = [
-  { name: "E-Cell IIIT Nagpur", role: "Events Team", contact: "Details to be announced" },
-  { name: "Student Coordinator", role: "Event Lead", contact: "Contact details coming soon" },
-];
+const defaultOrganizers: EventOrganizer[] = [];
 
 /**
  * Mock events ordered bottom-to-top to match the Events canvas stacking order.
@@ -46,7 +36,35 @@ export const mockEvents: SummitEvent[] = [
     title: "Hackathon",
     subtitle: "E-Cell, IIIT Nagpur • Build Sprint",
     description:
-      "E-Summit’s flagship 24-hour inter-college startup hackathon. 20 shortlisted teams build and demo working MVPs that solve real-world problems.",
+      "E-Summit’s flagship inter-college hackathon challenges pre-formed undergraduate teams to turn a real business problem into a working, commercially credible MVP in 24 hours. An online round selects 20 teams for the onsite sprint at IIIT Nagpur, where the emphasis is on a functioning product, a transparent build process and a convincing business case.",
+    highlights: [
+      { label: "Format", value: "Online shortlisting + 24-hour onsite sprint" },
+      { label: "Finalists", value: "20 shortlisted teams" },
+      { label: "Eligibility", value: "Undergraduate students across India" },
+    ],
+    details: [
+      { title: "Build and submit", points: [
+        "Problem statements are revealed at Hour 0. Teams choose freely and lock their problem and solution scope by Hour 3.",
+        "If partner problems are unavailable, teams choose a real commercial problem in one of eight E-Summit themes listed in the rulebook.",
+        "By Hour 24, submit the fresh GitHub repository link, a runnable demo package (.zip) with instructions, and a pitch deck (PPT/PPTX/PDF).",
+      ] },
+      { title: "Problem choices and build integrity", points: [
+        "Partner companies may provide a problem, affected users, current approach, permitted data or tools, technical constraints and adoption criteria. The statements are released at the opening briefing, with no advance disclosure.",
+        "Fallback themes cover cross-border transactions; cybersecurity for small organisations; supply-chain visibility; small-scale energy and climate management; hiring and skills verification; privacy and personal data; creator economy operations; and financial infrastructure for micro-businesses.",
+        "Initialize a new GitHub repository at Hour 0 and commit throughout the sprint. Existing or recycled projects are prohibited, while standard open-source libraries, frameworks and public APIs are permitted.",
+        "AI coding assistants may be used, provided team members understand the architecture and can explain and defend the implementation during judging.",
+      ] },
+      { title: "Pitch and judging", points: [
+        "Each team has 5 minutes for its pitch and live demo. Up to 2 extra minutes carry a score penalty; pitches stop at 7 minutes.",
+        "Judges assess problem relevance, innovation, technical implementation, MVP functionality, feasibility, business potential, and presentation. Criterion weights will be shared before the event.",
+        "The top three aggregate scores win. Ties are resolved by MVP functionality, business potential, technical implementation, then presentation.",
+      ] },
+      { title: "What the judges expect", points: [
+        "Show that the MVP solves the selected problem, works reliably in a live demonstration and respects any technical or data constraints.",
+        "Explain the intended customer, practical deployment, differentiation and a realistic adoption or revenue path alongside the technical implementation.",
+        "The judging panel is planned to include partner company representatives and IIIT Nagpur faculty. Final criterion weights and any overtime penalty will be announced before kick-off.",
+      ] },
+    ],
     timeline: [
       { title: "Online Shortlisting", description: "Top 20 teams selected before the event. Date TBD." },
       { title: "Hour 0", description: "Check-in, briefing and problem statement release." },
@@ -81,7 +99,29 @@ export const mockEvents: SummitEvent[] = [
     title: "IPL Auction",
     subtitle: "E-Cell, IIIT Nagpur • Strategy & Bidding",
     description:
-      "Act as IPL franchise owners and bid with a virtual budget to build the strongest cricket squad.",
+      "IPL Auction puts each team in charge of an IPL franchise. After an online cricket quiz selects the top 10 teams, finalists enter a live auction at IIIT Nagpur, bid from a fixed ₹70 crore virtual budget and assemble a balanced squad. The result depends on the performance rating of the Playing XI they choose after bidding, so buying famous players alone is not enough.",
+    highlights: [
+      { label: "Format", value: "Online quiz + offline auction" },
+      { label: "Finalists", value: "Top 10 quiz teams" },
+      { label: "Budget", value: "₹70 crore virtual budget per team" },
+    ],
+    details: [
+      { title: "Auction and scoring", points: [
+        "Around 150–160 players are presented in sets. Teams bid as IPL franchises across batter, bowler, all-rounder and wicketkeeper categories.",
+        "After the auction, each team selects its best Playing XI. The highest cumulative score using predefined player-performance ratings wins.",
+      ] },
+      { title: "From quiz to auction table", points: [
+        "Registration takes place on Unstop. Undergraduate and postgraduate students from any academic background may form teams of 3–4 members.",
+        "All registered teams take the online quiz; the 10 highest-performing teams advance to the offline auction.",
+        "Auction players are grouped as batters, bowlers, all-rounders and wicketkeepers, and classified as Indian, overseas or uncapped Indian. Premium, Consistent and Emerging tiers may be used.",
+        "Teams must weigh player ratings, role coverage and remaining budget as they bid against other franchises.",
+      ] },
+      { title: "Squad requirements", points: [
+        "Build a squad of 12–15 players with at least 4 batters, 3 bowlers, 1 all-rounder and 1 wicketkeeper.",
+        "Include no more than 5 overseas players and 5 bowling options capable of completing 20 overs.",
+        "Every purchase must fit within the ₹70 crore allocation. Exceeding the budget or breaking a mandatory squad requirement can lead to disqualification.",
+      ] },
+    ],
     timeline: [
       { title: "Registration", description: "Register on Unstop. Dates TBA." },
       { title: "Online Quiz", description: "Top 10 teams qualify." },
@@ -113,7 +153,35 @@ export const mockEvents: SummitEvent[] = [
     title: "Pitchers",
     subtitle: "E-Cell, IIIT Nagpur • Startup Pitching",
     description:
-      "IIIT Nagpur’s flagship startup pitching competition: present an early-stage idea, get expert feedback and connect with the startup ecosystem.",
+      "Pitchers is IIIT Nagpur’s flagship startup pitching competition for student founders. Teams shape one early-stage idea into a clear case for the problem, customer, solution and business model. An online idea deck determines who reaches the IIIT Nagpur finale, where shortlisted teams pitch to a panel and defend their assumptions in a live Q&A.",
+    highlights: [
+      { label: "Format", value: "Online idea deck + offline finale" },
+      { label: "Finale", value: "8-minute pitch + 7-minute Q&A" },
+      { label: "Eligibility", value: "Undergraduate and postgraduate students across India" },
+    ],
+    details: [
+      { title: "Idea deck", points: [
+        "Submit one startup idea in PPT/PPTX or PDF. The first slide names the startup or project, team and all members.",
+        "Explain the problem, solution, target market, differentiation, business or revenue model, execution plan and growth potential. The suggested slide flow is optional.",
+        "Attribute market figures, research and other external material. Submit through the official channel by the announced deadline.",
+      ] },
+      { title: "Prepare a credible startup case", points: [
+        "Identify a specific problem and who experiences it, then show how the proposed product or service addresses that need.",
+        "Describe target customers, evidence of demand where available, existing alternatives and what makes the idea meaningfully different.",
+        "Explain how the venture may earn revenue, what resources or milestones are needed next, and whether the model can scale. The rulebook’s eight-slide flow is a recommendation, not a mandatory slide count.",
+        "All registered members should know the idea and deck well enough to answer questions about its market, assumptions and business model.",
+      ] },
+      { title: "Finale and judging", points: [
+        "Shortlisted teams pitch at IIIT Nagpur for 8 minutes, followed by 7 minutes of judges’ questions. Prototypes or demos may be used within the pitch time.",
+        "Judges consider problem–solution fit, market viability, originality, business model, scalability, feasibility, and pitch/Q&A quality.",
+      ] },
+      { title: "At the finale", points: [
+        "Report and complete check-in before the allotted slot. The organisers set the presentation order and may issue display or technical instructions.",
+        "Use the submitted or approved version of the deck. Changes to the deck or demo setup must follow organiser instructions.",
+        "Founders, mentors, industry professionals or investors may sit on the panel. Judges may direct questions to any team member, so answers should be honest and supported by evidence.",
+        "Winning teams will be recognised at E-Summit. Prize distribution and any mentorship or networking opportunities will be announced by the organisers.",
+      ] },
+    ],
     timeline: [
       { title: "Registration", description: "Team registration. Dates TBA." },
       { title: "Round 1 • Online", description: "Submit an idea presentation for shortlisting." },
@@ -145,7 +213,35 @@ export const mockEvents: SummitEvent[] = [
     title: "Merger",
     subtitle: "E-Cell, IIIT Nagpur • Corporate Strategy",
     description:
-      "MergeX, the corporate merger challenge: combine two unrelated companies into one viable business and pitch it.",
+      "MergeX is a corporate strategy simulation that asks teams to combine two companies from different industries into one viable venture. After an online screening round, finalists receive an unexpected company pairing, manage a separate business budget and task-point system, respond to challenges, document their decisions and defend the proposed merger before judges.",
+    highlights: [
+      { label: "Format", value: "Online screening + 3-hour simulation + final pitch" },
+      { label: "Starting points", value: "20 task-and-auction points" },
+      { label: "Team size", value: "To be announced by organisers" },
+    ],
+    details: [
+      { title: "Merger simulation", points: [
+        "Round 1 is an online PPT assessment of a merger concept and its marketing strategy.",
+        "In Round 2, teams spin two wheels to receive companies from different industries, then develop a merger strategy over 3 hours.",
+        "Maintain a progress report covering products, modifications, marketing, feasibility, integration, company identity and execution plan.",
+        "The business budget and task-and-auction points are separate. Level 1 tasks are worth 5 points; Level 2 tasks are worth 10. Green-card auctions start at 4 points; removing a red card costs 5.",
+      ] },
+      { title: "What happens in the three-hour round", points: [
+        "One wheel contains companies from similar industries such as FMCG or daily essentials; the second supplies companies from very different fields such as technology or automobiles.",
+        "Teams must decide what the combined business sells, how the original products change, what its new identity stands for and how its marketing and integration strategy would work.",
+        "Task cards may create advantages or setbacks. Positive green cards can be auctioned to other teams; red cards imposed on a team can be defused with points.",
+        "The progress report must record decisions and changes throughout the round, not just the final idea. It becomes the basis for the final presentation and an extra reference for judges.",
+      ] },
+      { title: "Final pitch", points: [
+        "Submit the Round 2 report, then create a PPT strictly from that report using devices provided by organisers.",
+        "Judges assess the clarity of the pitch, creativity, practical business model, understanding and responses to questions. The PPT has no independent weightage.",
+      ] },
+      { title: "Fair play and evaluation", points: [
+        "Internet access and ChatGPT or other AI tools are prohibited during Rounds 1 and 2.",
+        "The Round 3 concept must come from the submitted Round 2 work. Teams should be able to explain how the merger is feasible and justify their budget and strategic choices.",
+        "Judges focus on the team’s understanding, clarity, confidence, creativity, practicality and responses to questions. Specific team-size and maximum-team limits will be communicated by organisers.",
+      ] },
+    ],
     timeline: [
       { title: "Round 1 • Online", description: "PPT-based merger and marketing screening." },
       { title: "Round 2 • Offline", description: "3 hours: company allocation, strategy, task cards and report." },
@@ -176,7 +272,37 @@ export const mockEvents: SummitEvent[] = [
     title: "Rebranding Wars",
     subtitle: "E-Cell, IIIT Nagpur • Brand & Marketing",
     description:
-      "The Creative Crisis Room: play brand revival strategist and reimagine a real company’s logo, website homepage or app homescreen.",
+      "Rebranding Wars 2027: The Creative Crisis Room lets teams act as brand revival strategists. In the online round, they choose a real company and rethink its logo, website homepage or app homescreen, explaining the problem behind their design decisions. Shortlisted teams then enter an onsite design sprint at IIIT Nagpur, respond to a surprise Crisis Twist and pitch an adapted solution.",
+    highlights: [
+      { label: "Format", value: "Online case study + offline design sprint" },
+      { label: "Choices", value: "Logo, website homepage or app homescreen" },
+      { label: "Eligibility", value: "College students across India" },
+    ],
+    details: [
+      { title: "Round 1: case study", points: [
+        "Choose an existing company or startup and redesign one element: its logo, website homepage or app homescreen.",
+        "Submit one PPT or PDF. Slide 1 must give the team name, members, chosen category and selected brand. There is no prescribed slide count or structure after that.",
+        "Clearly explain what was wrong, what changed and why. Optional Figma or design source files and visuals may support the submission.",
+        "Judges focus on creativity, problem understanding, execution and brand coherence; presentation decoration does not determine the result.",
+      ] },
+      { title: "Make the redesign case", points: [
+        "Choose a successful or failed brand and identify a genuine weakness in its visual identity or digital experience. Explain how the redesign better serves its audience or improves the brand image.",
+        "The case study should show research, ideation and final design. The first slide has required team and category details, but the rest can follow any structure that communicates the work clearly.",
+        "Fancy slide layouts, animations and transitions do not compensate for weak design thinking. The core evaluation considers creativity, research, execution and overall brand coherence; criteria differ slightly by design category.",
+        "Optional supporting material may include an accessible Figma or design source file and extra JPEG, PNG or PDF visuals.",
+      ] },
+      { title: "Grand finale", points: [
+        "Finalists receive a brand scenario, create a core redesign plus a supporting brand element, then adapt when the mid-event Crisis Twist is announced.",
+        "Submit the redesign deck or file and deliver a 3–5 minute pitch. A view-only Figma or design link may also be included.",
+        "The rulebook mentions ₹400 per team for finale logistics and separately ₹300 per team for final-round participation including one meal. Confirm the payable amount with organisers before registering.",
+      ] },
+      { title: "Respond to the Crisis Twist", points: [
+        "The scenario brief describes the company, audience and brand challenge. Alongside the core redesign, prepare a supporting element such as a campaign concept, tagline or social-media preview.",
+        "Midway through the sprint, a change such as a market shift, audience change or PR setback forces teams to revise the concept. The final submission should show both the design process and the response to that twist.",
+        "Finale judging considers originality, practicality, fit with the brief, adaptability and clarity of the pitch. Specific scoring parameters will be shared with registered finalists.",
+        "Bring a laptop or design equipment. Submissions must be original, accessible to judges and completed by the announced deadline; the rulebook gives conflicting guidance about whether a Figma/design link is optional or required, so finalists should follow the latest organiser instructions.",
+      ] },
+    ],
     timeline: [
       { title: "Round 1 • Online", description: "Submit a PPT/PDF redesign case study. Dates TBA." },
       { title: "Grand Finale", description: "Offline design sprint with a mid-event Crisis Twist at IIIT Nagpur." },
@@ -206,7 +332,30 @@ export const mockEvents: SummitEvent[] = [
     title: "Startup Street",
     subtitle: "E-Cell, IIIT Nagpur • Campus Venture",
     description:
-      "Startup Street 2.0: skip the pitch deck and run a real mini-business from your own campus stall for a day.",
+      "Startup Street 2.0 is a one-day, hands-on entrepreneurship competition in which teams run a mini-business from their own campus stall. Visitors spend virtual currency through the official event app, giving each team a live view of its revenue and ranking. Teams must attract customers, make pricing and marketing decisions, and adapt when surprise business challenges change the conditions.",
+    highlights: [
+      { label: "Format", value: "One-day offline campus stall" },
+      { label: "Currency", value: "Virtual currency in the event app" },
+      { label: "Winner", value: "Highest final leaderboard revenue" },
+    ],
+    details: [
+      { title: "Run your venture", points: [
+        "Each registered team gets one allotted stall and creates a safe campus activity such as a game or interactive challenge.",
+        "Teams manage their stall, pricing, marketing and customer engagement. Visitors spend virtual currency through the custom event app.",
+        "Every transaction appears on the live revenue leaderboard. Surprise changes to costs, market conditions or rules may require teams to adapt their strategy.",
+        "The champion is the team with the highest final app-recorded revenue, subject to the event evaluation rules.",
+      ] },
+      { title: "Plan the stall", points: [
+        "Register a team of 1–4 students from any academic background and develop an engaging earning-based activity. Game stalls, interactive challenges and other campus-suitable ideas are allowed.",
+        "Operate only within the stall space allocated to your team. Each team is responsible for its own pricing, visitor experience, customer engagement and day-to-day business decisions.",
+        "Transactions must pass through the official app and follow its virtual-currency guidelines. The app records each successful sale and updates the live leaderboard.",
+      ] },
+      { title: "Adapt and win", points: [
+        "Surprise crises may change operating costs, market conditions or competition rules. Teams may need to revise pricing, marketing or the business model during the day.",
+        "The competition tests creativity, financial management, customer interaction, teamwork and fast decision-making while the venture is actually running.",
+        "The team with the highest final recorded revenue becomes Startup Street Champion, subject to the evaluation rules. Unfair practices or unsafe activities may lead to disqualification.",
+      ] },
+    ],
     timeline: [
       { title: "Registration", description: "Register your team. Dates TBA." },
       { title: "Event Day", description: "One-day offline stall operations with surprise business challenges." },
@@ -281,7 +430,33 @@ export const mockEvents: SummitEvent[] = [
     title: "Monopoly",
     subtitle: "E-Cell, IIIT Nagpur • Business Strategy",
     description:
-      "Arthniti: a business board game of strategy and luck. Buy companies and stocks, survive crises and finish with the most wealth.",
+      "Arthniti is a business board game where teams build wealth by buying companies, trading shares and managing cash through risk and crisis events. Every team starts with the same ₹10,00,000 bank balance. Players move in turn around the board, choose investments and collect revenue, while the highest combined cash and company value at the end wins.",
+    highlights: [
+      { label: "Registration fee", value: "₹400 per team" },
+      { label: "Starting cash", value: "₹10,00,000 per team" },
+      { label: "Capacity", value: "Up to 6 teams per game" },
+    ],
+    details: [
+      { title: "How to play", points: [
+        "Teams play in a fixed order, roll two dice and may buy an unowned company they land on. Once owned, other teams can buy its stocks after paying rent.",
+        "Each company has four 10% stocks. Rent is divided according to ownership, and stock buying is optional.",
+        "Risk and Common Crisis spaces trigger cards based on a dice roll. Passing Start earns ₹50,000; leaving Jail costs ₹1,00,000.",
+        "A round ends when all companies are bought or after a maximum of 2 hours. The expected event duration is 8 hours.",
+        "Final score is cash left plus the value of companies owned. Highest score wins.",
+      ] },
+      { title: "Companies, shares and rent", points: [
+        "Landing on an unowned company gives a team the option to buy it from the bank. Once another team owns a company, a visiting team pays the stated rent before it can buy a share.",
+        "Each company has four shares worth 10% ownership each. Buying shares is optional; rent is distributed between the owner and shareholders according to ownership.",
+        "Shareholders may receive cash when other teams later land on the company. Teams may buy multiple available shares but may buy shares only in companies owned by another team.",
+        "If a team cannot pay a debt, its company is seized and auctioned. The banker or referee has the final say on play.",
+      ] },
+      { title: "Special spaces and finish", points: [
+        "On a Risk space, roll a pair of dice and draw the card matching their sum; some cards can create a profit. Common Crisis cards affect all teams according to their instructions.",
+        "Passing the Yearly Revenue/Start corner pays ₹50,000. Jail requires ₹1,00,000 to leave, while Direct to Risk corners move a token to the nearest Risk space.",
+        "Shields are power cards displayed at the start of the game and may help during play.",
+        "A game ends when all companies have been bought or the two-hour round limit is reached. Final wealth is cash left plus owned company value; the event is expected to run about eight hours.",
+      ] },
+    ],
     timeline: [
       { title: "Registration", description: "₹400 per team. Dates TBA." },
       { title: "Event Day", description: "Expected duration 8 hours; up to 2 hours per round." },
@@ -313,7 +488,36 @@ export const mockEvents: SummitEvent[] = [
     title: "Case Study",
     subtitle: "E-Cell, IIIT Nagpur • Problem Solving",
     description:
-      "Case Zero: analyse a real business situation from a participating company and present practical strategies to judges.",
+      "Case Zero is a business case-solving competition built around a real company situation. Teams study a case supplied by the participating company, identify the underlying challenges and propose practical strategies backed by research and clear assumptions. An online PDF submission determines the finalists, who then present their recommendations and defend them before judges at IIIT Nagpur.",
+    highlights: [
+      { label: "Format", value: "Online case file + offline boardroom" },
+      { label: "Round scores", value: "40 marks online + 60 marks finale" },
+      { label: "Finale", value: "8-minute presentation + 4-minute Q&A" },
+    ],
+    details: [
+      { title: "Round 1: the case file", points: [
+        "Analyse the company case and identify its challenges, root causes, market context, strategic solutions, feasibility, implementation plan, impact, risks and assumptions.",
+        "Submit one PDF named CaseZero_TeamName.pdf. The suggested limit is 8 content slides, excluding cover and references.",
+        "The online round is worth 40 marks for problem understanding, root-cause analysis, research and recommendations.",
+      ] },
+      { title: "What the case submission should cover", points: [
+        "Explain the company’s current situation and distinguish symptoms from the core business problems. Use relevant market, industry or competitor research where it helps the analysis.",
+        "Recommend strategies with a clear reason for each choice. Discuss feasibility, any financial or resource needs, an implementation plan, expected impact and possible risks.",
+        "State assumptions when the case leaves information open. Cite external data and reports, and submit one final PDF through the official channel by the announced deadline.",
+        "The 8-content-slide limit is suggested rather than mandatory; the cover and references are excluded from that recommendation.",
+      ] },
+      { title: "Round 2: the boardroom", points: [
+        "Shortlisted teams present at IIIT Nagpur for 8 minutes and answer judges’ questions for 4 minutes.",
+        "The finale is worth 60 marks for depth of analysis, feasibility, presentation and responses to judges.",
+        "Use credible public sources and cite external material. AI assistance is allowed if the team can explain its work.",
+      ] },
+      { title: "Prepare for the boardroom", points: [
+        "Be ready to justify the research, strategic choices, financial estimates, assumptions and implementation plan in the 4-minute Q&A.",
+        "The 100-mark total combines 40 marks from the online case file and 60 from the offline boardroom. Judges assess both the quality of analysis and the practicality of the recommendations.",
+        "Every member should contribute to preparation. Team composition changes after registration require organiser approval, and each participant may belong to only one team.",
+        "AI assistance is permitted, but the team must understand and explain the submitted work. Plagiarism, fabricated evidence or deliberate misrepresentation are prohibited.",
+      ] },
+    ],
     timeline: [
       { title: "Registration", description: "Dates TBA through official channels." },
       { title: "Round 1 • Online", description: "The Case File: PDF submission (40 marks)." },

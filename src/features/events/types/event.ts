@@ -23,6 +23,8 @@ export interface SummitEvent {
   description: string;
   timeline: EventTimelineItem[];
   rules?: string[];
+  highlights?: { label: string; value: string }[];
+  details?: { title: string; points: string[] }[];
   prizePool?: EventPrizePool;
   organizers?: EventOrganizer[];
   poster?: string;

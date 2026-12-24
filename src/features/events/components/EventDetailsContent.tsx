@@ -4,15 +4,6 @@ import { useState, type CSSProperties } from "react";
 import type { SummitEvent } from "@/features/events/types/event";
 import styles from "./EventDetails.module.css";
 
-type TabId = "overview" | "timeline" | "rules" | "contacts";
-
-const TABS: { id: TabId; label: string }[] = [
-  { id: "overview", label: "Overview" },
-  { id: "timeline", label: "Timeline" },
-  { id: "rules", label: "Rules" },
-  { id: "contacts", label: "Contacts" },
-];
-
 export function EventDetailsContent({
   event,
   bayLabel,
@@ -21,7 +12,6 @@ export function EventDetailsContent({
   bayLabel: string;
 }) {
   const [showDetails, setShowDetails] = useState(false);
-  const [activeTab, setActiveTab] = useState<TabId>("overview");
 
   const registerHref = event.unstopUrl ?? event.registrationUrl;
   const isExternalRegistration = Boolean(registerHref && /^https?:\/\//i.test(registerHref));
@@ -34,8 +24,8 @@ export function EventDetailsContent({
   };
   const rules = event.rules ?? [];
   const organizers = event.organizers ?? [];
-  const deadline = event.deadline ?? "Opening Soon";
-  const venue = event.venue ?? "IIIT Nagpur";
+  const deadline = event.deadline ?? "To be announced";
+  const venue = event.venue ?? "To be announced";
 
   const titleWords = event.title.trim().split(/\s+/);
   const subtitleDelay = 580 + titleWords.length * 110;
@@ -119,24 +109,7 @@ export function EventDetailsContent({
       {/* Warm cream/parchment shipping manifest plate matching the yard theme */}
       <div className={styles.manifestPlate}>
         <div className={styles.manifestTopBar}>
-          <div className={styles.tabs} role="tablist" aria-label="Event details sections">
-            {TABS.map((tab) => {
-              const selected = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  className={styles.tabBtn}
-                  data-active={selected ? "true" : undefined}
-                  onClick={() => setActiveTab(tab.id)}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
+          <span className={styles.manifestLabel}>Event briefing</span>
 
           <div className={styles.manifestQuickMeta}>
             <span>
@@ -148,31 +121,43 @@ export function EventDetailsContent({
           </div>
         </div>
 
-        <div className={styles.manifestBody} role="tabpanel">
-          {activeTab === "overview" && (
-            <div className={styles.overviewPane}>
+        <div className={styles.manifestBody}>
+            <section className={styles.overviewPane} aria-label="Overview">
               <p className={styles.descriptionText}>{event.description}</p>
 
               <div className={styles.specsRow}>
+                {event.teamSize && <div className={styles.specCell}>
+                  <span className={styles.specLabel}>Team size</span>
+                  <strong className={styles.specValue}>{event.teamSize}</strong>
+                </div>}
                 <div className={styles.specCell}>
                   <span className={styles.specLabel}>Total Prize Pool</span>
                   <strong className={styles.specValue}>{prizePool.total}</strong>
                 </div>
-                <div className={styles.specCell}>
-                  <span className={styles.specLabel}>1st / 2nd / 3rd</span>
+                {(prizePool.first || prizePool.second || prizePool.third) && <div className={styles.specCell}>
+                  <span className={styles.specLabel}>Prize distribution</span>
                   <strong className={styles.specValue}>
-                    {prizePool.first ?? "TBA"} • {prizePool.second ?? "TBA"} • {prizePool.third ?? "TBA"}
+                    {[prizePool.first, prizePool.second, prizePool.third].filter(Boolean).join(" • ")}
                   </strong>
-                </div>
+                </div>}
                 <div className={styles.specCell}>
                   <span className={styles.specLabel}>Venue</span>
                   <strong className={styles.specValue}>{venue}</strong>
                 </div>
+                {event.highlights?.map((item) => <div className={styles.specCell} key={item.label}>
+                  <span className={styles.specLabel}>{item.label}</span>
+                  <strong className={styles.specValue}>{item.value}</strong>
+                </div>)}
               </div>
-            </div>
-          )}
+            </section>
 
-          {activeTab === "timeline" && (
+          {event.details?.map((section) => <section className={styles.detailSection} key={section.title}>
+            <h2>{section.title}</h2>
+            <ul className={styles.detailList}>{section.points.map((point) => <li key={point}>{point}</li>)}</ul>
+          </section>)}
+
+          <section className={styles.detailSection} aria-labelledby="event-timeline">
+            <h2 id="event-timeline">Event flow</h2>
             <div className={styles.paneScroll}>
               {event.timeline.length > 0 ? (
                 <ol className={styles.timelineList}>
@@ -192,9 +177,10 @@ export function EventDetailsContent({
                 <p className={styles.emptyNote}>Timeline details will be announced soon.</p>
               )}
             </div>
-          )}
+          </section>
 
-          {activeTab === "rules" && (
+          <section className={styles.detailSection} aria-labelledby="event-rules">
+            <h2 id="event-rules">Rules & eligibility</h2>
             <div className={styles.paneScroll}>
               {rules.length > 0 ? (
                 <ol className={styles.rulesList}>
@@ -206,9 +192,10 @@ export function EventDetailsContent({
                 <p className={styles.emptyNote}>Rules will be published soon.</p>
               )}
             </div>
-          )}
+          </section>
 
-          {activeTab === "contacts" && (
+          <section className={styles.detailSection} aria-labelledby="event-contacts">
+            <h2 id="event-contacts">Contacts</h2>
             <div className={styles.contactsGrid}>
               {organizers.length > 0 ? (
                 organizers.map((organizer) => (
@@ -225,7 +212,7 @@ export function EventDetailsContent({
                 <p className={styles.emptyNote}>Organizer details coming soon.</p>
               )}
             </div>
-          )}
+          </section>
         </div>
       </div>
 
@@ -250,7 +237,10 @@ export function EventDetailsContent({
         <button
           type="button"
           className={styles.actionBtnSecondary}
-          onClick={() => setShowDetails(false)}
+          onClick={() => {
+            setShowDetails(false);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
         >
           <span>← Summary</span>
         </button>
