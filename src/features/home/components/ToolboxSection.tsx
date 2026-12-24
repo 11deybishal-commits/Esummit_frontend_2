@@ -11,18 +11,12 @@ import styles from "./ToolboxSection.module.css";
 
 type ToolboxId = "about" | "events" | "workshops" | "speakers";
 
-interface ToolboxSecondaryOption {
-  label: string;
-  href: string;
-}
-
 interface ToolboxItem {
   id: ToolboxId;
   title: string;
   description: string;
   href: string;
   ctaLabel: string;
-  secondaryLinks: ToolboxSecondaryOption[];
   side: "left" | "right";
   faceAsset: string;
   faceClassName: string;
@@ -52,10 +46,6 @@ export function ToolboxSection({
       description: "Get to know more about ESummit!",
       href: "/about",
       ctaLabel: "ABOUT",
-      secondaryLinks: [
-        { label: "Sponsors", href: "/sponsors" },
-        { label: "Contact", href: "/contact" },
-      ],
       side: "left",
       faceAsset: "/images/homepage/toolbox/face-about.svg",
       faceClassName: styles.faceAbout,
@@ -66,10 +56,6 @@ export function ToolboxSection({
       description: `Here are the ${eventCount} amazing Events in ESummit’27`,
       href: "/events",
       ctaLabel: "ALL EVENTS",
-      secondaryLinks: [
-        { label: "Hackathon", href: "/events/hackathon" },
-        { label: "Pitchers", href: "/events/pitchers" },
-      ],
       side: "right",
       faceAsset: "/images/homepage/toolbox/face-events.svg",
       faceClassName: styles.faceEvents,
@@ -79,8 +65,7 @@ export function ToolboxSection({
       title: "WORKSHOPS",
       description: "Get to know about various workshops conducted in ESummit’27",
       href: "/events/workshops",
-      ctaLabel: "WORKSHOPS",
-      secondaryLinks: [{ label: "All Events", href: "/events" }],
+      ctaLabel: "ALL WORKSHOPS",
       side: "left",
       faceAsset: "/images/homepage/toolbox/face-workshops.svg",
       faceClassName: styles.faceWorkshops,
@@ -91,7 +76,6 @@ export function ToolboxSection({
       description: "Have a look at our Guest speakers for ESummit’27!",
       href: "/speakers",
       ctaLabel: "SPEAKERS",
-      secondaryLinks: [{ label: "Gallery", href: "/gallery" }],
       side: "right",
       faceAsset: "/images/homepage/toolbox/face-speakers.svg",
       faceClassName: styles.faceSpeakers,
@@ -266,16 +250,6 @@ export function ToolboxSection({
                       >
                         {item.ctaLabel}
                       </Link>
-                      {item.secondaryLinks.map((option) => (
-                        <Link
-                          key={option.href}
-                          href={option.href}
-                          className={styles.secondaryLink}
-                          tabIndex={isOpen ? 0 : -1}
-                        >
-                          {option.label}
-                        </Link>
-                      ))}
                     </div>
                   </div>
 
