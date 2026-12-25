@@ -285,6 +285,18 @@
   gap: 14px;
 }
 
+@media (min-width: 721px) and (max-width: 1079px) {
+  .workshopGrid > .workshopCard:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1080px) {
+  .workshopGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .workshopCard {
   position: relative;
   isolation: isolate;

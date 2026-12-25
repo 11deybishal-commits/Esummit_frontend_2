@@ -16,11 +16,11 @@ export function WorkshopsContent({ asset, bayLabel }: { asset: string; bayLabel:
             <div className={styles.workshopsHeadingRow}>
               <div>
                 <h1 className={styles.workshopsTitle}>Workshops<span>.</span></h1>
-                <p className={styles.workshopsLead}>Four sessions. Real skills. Things you can actually build.</p>
+                <p className={styles.workshopsLead}>Three sessions. Real skills. Things you can actually build.</p>
               </div>
               <div className={styles.workshopsHeaderAside}>
                 <strong>29—30 JAN 2027</strong>
-                <span>IIIT NAGPUR / 04 SESSIONS</span>
+                <span>IIIT NAGPUR / {String(workshops.length).padStart(2, "0")} SESSIONS</span>
               </div>
             </div>
           </header>
@@ -40,7 +40,7 @@ export function WorkshopsContent({ asset, bayLabel }: { asset: string; bayLabel:
                 <span className={styles.workshopCardSummary}>{workshop.summary}</span>
                 {workshop.registrationFee && <span className={styles.workshopCardSummary}>Registration: {workshop.registrationFee}</span>}
                 <span className={styles.workshopCardFooter}>
-                  <span>{index === 3 ? "Preview session" : "Explore session"}</span>
+                  <span>Explore session</span>
                   <span className={styles.workshopCardArrow} aria-hidden="true">↗</span>
                 </span>
               </Link>
