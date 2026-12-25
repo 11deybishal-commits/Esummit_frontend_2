@@ -17,6 +17,7 @@ interface WorkshopShipment {
   title: string;
   description: string;
   schedule: string;
+  registrationFee?: string;
   containerAsset: string;
   href: string;
 }
@@ -30,6 +31,7 @@ const shipments: WorkshopShipment[] = workshops.map((workshop, index) => {
     title: workshop.shortTitle,
     description: workshop.summary,
     schedule: workshop.date,
+    registrationFee: workshop.registrationFee,
     containerAsset: workshop.containerAsset,
     href: workshopPath(workshop.slug),
   };
@@ -186,6 +188,7 @@ export function WorkshopsSection({ shutterState = "open" }: WorkshopsSectionProp
                       <div className={styles.placardText}>
                         <h3 className={styles.crateTitle}>{shipment.title}</h3>
                         <p className={styles.crateDescription}>{shipment.description}</p>
+                        {shipment.registrationFee && <p className={styles.crateDescription}>Registration: {shipment.registrationFee}</p>}
                       </div>
 
                       <div className={styles.placardAction}>

@@ -7,6 +7,7 @@ export interface Workshop {
   date: string;
   startDate?: string;
   format: string;
+  registrationFee?: string;
   summary: string;
   introduction: string[];
   sections: { heading: string; items: string[] }[];
@@ -24,6 +25,7 @@ export const workshops: Workshop[] = [
     date: "29 January 2027",
     startDate: "2027-01-29",
     format: "Led by a Microsoft MVP",
+    registrationFee: "₹500 per participant",
     summary: "Build, test and ship your own AI agent with guidance from a Microsoft MVP.",
     introduction: [
       "AI is moving from chatbots that answer to agents that act. In this fully hands-on workshop, you will build, test and ship an agent, guided by a Microsoft MVP.",
@@ -65,6 +67,7 @@ export const workshops: Workshop[] = [
     date: "29 January 2027",
     startDate: "2027-01-29",
     format: "BSE 500 simulator + expert-led workshop",
+    registrationFee: "₹250 per participant",
     summary: "Trade with virtual money on 27–28 January, then learn investing from an expert on 29 January.",
     introduction: [
       "Learn how the market works by making trading decisions, seeing the results, and having an expert explain the reasons behind them. First you trade, then you learn.",
@@ -111,7 +114,8 @@ export const workshops: Workshop[] = [
     containerAsset: "/images/events/container-hackathon.png",
     date: "30 January 2027",
     startDate: "2027-01-30",
-    format: "3–4 hour hands-on workshop",
+    format: "3–4 hour hands-on workshop with Ankit & Nandani",
+    registrationFee: "₹300 per participant",
     summary: "Build something with industry experts. The workshop topic will be announced soon.",
     introduction: [
       "Tutorials teach syntax. Industry experts show how real products get built. Work directly with people who build and ship products, and create something yourself with their guidance.",
