@@ -524,8 +524,8 @@ export default function EventsPage({
     const shadow = shadowRefs.current[slug];
     if (btn && btn.dataset.latchPhase == null) {
       btn.style.willChange = "auto";
-      btn.style.setProperty("--rx", "0deg");
-      btn.style.setProperty("--ry", "0deg");
+      btn.style.removeProperty("--rx");
+      btn.style.removeProperty("--ry");
       btn.style.setProperty("--glare", "0");
     }
     if (shadow) {
@@ -752,8 +752,8 @@ export default function EventsPage({
                             triggerCraneOpen(event.slug);
                           } else {
                             e.currentTarget.style.willChange = "auto";
-                            e.currentTarget.style.setProperty("--rx", "0deg");
-                            e.currentTarget.style.setProperty("--ry", "0deg");
+                            e.currentTarget.style.removeProperty("--rx");
+                            e.currentTarget.style.removeProperty("--ry");
                             e.currentTarget.style.setProperty("--glare", "0");
                           }
                         }}
@@ -764,8 +764,8 @@ export default function EventsPage({
                           delete e.currentTarget.dataset.dragging;
                           e.currentTarget.style.willChange = "auto";
                           e.currentTarget.style.setProperty("--drag-tilt", "0deg");
-                          e.currentTarget.style.setProperty("--rx", "0deg");
-                          e.currentTarget.style.setProperty("--ry", "0deg");
+                          e.currentTarget.style.removeProperty("--rx");
+                          e.currentTarget.style.removeProperty("--ry");
                           e.currentTarget.style.setProperty("--glare", "0");
                           const slotEl = slotRefs.current[event.slug];
                           if (slotEl) slotEl.style.willChange = "auto";

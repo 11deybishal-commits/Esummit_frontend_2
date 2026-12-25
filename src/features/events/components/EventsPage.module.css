@@ -14,6 +14,7 @@
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
+  padding-top: clamp(72px, 6.2vw, 94px);
 }
 
 /* ================= SCENE & HEADER (ORIGINAL #E9DFC9 CANVAS) ================= */
@@ -21,8 +22,8 @@
   position: relative;
   z-index: 1;
   container-type: inline-size;
-  /* Keep the whole stack in view, including space for the fixed navbar. */
-  width: min(calc(100% - 32px), calc(180svh - 198px), 1728px);
+  /* Keep the whole stack + crane headroom in view below the fixed navbar. */
+  width: min(calc(100% - 32px), calc((100svh - 96px) * 1.76), 1728px);
   aspect-ratio: 1728 / 960;
   margin-block: auto;
   overflow: visible;
@@ -181,12 +182,12 @@
   --sx: 0px;
   --sy: 0px;
   position: absolute;
-  left: 15%;
-  right: 15%;
-  bottom: 13%;
-  height: 15%;
+  left: 13%;
+  right: 13%;
+  bottom: 11%;
+  height: 18%;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgb(18 14 8 / 0.42) 0%, rgb(18 14 8 / 0.14) 48%, transparent 74%);
+  background: radial-gradient(ellipse, rgb(14 10 5 / 0.54) 0%, rgb(14 10 5 / 0.22) 50%, transparent 76%);
   pointer-events: none;
   transform: translate3d(var(--sx), var(--sy), 0);
   transition: transform 200ms ease, opacity 200ms ease;
@@ -202,13 +203,13 @@
 }
 
 .container {
-  --rx: 0deg;
-  --ry: 0deg;
+  --rx: 7deg;
+  --ry: -6deg;
   --gx: 50%;
   --gy: 50%;
   --glare: 0;
   --drag-tilt: 0deg;
-  --depth: 2.8cqw;
+  --depth: 4.4cqw;
   pointer-events: none;
   position: relative;
   width: 100%;
@@ -416,13 +417,15 @@
   transform-origin: 0 0;
   font-family: var(--font-events), sans-serif;
   font-size: var(--label-size);
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 0.96;
   text-align: center;
   white-space: pre-line;
   color: #ffffff;
-  text-shadow: 0 .23148cqw .26cqw rgb(0 0 0 / 0.9);
+  text-shadow:
+    0 .2cqw 0 rgb(0 0 0 / 0.72),
+    0 .42cqw .55cqw rgb(0 0 0 / 0.85);
   pointer-events: none;
 }
 
