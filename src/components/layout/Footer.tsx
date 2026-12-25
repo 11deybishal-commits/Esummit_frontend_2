@@ -31,7 +31,7 @@ export function Footer() {
           <div className={styles.visit}>
             <h2>MEET US AT</h2>
             <p>IIIT Nagpur<br />Nagpur, Maharashtra</p>
-            <button className={styles.register} type="button">REGISTER <span aria-hidden="true">↗</span></button>
+            <Link href="/register" className={styles.register}>REGISTER <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
         <div className={styles.bottom}><span>© 2027 E-CELL, IIIT NAGPUR</span><a href="#main">BACK TO TOP ↑</a></div>

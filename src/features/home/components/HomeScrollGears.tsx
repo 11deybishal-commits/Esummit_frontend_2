@@ -52,6 +52,7 @@ export function HomeScrollGears({ shutterState, dimmed = false }: HomeScrollGear
     <div
       ref={clusterRef}
       className={styles.gearsCluster}
+      data-home-gears="true"
       data-state={shutterState}
       data-dimmed={dimmed}
       aria-hidden="true"

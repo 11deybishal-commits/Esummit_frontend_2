@@ -337,10 +337,10 @@ export const mockEvents: SummitEvent[] = [
     title: "Startup Street",
     subtitle: "E-Cell, IIIT Nagpur • Campus Venture",
     description:
-      "Startup Street 2.0 is a one-day, hands-on entrepreneurship competition in which teams run a mini-business from their own campus stall. Visitors spend virtual currency through the official event app, giving each team a live view of its revenue and ranking. Teams must attract customers, make pricing and marketing decisions, and adapt when surprise business challenges change the conditions.",
+      "Startup Street 2.0 is a two-day, hands-on entrepreneurship competition in which teams run a mini-business from their own campus stall. Visitors spend virtual currency through the official event app, giving each team a live view of its revenue and ranking. Teams must attract customers, make pricing and marketing decisions, and adapt when surprise business challenges change the conditions.",
     highlights: [
       { label: "Registration fee", value: "₹400 per team" },
-      { label: "Format", value: "One-day offline campus stall" },
+      { label: "Format", value: "Two-day offline campus stall" },
       { label: "Currency", value: "Virtual currency in the event app" },
       { label: "Winner", value: "Highest final leaderboard revenue" },
     ],
@@ -357,14 +357,14 @@ export const mockEvents: SummitEvent[] = [
         "Transactions must pass through the official app and follow its virtual-currency guidelines. The app records each successful sale and updates the live leaderboard.",
       ] },
       { title: "Adapt and win", points: [
-        "Surprise crises may change operating costs, market conditions or competition rules. Teams may need to revise pricing, marketing or the business model during the day.",
+        "Surprise crises may change operating costs, market conditions or competition rules. Teams may need to revise pricing, marketing or the business model during the two days.",
         "The competition tests creativity, financial management, customer interaction, teamwork and fast decision-making while the venture is actually running.",
         "The team with the highest final recorded revenue becomes Startup Street Champion, subject to the evaluation rules. The ₹30,000 prize pool is shared among the top 10 teams. Unfair practices or unsafe activities may lead to disqualification.",
       ] },
     ],
     timeline: [
       { title: "Registration", description: "Register your team. Dates TBA." },
-      { title: "Event Day", description: "One-day offline stall operations with surprise business challenges." },
+      { title: "Event Days", description: "Two-day offline stall operations with surprise business challenges." },
       { title: "Results", description: "Highest final revenue on the live leaderboard wins." },
     ],
     rules: [
@@ -432,11 +432,11 @@ export const mockEvents: SummitEvent[] = [
     status: "published",
   },
   {
-    slug: "monopoly",
-    title: "Monopoly",
+    slug: "arthniti",
+    title: "ArthNiti",
     subtitle: "E-Cell, IIIT Nagpur • Business Strategy",
     description:
-      "Arthniti is a business board game where teams build wealth by buying companies, trading shares and managing cash through risk and crisis events. Every team starts with the same ₹10,00,000 bank balance. Players move in turn around the board, choose investments and collect revenue, while the highest combined cash and company value at the end wins.",
+      "ArthNiti is a business board game where teams build wealth by buying companies, trading shares and managing cash through risk and crisis events. Every team starts with the same ₹10,00,000 bank balance. Players move in turn around the board, choose investments and collect revenue, while the highest combined cash and company value at the end wins.",
     highlights: [
       { label: "Registration fee", value: "₹200 per team" },
       { label: "Starting cash", value: "₹10,00,000 per team" },
@@ -498,14 +498,13 @@ export const mockEvents: SummitEvent[] = [
     highlights: [
       { label: "Registration fee", value: "₹500 per team" },
       { label: "Format", value: "Online case file + offline boardroom" },
-      { label: "Round scores", value: "40 marks online + 60 marks finale" },
       { label: "Finale", value: "8-minute presentation + 4-minute Q&A" },
     ],
     details: [
       { title: "Round 1: the case file", points: [
         "Analyse the company case and identify its challenges, root causes, market context, strategic solutions, feasibility, implementation plan, impact, risks and assumptions.",
         "Submit one PDF named CaseZero_TeamName.pdf. The suggested limit is 8 content slides, excluding cover and references.",
-        "The online round is worth 40 marks for problem understanding, root-cause analysis, research and recommendations.",
+        "The online round evaluates problem understanding, root-cause analysis, research and recommendations.",
       ] },
       { title: "What the case submission should cover", points: [
         "Explain the company’s current situation and distinguish symptoms from the core business problems. Use relevant market, industry or competitor research where it helps the analysis.",
@@ -515,20 +514,20 @@ export const mockEvents: SummitEvent[] = [
       ] },
       { title: "Round 2: the boardroom", points: [
         "Shortlisted teams present at IIIT Nagpur for 8 minutes and answer judges’ questions for 4 minutes.",
-        "The finale is worth 60 marks for depth of analysis, feasibility, presentation and responses to judges.",
+        "The finale evaluates depth of analysis, feasibility, presentation and responses to judges.",
         "Use credible public sources and cite external material. AI assistance is allowed if the team can explain its work.",
       ] },
       { title: "Prepare for the boardroom", points: [
         "Be ready to justify the research, strategic choices, financial estimates, assumptions and implementation plan in the 4-minute Q&A.",
-        "The 100-mark total combines 40 marks from the online case file and 60 from the offline boardroom. Judges assess both the quality of analysis and the practicality of the recommendations.",
+        "Judges assess both the quality of analysis and the practicality of the recommendations.",
         "Every member should contribute to preparation. Team composition changes after registration require organiser approval, and each participant may belong to only one team.",
         "AI assistance is permitted, but the team must understand and explain the submitted work. Plagiarism, fabricated evidence or deliberate misrepresentation are prohibited.",
       ] },
     ],
     timeline: [
       { title: "Registration", description: "Dates TBA through official channels." },
-      { title: "Round 1 • Online", description: "The Case File: PDF submission (40 marks)." },
-      { title: "Round 2 • Offline", description: "The Boardroom: 8-minute presentation and 4-minute Q&A (60 marks)." },
+      { title: "Round 1 • Online", description: "The Case File: PDF submission." },
+      { title: "Round 2 • Offline", description: "The Boardroom: 8-minute presentation and 4-minute Q&A." },
     ],
     rules: [
       "Teams of 2–4 with one leader; one team per participant.",
@@ -551,8 +550,8 @@ export const mockEvents: SummitEvent[] = [
 
 // Frame 2007:479 exact container placements and label coordinates (with nagpur-startup seated cleanly without overlap).
 export const eventLayouts: Record<string, EventCanvasLayout> = {
-  monopoly: {
-    label: "MONOPOLY",
+  arthniti: {
+    label: "ARTHNITI",
     rotation: 5,
     x: 150,
     y: 218,
