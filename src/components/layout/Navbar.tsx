@@ -49,9 +49,9 @@ export function Navbar() {
               </Link>
             );
           })}
-          <Link href="/signup" className={styles.registerLink}>
+          <button type="button" className={styles.registerLink}>
             Register
-          </Link>
+          </button>
         </nav>
       </div>
     </header>

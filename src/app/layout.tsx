@@ -45,6 +45,10 @@ export const metadata: Metadata = {
   title: site.name,
   description: site.description,
   icons: { icon: "/favicon.ico" },
+  applicationName: site.name,
+  category: "Education",
+  keywords: ["E-Summit 2027", "E-Summit IIIT Nagpur", "entrepreneurship summit", "startup events", "student entrepreneurship", "workshops", "IIIT Nagpur"],
+  referrer: "origin-when-cross-origin",
   openGraph: { siteName: site.name, type: "website", images: [site.shareImage] },
   twitter: { card: "summary_large_image", images: [site.shareImage] },
 };

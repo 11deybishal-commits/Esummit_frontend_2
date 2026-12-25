@@ -15,7 +15,7 @@ const cuprum = Cuprum({
   display: "swap",
 });
 
-export const metadata = pageMetadata("Events", "Browse published E-Summit events.", "/events");
+export const metadata = pageMetadata("Events & Competitions", "Explore E-Summit 2027 events at IIIT Nagpur, including startup challenges, business competitions, workshops and the full summit programme.", "/events");
 
 export default async function Page() {
   return (
