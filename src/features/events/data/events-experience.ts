@@ -217,6 +217,7 @@ export const mockEvents: SummitEvent[] = [
     description:
       "MergeX is a corporate strategy simulation that asks teams to combine two companies from different industries into one viable venture. After an online screening round, finalists receive an unexpected company pairing, manage a separate business budget and task-point system, respond to challenges, document their decisions and defend the proposed merger before judges.",
     highlights: [
+      { label: "Registration fee", value: "₹500 per team" },
       { label: "Format", value: "Online screening + 3-hour simulation + final pitch" },
       { label: "Starting points", value: "20 task-and-auction points" },
       { label: "Team size", value: "To be announced by organisers" },
@@ -258,7 +259,7 @@ export const mockEvents: SummitEvent[] = [
       "The PPT has no separate weightage; judges assess understanding, creativity, practicality and answers.",
       "Organisers’ decisions are final.",
     ],
-    prizePool: defaultPrizePool,
+    prizePool: { total: "₹30,000", first: "₹15,000", second: "₹10,000", third: "₹5,000" },
     organizers: [
       { name: "Madhur Mitkari", role: "Event Lead", contact: "+91 89750 25879 • madhurmitkari456@gmail.com" },
       { name: "Krishna Lanjiwar", role: "Event Lead", contact: "+91 62641 43897 • krishnalanjiwar16@gmail.com" },
