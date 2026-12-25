@@ -433,7 +433,7 @@ export const mockEvents: SummitEvent[] = [
     description:
       "Arthniti is a business board game where teams build wealth by buying companies, trading shares and managing cash through risk and crisis events. Every team starts with the same ₹10,00,000 bank balance. Players move in turn around the board, choose investments and collect revenue, while the highest combined cash and company value at the end wins.",
     highlights: [
-      { label: "Registration fee", value: "₹400 per team" },
+      { label: "Registration fee", value: "₹200 per team" },
       { label: "Starting cash", value: "₹10,00,000 per team" },
       { label: "Capacity", value: "Up to 6 teams per game" },
     ],
@@ -459,12 +459,12 @@ export const mockEvents: SummitEvent[] = [
       ] },
     ],
     timeline: [
-      { title: "Registration", description: "₹400 per team. Dates TBA." },
+      { title: "Registration", description: "₹200 per team. Dates TBA." },
       { title: "Event Day", description: "Expected duration 8 hours; up to 2 hours per round." },
       { title: "Results", description: "Highest cash plus company value wins." },
     ],
     rules: [
-      "Teams of 2–3; at most 6 teams play at a time. Registration fee: ₹400 per team.",
+      "Teams of 2–3; at most 6 teams play at a time. Registration fee: ₹200 per team.",
       "Each team starts with ₹10,00,000.",
       "Play in fixed order, roll both dice and buy the company you land on.",
       "Each company has 4 stocks of 10% each; rent is split by ownership. Buying stocks is optional.",
@@ -473,7 +473,7 @@ export const mockEvents: SummitEvent[] = [
       "A company is seized and auctioned if its team cannot pay a debt.",
       "The banker or referee’s decision is final.",
     ],
-    prizePool: { total: "₹10,000" },
+    prizePool: { total: "₹10,000", first: "₹5,000", second: "₹3,000", third: "₹2,000" },
     organizers: [
       { name: "Saksham Patelia", role: "Event Lead", contact: "+91 86020 98247 • bt25csd033@iiitn.ac.in" },
       { name: "Yogita Singh", role: "Event Lead", contact: "+91 95556 14154 • bt25csh039@iiitn.ac.in" },
