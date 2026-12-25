@@ -38,6 +38,7 @@ export function WorkshopsContent({ asset, bayLabel }: { asset: string; bayLabel:
                 </span>
                 <strong className={styles.workshopCardTitle}>{workshop.shortTitle}</strong>
                 <span className={styles.workshopCardSummary}>{workshop.summary}</span>
+                {workshop.registrationFee && <span className={styles.workshopCardSummary}>Registration: {workshop.registrationFee}</span>}
                 <span className={styles.workshopCardFooter}>
                   <span>{index === 3 ? "Preview session" : "Explore session"}</span>
                   <span className={styles.workshopCardArrow} aria-hidden="true">↗</span>

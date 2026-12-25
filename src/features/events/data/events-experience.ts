@@ -38,6 +38,7 @@ export const mockEvents: SummitEvent[] = [
     description:
       "E-Summit’s flagship inter-college hackathon challenges pre-formed undergraduate teams to turn a real business problem into a working, commercially credible MVP in 24 hours. An online round selects 20 teams for the onsite sprint at IIIT Nagpur, where the emphasis is on a functioning product, a transparent build process and a convincing business case.",
     highlights: [
+      { label: "Registration fee", value: "₹800 per team" },
       { label: "Format", value: "Online shortlisting + 24-hour onsite sprint" },
       { label: "Finalists", value: "20 shortlisted teams" },
       { label: "Eligibility", value: "Undergraduate students across India" },
@@ -82,7 +83,7 @@ export const mockEvents: SummitEvent[] = [
       "Judged on problem relevance, innovation, technical implementation, MVP functionality, feasibility, business potential and presentation.",
       "Tie-break order: MVP functionality, business potential, technical implementation, presentation.",
     ],
-    prizePool: defaultPrizePool,
+    prizePool: { total: "₹45,000", first: "₹20,000", second: "₹15,000", third: "₹10,000" },
     organizers: [
       { name: "Krushna Sandeep Mali", role: "Event Lead", contact: "+91 85302 96969 • bt25csd037@iiitn.ac.in" },
       { name: "Agam Jain", role: "Event Lead", contact: "+91 94290 37894 • bt25csh031@iiitn.ac.in" },
@@ -101,6 +102,7 @@ export const mockEvents: SummitEvent[] = [
     description:
       "IPL Auction puts each team in charge of an IPL franchise. After an online cricket quiz selects the top 10 teams, finalists enter a live auction at IIIT Nagpur, bid from a fixed ₹70 crore virtual budget and assemble a balanced squad. The result depends on the performance rating of the Playing XI they choose after bidding, so buying famous players alone is not enough.",
     highlights: [
+      { label: "Registration fee", value: "₹50 per player (Round 1)" },
       { label: "Format", value: "Online quiz + offline auction" },
       { label: "Finalists", value: "Top 10 quiz teams" },
       { label: "Budget", value: "₹70 crore virtual budget per team" },
@@ -136,7 +138,7 @@ export const mockEvents: SummitEvent[] = [
       "The squad must have five bowling options able to complete 20 overs.",
       "Exceeding the budget or breaking squad requirements can lead to disqualification.",
     ],
-    prizePool: defaultPrizePool,
+    prizePool: { total: "₹10,000", first: "₹10,000" },
     organizers: [
       { name: "Madhur Rajore", role: "Event Lead", contact: "+91 95842 31751 • madhurrajore3@gmail.com" },
       { name: "Devansh Gupta", role: "Event Lead", contact: "+91 95842 31751" },
@@ -155,6 +157,7 @@ export const mockEvents: SummitEvent[] = [
     description:
       "Pitchers is IIIT Nagpur’s flagship startup pitching competition for student founders. Teams shape one early-stage idea into a clear case for the problem, customer, solution and business model. An online idea deck determines who reaches the IIIT Nagpur finale, where shortlisted teams pitch to a panel and defend their assumptions in a live Q&A.",
     highlights: [
+      { label: "Registration fee", value: "₹500 per team" },
       { label: "Format", value: "Online idea deck + offline finale" },
       { label: "Finale", value: "8-minute pitch + 7-minute Q&A" },
       { label: "Eligibility", value: "Undergraduate and postgraduate students across India" },
@@ -179,7 +182,7 @@ export const mockEvents: SummitEvent[] = [
         "Report and complete check-in before the allotted slot. The organisers set the presentation order and may issue display or technical instructions.",
         "Use the submitted or approved version of the deck. Changes to the deck or demo setup must follow organiser instructions.",
         "Founders, mentors, industry professionals or investors may sit on the panel. Judges may direct questions to any team member, so answers should be honest and supported by evidence.",
-        "Winning teams will be recognised at E-Summit. Prize distribution and any mentorship or networking opportunities will be announced by the organisers.",
+        "The top three teams receive the published cash prizes. Any mentorship or networking opportunities will be announced by the organisers.",
       ] },
     ],
     timeline: [
@@ -197,7 +200,7 @@ export const mockEvents: SummitEvent[] = [
       "Judged on problem–solution fit, market viability, originality, business model, scalability and pitch/Q&A.",
       "Plagiarism or fabricated data may lead to disqualification; judges’ decisions are final.",
     ],
-    prizePool: defaultPrizePool,
+    prizePool: { total: "₹45,000", first: "₹20,000", second: "₹15,000", third: "₹10,000" },
     organizers: [
       { name: "Daksh", role: "Event Lead", contact: "+91 92116 61560 • bt25cse088@iiitn.ac.in" },
     ],
@@ -215,6 +218,7 @@ export const mockEvents: SummitEvent[] = [
     description:
       "MergeX is a corporate strategy simulation that asks teams to combine two companies from different industries into one viable venture. After an online screening round, finalists receive an unexpected company pairing, manage a separate business budget and task-point system, respond to challenges, document their decisions and defend the proposed merger before judges.",
     highlights: [
+      { label: "Registration fee", value: "₹500 per team" },
       { label: "Format", value: "Online screening + 3-hour simulation + final pitch" },
       { label: "Starting points", value: "20 task-and-auction points" },
       { label: "Team size", value: "To be announced by organisers" },
@@ -256,7 +260,7 @@ export const mockEvents: SummitEvent[] = [
       "The PPT has no separate weightage; judges assess understanding, creativity, practicality and answers.",
       "Organisers’ decisions are final.",
     ],
-    prizePool: defaultPrizePool,
+    prizePool: { total: "₹30,000", first: "₹15,000", second: "₹10,000", third: "₹5,000" },
     organizers: [
       { name: "Madhur Mitkari", role: "Event Lead", contact: "+91 89750 25879 • madhurmitkari456@gmail.com" },
       { name: "Krishna Lanjiwar", role: "Event Lead", contact: "+91 62641 43897 • krishnalanjiwar16@gmail.com" },
@@ -274,6 +278,7 @@ export const mockEvents: SummitEvent[] = [
     description:
       "Rebranding Wars 2027: The Creative Crisis Room lets teams act as brand revival strategists. In the online round, they choose a real company and rethink its logo, website homepage or app homescreen, explaining the problem behind their design decisions. Shortlisted teams then enter an onsite design sprint at IIIT Nagpur, respond to a surprise Crisis Twist and pitch an adapted solution.",
     highlights: [
+      { label: "Registration fee", value: "₹300 per team" },
       { label: "Format", value: "Online case study + offline design sprint" },
       { label: "Choices", value: "Logo, website homepage or app homescreen" },
       { label: "Eligibility", value: "College students across India" },
@@ -294,7 +299,7 @@ export const mockEvents: SummitEvent[] = [
       { title: "Grand finale", points: [
         "Finalists receive a brand scenario, create a core redesign plus a supporting brand element, then adapt when the mid-event Crisis Twist is announced.",
         "Submit the redesign deck or file and deliver a 3–5 minute pitch. A view-only Figma or design link may also be included.",
-        "The rulebook mentions ₹400 per team for finale logistics and separately ₹300 per team for final-round participation including one meal. Confirm the payable amount with organisers before registering.",
+        "Registration is ₹300 per team.",
       ] },
       { title: "Respond to the Crisis Twist", points: [
         "The scenario brief describes the company, audience and brand challenge. Alongside the core redesign, prepare a supporting element such as a campaign concept, tagline or social-media preview.",
@@ -315,10 +320,10 @@ export const mockEvents: SummitEvent[] = [
       "All designs must be original; plagiarism and third-party assistance are prohibited.",
       "Bring your own laptop or design equipment to the finale.",
       "Finale deliverables: deck or redesign file, optional Figma link and a short pitch.",
-      "Finale fees per team as listed in the rulebook: ₹400 (logistics and service) and ₹300 (participation, includes one meal); non-refundable.",
+      "Registration fee: ₹300 per team.",
       "Judges’ and organisers’ decisions are final.",
     ],
-    prizePool: defaultPrizePool,
+    prizePool: { total: "₹20,000", first: "₹10,000", second: "₹6,000", third: "₹4,000" },
     organizers: defaultOrganizers,
     registrationUrl: null,
     teamSize: "2–5 members",
@@ -334,6 +339,7 @@ export const mockEvents: SummitEvent[] = [
     description:
       "Startup Street 2.0 is a one-day, hands-on entrepreneurship competition in which teams run a mini-business from their own campus stall. Visitors spend virtual currency through the official event app, giving each team a live view of its revenue and ranking. Teams must attract customers, make pricing and marketing decisions, and adapt when surprise business challenges change the conditions.",
     highlights: [
+      { label: "Registration fee", value: "₹400 per team" },
       { label: "Format", value: "One-day offline campus stall" },
       { label: "Currency", value: "Virtual currency in the event app" },
       { label: "Winner", value: "Highest final leaderboard revenue" },
@@ -353,7 +359,7 @@ export const mockEvents: SummitEvent[] = [
       { title: "Adapt and win", points: [
         "Surprise crises may change operating costs, market conditions or competition rules. Teams may need to revise pricing, marketing or the business model during the day.",
         "The competition tests creativity, financial management, customer interaction, teamwork and fast decision-making while the venture is actually running.",
-        "The team with the highest final recorded revenue becomes Startup Street Champion, subject to the evaluation rules. Unfair practices or unsafe activities may lead to disqualification.",
+        "The team with the highest final recorded revenue becomes Startup Street Champion, subject to the evaluation rules. The ₹30,000 prize pool is shared among the top 10 teams. Unfair practices or unsafe activities may lead to disqualification.",
       ] },
     ],
     timeline: [
@@ -369,7 +375,7 @@ export const mockEvents: SummitEvent[] = [
       "Adapt to surprise challenges such as cost or rule changes.",
       "Unfair practices or rule violations may lead to disqualification.",
     ],
-    prizePool: defaultPrizePool,
+    prizePool: { total: "₹30,000", note: "Shared among the top 10 teams; individual amounts to be announced." },
     organizers: [
       { name: "Vedant Dhane", role: "Event Lead", contact: "+91 87939 29320 • bt25csh038@iiitn.ac.in" },
     ],
@@ -432,7 +438,7 @@ export const mockEvents: SummitEvent[] = [
     description:
       "Arthniti is a business board game where teams build wealth by buying companies, trading shares and managing cash through risk and crisis events. Every team starts with the same ₹10,00,000 bank balance. Players move in turn around the board, choose investments and collect revenue, while the highest combined cash and company value at the end wins.",
     highlights: [
-      { label: "Registration fee", value: "₹400 per team" },
+      { label: "Registration fee", value: "₹200 per team" },
       { label: "Starting cash", value: "₹10,00,000 per team" },
       { label: "Capacity", value: "Up to 6 teams per game" },
     ],
@@ -458,12 +464,12 @@ export const mockEvents: SummitEvent[] = [
       ] },
     ],
     timeline: [
-      { title: "Registration", description: "₹400 per team. Dates TBA." },
+      { title: "Registration", description: "₹200 per team. Dates TBA." },
       { title: "Event Day", description: "Expected duration 8 hours; up to 2 hours per round." },
       { title: "Results", description: "Highest cash plus company value wins." },
     ],
     rules: [
-      "Teams of 2–3; at most 6 teams play at a time. Registration fee: ₹400 per team.",
+      "Teams of 2–3; at most 6 teams play at a time. Registration fee: ₹200 per team.",
       "Each team starts with ₹10,00,000.",
       "Play in fixed order, roll both dice and buy the company you land on.",
       "Each company has 4 stocks of 10% each; rent is split by ownership. Buying stocks is optional.",
@@ -472,7 +478,7 @@ export const mockEvents: SummitEvent[] = [
       "A company is seized and auctioned if its team cannot pay a debt.",
       "The banker or referee’s decision is final.",
     ],
-    prizePool: { total: "₹10,000" },
+    prizePool: { total: "₹10,000", first: "₹5,000", second: "₹3,000", third: "₹2,000" },
     organizers: [
       { name: "Saksham Patelia", role: "Event Lead", contact: "+91 86020 98247 • bt25csd033@iiitn.ac.in" },
       { name: "Yogita Singh", role: "Event Lead", contact: "+91 95556 14154 • bt25csh039@iiitn.ac.in" },
@@ -490,6 +496,7 @@ export const mockEvents: SummitEvent[] = [
     description:
       "Case Zero is a business case-solving competition built around a real company situation. Teams study a case supplied by the participating company, identify the underlying challenges and propose practical strategies backed by research and clear assumptions. An online PDF submission determines the finalists, who then present their recommendations and defend them before judges at IIIT Nagpur.",
     highlights: [
+      { label: "Registration fee", value: "₹500 per team" },
       { label: "Format", value: "Online case file + offline boardroom" },
       { label: "Round scores", value: "40 marks online + 60 marks finale" },
       { label: "Finale", value: "8-minute presentation + 4-minute Q&A" },
@@ -531,7 +538,7 @@ export const mockEvents: SummitEvent[] = [
       "AI tools are allowed, but you must be able to explain your work.",
       "Plagiarism or fabricated evidence may lead to disqualification; judges’ decisions are final.",
     ],
-    prizePool: defaultPrizePool,
+    prizePool: { total: "₹25,000", first: "₹12,000", second: "₹8,000", third: "₹5,000" },
     organizers: defaultOrganizers,
     registrationUrl: null,
     teamSize: "2–4 members",

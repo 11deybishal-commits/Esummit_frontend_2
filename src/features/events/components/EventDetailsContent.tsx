@@ -18,9 +18,6 @@ export function EventDetailsContent({
 
   const prizePool = event.prizePool ?? {
     total: "TBA",
-    first: "TBA",
-    second: "TBA",
-    third: "TBA",
   };
   const rules = event.rules ?? [];
   const organizers = event.organizers ?? [];
@@ -137,8 +134,16 @@ export function EventDetailsContent({
                 {(prizePool.first || prizePool.second || prizePool.third) && <div className={styles.specCell}>
                   <span className={styles.specLabel}>Prize distribution</span>
                   <strong className={styles.specValue}>
-                    {[prizePool.first, prizePool.second, prizePool.third].filter(Boolean).join(" • ")}
+                    {[
+                      prizePool.first && `1st: ${prizePool.first}`,
+                      prizePool.second && `2nd: ${prizePool.second}`,
+                      prizePool.third && `3rd: ${prizePool.third}`,
+                    ].filter(Boolean).join(" • ")}
                   </strong>
+                </div>}
+                {prizePool.note && <div className={styles.specCell}>
+                  <span className={styles.specLabel}>Prize distribution</span>
+                  <strong className={styles.specValue}>{prizePool.note}</strong>
                 </div>}
                 <div className={styles.specCell}>
                   <span className={styles.specLabel}>Venue</span>

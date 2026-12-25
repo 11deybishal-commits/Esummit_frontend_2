@@ -8,6 +8,7 @@ export interface EventPrizePool {
   first?: string;
   second?: string;
   third?: string;
+  note?: string;
 }
 
 export interface EventOrganizer {

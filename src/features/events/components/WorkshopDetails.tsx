@@ -30,6 +30,7 @@ export function WorkshopDetails({ workshop, index }: { workshop: Workshop; index
           <div className={styles.workshopEyebrow}>Session {String(index + 1).padStart(2, "0")} / 04</div>
           <h2>{workshop.title}</h2>
           <p className={styles.workshopMeta}>{workshop.format} <span aria-hidden="true">•</span> {workshop.date} <span aria-hidden="true">•</span> E-Summit 2027, IIIT Nagpur</p>
+          {workshop.registrationFee && <p className={styles.workshopMeta}>Registration fee: {workshop.registrationFee}</p>}
           {index !== 3 && (
             <button type="button" className={styles.workshopRegister}>
               Register now <span aria-hidden="true">↗</span>
