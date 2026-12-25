@@ -102,6 +102,7 @@ export const mockEvents: SummitEvent[] = [
     description:
       "IPL Auction puts each team in charge of an IPL franchise. After an online cricket quiz selects the top 10 teams, finalists enter a live auction at IIIT Nagpur, bid from a fixed ₹70 crore virtual budget and assemble a balanced squad. The result depends on the performance rating of the Playing XI they choose after bidding, so buying famous players alone is not enough.",
     highlights: [
+      { label: "Registration fee", value: "₹50 per player (Round 1)" },
       { label: "Format", value: "Online quiz + offline auction" },
       { label: "Finalists", value: "Top 10 quiz teams" },
       { label: "Budget", value: "₹70 crore virtual budget per team" },
@@ -137,7 +138,7 @@ export const mockEvents: SummitEvent[] = [
       "The squad must have five bowling options able to complete 20 overs.",
       "Exceeding the budget or breaking squad requirements can lead to disqualification.",
     ],
-    prizePool: defaultPrizePool,
+    prizePool: { total: "₹10,000", first: "₹10,000" },
     organizers: [
       { name: "Madhur Rajore", role: "Event Lead", contact: "+91 95842 31751 • madhurrajore3@gmail.com" },
       { name: "Devansh Gupta", role: "Event Lead", contact: "+91 95842 31751" },
