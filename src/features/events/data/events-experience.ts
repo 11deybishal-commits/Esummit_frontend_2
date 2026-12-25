@@ -38,6 +38,7 @@ export const mockEvents: SummitEvent[] = [
     description:
       "E-Summit’s flagship inter-college hackathon challenges pre-formed undergraduate teams to turn a real business problem into a working, commercially credible MVP in 24 hours. An online round selects 20 teams for the onsite sprint at IIIT Nagpur, where the emphasis is on a functioning product, a transparent build process and a convincing business case.",
     highlights: [
+      { label: "Registration fee", value: "₹800 per team" },
       { label: "Format", value: "Online shortlisting + 24-hour onsite sprint" },
       { label: "Finalists", value: "20 shortlisted teams" },
       { label: "Eligibility", value: "Undergraduate students across India" },
@@ -82,7 +83,7 @@ export const mockEvents: SummitEvent[] = [
       "Judged on problem relevance, innovation, technical implementation, MVP functionality, feasibility, business potential and presentation.",
       "Tie-break order: MVP functionality, business potential, technical implementation, presentation.",
     ],
-    prizePool: defaultPrizePool,
+    prizePool: { total: "₹45,000", first: "₹20,000", second: "₹15,000", third: "₹10,000" },
     organizers: [
       { name: "Krushna Sandeep Mali", role: "Event Lead", contact: "+91 85302 96969 • bt25csd037@iiitn.ac.in" },
       { name: "Agam Jain", role: "Event Lead", contact: "+91 94290 37894 • bt25csh031@iiitn.ac.in" },
