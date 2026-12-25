@@ -14,7 +14,7 @@
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
-  padding-top: clamp(72px, 6.2vw, 94px);
+  padding-top: clamp(74px, 6.2vw, 96px);
 }
 
 /* ================= SCENE & HEADER (ORIGINAL #E9DFC9 CANVAS) ================= */
@@ -22,9 +22,9 @@
   position: relative;
   z-index: 1;
   container-type: inline-size;
-  /* Keep the whole stack + crane headroom in view below the fixed navbar. */
-  width: min(calc(100% - 32px), calc((100svh - 96px) * 1.76), 1728px);
-  aspect-ratio: 1728 / 960;
+  /* Keep the full stack plus overhead crane headroom visible below the fixed navbar. */
+  width: min(calc(100% - 32px), calc((100svh - 96px) * 1.54), 1728px);
+  aspect-ratio: 1728 / 1120;
   margin-block: auto;
   overflow: visible;
   contain: layout style;
@@ -35,50 +35,127 @@
 
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* Animated Crane Rig: wide rAF tracking + dynamic pendulum swing + GPU scaleY spool drop */
+/* Overhead Gantry Rail + Wide rAF Trolley + Dual Hoist Cables */
+.gantryBeam {
+  position: absolute;
+  top: 0.45cqw;
+  left: -4vw;
+  right: -4vw;
+  z-index: 25;
+  height: 1.05cqw;
+  pointer-events: none;
+  border-top: 2px solid #494e58;
+  border-bottom: 2px solid #121418;
+  background:
+    repeating-linear-gradient(
+      -55deg,
+      #f2b238 0 14px,
+      #f2b238 14px 26px,
+      #1a1c22 26px 38px,
+      #1a1c22 38px 50px
+    );
+  box-shadow:
+    inset 0 2px 3px rgb(255 255 255 / 0.25),
+    0 5px 14px rgb(0 0 0 / 0.24);
+}
+
 .craneTrack {
   position: absolute;
-  inset: 0;
+  inset: 0.7cqw 0 0;
   z-index: 26;
+  overflow: hidden;
   pointer-events: none;
   contain: layout style;
 }
+
+.trolleyCarriage {
+  position: absolute;
+  top: -0.1cqw;
+  left: 7.45cqw;
+  z-index: 4;
+  width: 5.75cqw;
+  height: 2.15cqw;
+  border-radius: 0.35cqw;
+  border: 2px solid #121318;
+  background: linear-gradient(180deg, #323640 0%, #1b1d24 58%, #111217 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 6px 14px rgb(0 0 0 / 0.34);
+}
+
+.trolleyCarriage::before {
+  content: "";
+  position: absolute;
+  left: 0.45cqw;
+  right: 0.45cqw;
+  bottom: 0.28cqw;
+  height: 0.36cqw;
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    -55deg,
+    #f2b238 0 6px,
+    #14151a 6px 12px
+  );
+}
+
+.trolleyWheelLeft,
+.trolleyWheelRight {
+  position: absolute;
+  top: -0.34cqw;
+  width: 0.92cqw;
+  height: 0.92cqw;
+  border-radius: 50%;
+  border: 2px solid #121318;
+  background: radial-gradient(circle at 38% 35%, #c8cdd6, #5e6573 62%, #242730 100%);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.35);
+}
+.trolleyWheelLeft { left: 0.55cqw; }
+.trolleyWheelRight { right: 0.55cqw; }
 
 .craneSwing {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  transform-origin: 10.228cqw 0;
+  transform-origin: 10.228cqw 0.8cqw;
 }
 
 .crane {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  transform-origin: 10.228cqw 0;
+  transform-origin: 10.228cqw 0.8cqw;
   animation: sway 7s ease-in-out infinite alternate;
 }
-.cable { position: absolute; left: 10.228cqw; top: 0; width: 8.93444cqw; height: .23148cqw; transform: rotate(90deg); transform-origin: 0 0; }
-.cableSpool {
+.cableSpoolLeft,
+.cableSpoolRight {
   position: absolute;
-  left: calc(10.228cqw - 1.5px);
-  top: 8.63cqw;
-  width: 3px;
+  top: 1.5cqw;
+  width: 0.2cqw;
+  min-width: 2px;
   height: 100cqw;
   transform-origin: top center;
   transform: scale3d(1, 0, 1);
-  background: linear-gradient(90deg, #16181d, #484d57 50%, #16181d);
+  background: linear-gradient(90deg, #16181d, #565d6a 50%, #16181d);
 }
+.cableSpoolLeft { left: 9.445cqw; }
+.cableSpoolRight { left: 11.046cqw; }
 .craneDrop {
   position: absolute;
   inset: 0;
-  transform: translate3d(0, -15.7cqw, 0);
+  transform: translate3d(0, -13.5cqw, 0);
 }
-.connector { position: absolute; left: 9.43955cqw; top: 8.63102cqw; width: 1.75185cqw; height: .34722cqw; }
-.hook { position: absolute; left: 2.25696cqw; top: 8.97824cqw; width: 16.16083cqw; height: 18.39444cqw; object-fit: cover; }
+.hook {
+  position: absolute;
+  left: 2.25696cqw;
+  top: 8.97824cqw;
+  width: 16.16083cqw;
+  height: 18.39444cqw;
+  object-fit: cover;
+  filter: drop-shadow(0 0.45cqw 0.65cqw rgb(0 0 0 / 0.32));
+}
 
-/* Original Teal + Golden-Yellow Bottom Waves */
-.waves { position: absolute; inset: 0; pointer-events: none; overflow: visible; contain: layout style; }
+/* Original Teal + Golden-Yellow Bottom Waves (shifted uniformly for crane headroom) */
+.waves { position: absolute; inset: 9.25cqw 0 0; pointer-events: none; overflow: visible; contain: layout style; }
 .tealWave, .yellowWave {
   position: absolute;
   left: 50%;
@@ -106,7 +183,7 @@
 }
 
 /* ================= 9 TRUE CSS 3D EXTRUDED CONTAINERS ================= */
-.containers { list-style: none; margin: 0; padding: 0; }
+.containers { position: relative; top: 9.25cqw; list-style: none; margin: 0; padding: 0; }
 .containers[data-launching="true"] .slot:has(button[data-latch-phase]),
 .containers[data-launching="true"] .slot:has(button[data-launching="true"]) {
   z-index: 25 !important;
@@ -182,12 +259,12 @@
   --sx: 0px;
   --sy: 0px;
   position: absolute;
-  left: 13%;
-  right: 13%;
-  bottom: 11%;
-  height: 18%;
+  left: 15%;
+  right: 15%;
+  bottom: 13%;
+  height: 15%;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgb(14 10 5 / 0.54) 0%, rgb(14 10 5 / 0.22) 50%, transparent 76%);
+  background: radial-gradient(ellipse, rgb(18 14 8 / 0.42) 0%, rgb(18 14 8 / 0.14) 48%, transparent 74%);
   pointer-events: none;
   transform: translate3d(var(--sx), var(--sy), 0);
   transition: transform 200ms ease, opacity 200ms ease;
@@ -203,13 +280,13 @@
 }
 
 .container {
-  --rx: 7deg;
-  --ry: -6deg;
+  --rx: 0deg;
+  --ry: 0deg;
   --gx: 50%;
   --gy: 50%;
   --glare: 0;
   --drag-tilt: 0deg;
-  --depth: 4.4cqw;
+  --depth: 2.8cqw;
   pointer-events: none;
   position: relative;
   width: 100%;
@@ -417,15 +494,13 @@
   transform-origin: 0 0;
   font-family: var(--font-events), sans-serif;
   font-size: var(--label-size);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 0.96;
   text-align: center;
   white-space: pre-line;
   color: #ffffff;
-  text-shadow:
-    0 .2cqw 0 rgb(0 0 0 / 0.72),
-    0 .42cqw .55cqw rgb(0 0 0 / 0.85);
+  text-shadow: 0 .23148cqw .26cqw rgb(0 0 0 / 0.9);
   pointer-events: none;
 }
 
@@ -520,9 +595,10 @@
     gap: 18px;
     overflow: hidden;
   }
-  .craneTrack { display: none; }
+  .craneTrack, .gantryBeam { display: none; }
   .containers {
     position: relative;
+    top: 0;
     z-index: 2;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -542,7 +618,7 @@
   .label { left: 4%; top: 50%; width: 92%; transform: translateY(-50%); font-size: clamp(19px, 3.6vw, 34px); line-height: 1.02; text-shadow: 0 3px 4px rgb(0 0 0 / 0.9); }
   .faceFront::after { inset: 3px; }
   .container:hover, .container:focus-visible { transform: perspective(900px) translate3d(0, -3px, 8px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.015); }
-  .waves { top: auto; height: 180px; bottom: 0; }
+  .waves { top: auto; inset: auto 0 0; height: 180px; bottom: 0; }
   .tealWave { top: 68%; left: 50%; width: 112%; height: 150px; }
   .yellowWave { top: 78%; left: 50%; width: 112%; height: 150px; }
 }
@@ -568,7 +644,8 @@
   .craneTrack,
   .craneSwing,
   .craneDrop,
-  .cableSpool,
+  .cableSpoolLeft,
+  .cableSpoolRight,
   .contactShadow,
   .container,
   .faceFront::after,
