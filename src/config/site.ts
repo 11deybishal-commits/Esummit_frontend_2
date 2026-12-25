@@ -10,7 +10,7 @@ export const site = {
   name: "E-Summit 2027 | IIIT Nagpur",
   description: "Join E-Summit 2027 at IIIT Nagpur, a student-led entrepreneurship summit featuring startup competitions, workshops, speakers and business events.",
   origin: origin.origin,
-  shareImage: "/og-image.png",
+  shareImage: "/og-image-2027.png",
 };
 
 export function absoluteUrl(path: string) {
