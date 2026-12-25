@@ -27,12 +27,12 @@ export function AllSpeakersPage({ speakers }: { speakers: Speaker[] }) {
       <div className={styles.allSection}>
         <header className={styles.allHeader}>
           <h1 id="all-speakers-heading" className={styles.allTitle}>
-            <span className="sr-only">Our Speakers</span>
+            <span className="sr-only">Our Past Speakers</span>
             <OurSpeakersWordmark />
           </h1>
         </header>
 
-        <ul className={styles.simpleGrid} aria-label="Our speakers">
+        <ul className={styles.simpleGrid} aria-label="Our past speakers">
           {speakers.map((speaker, index) => (
             <li key={speaker.slug} className={styles.simpleItem}>
               <Link href={`/speakers/${speaker.slug}`} className={styles.simpleCard}>

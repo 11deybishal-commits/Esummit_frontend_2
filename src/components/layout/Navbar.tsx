@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { publicNavigation } from "@/config/navigation";
+import { markHomeEntered } from "@/features/home/state/shutter";
 import styles from "./Navbar.module.css";
 
 const primaryLinks = publicNavigation.filter(({ href }) =>
@@ -28,6 +29,7 @@ export function Navbar() {
           className={styles.brandGroup}
           aria-label="E-Summit home"
           onClick={(event) => {
+            markHomeEntered();
             if (pathname === "/") {
               event.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });

@@ -47,32 +47,24 @@ export function OurSpeakersWordmark() {
           </filter>
         </defs>
 
-        {/* ================= TOP DATUM LINE + "OUR" LOCKUP ================= */}
+        {/* ================= TOP "OUR PAST" LOCKUP (NO DATUM LINES) ================= */}
         <g {...letterProps("OUR", "0.02s")}>
-          <rect x="24" y="10" width="1092" height="72" fill="transparent" />
-
-          {/* Blueprint Horizontal Rails */}
-          <line x1="24" y1="45" x2="432" y2="45" stroke="#746b5d" strokeWidth="2.5" />
-          <line x1="708" y1="45" x2="1116" y2="45" stroke="#746b5d" strokeWidth="2.5" />
-          <rect x="24" y="40" width="10" height="10" fill="#f4b43a" stroke="#1b1d1e" strokeWidth="1.8" />
-          <rect x="1106" y="40" width="10" height="10" fill="#f4b43a" stroke="#1b1d1e" strokeWidth="1.8" />
-          <circle cx="432" cy="45" r="4" fill="#f4b43a" stroke="#1b1d1e" strokeWidth="1.6" />
-          <circle cx="708" cy="45" r="4" fill="#f4b43a" stroke="#1b1d1e" strokeWidth="1.6" />
+          <rect x="308" y="10" width="524" height="72" fill="transparent" />
 
           {/* O */}
           <path
-            d="M 462 16 H 520 V 74 H 462 Z M 480 33 V 57 H 502 V 33 Z"
+            d="M 318 16 H 374 V 74 H 318 Z M 336 33 V 57 H 356 V 33 Z"
             fill="#ffffff"
             fillRule="evenodd"
             stroke="#1b1d1e"
             strokeWidth="2"
             strokeLinejoin="round"
           />
-          <rect x="464" y="18" width="6" height="6" fill="#ff5a00" />
+          <rect x="320" y="18" width="6" height="6" fill="#ff5a00" />
 
           {/* U */}
           <path
-            d="M 538 16 H 557 V 56 H 577 V 16 H 596 V 74 H 538 Z"
+            d="M 388 16 H 407 V 56 H 425 V 16 H 444 V 74 H 388 Z"
             fill="#ffffff"
             stroke="#1b1d1e"
             strokeWidth="2"
@@ -81,14 +73,54 @@ export function OurSpeakersWordmark() {
 
           {/* R */}
           <path
-            d="M 614 16 H 672 V 50 H 655 L 675 74 H 651 L 635 51 V 74 H 614 Z"
+            d="M 458 16 H 514 V 50 H 497 L 516 74 H 493 L 478 51 V 74 H 458 Z"
             fill="#ffffff"
             stroke="#1b1d1e"
             strokeWidth="2"
             strokeLinejoin="round"
           />
-          <rect x="633" y="29" width="20" height="12" fill="#1b1d1e" />
-          <circle cx="643" cy="35" r="3" fill="#f4b43a" />
+          <rect x="476" y="29" width="19" height="12" fill="#1b1d1e" />
+          <circle cx="485.5" cy="35" r="3" fill="#f4b43a" />
+
+          {/* P */}
+          <path
+            d="M 558 16 H 612 V 50 H 577 V 74 H 558 Z M 577 29 V 39 H 593 V 29 Z"
+            fill="#ffffff"
+            fillRule="evenodd"
+            stroke="#1b1d1e"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+
+          {/* A */}
+          <path
+            d="M 636 16 H 674 L 684 74 H 664 L 661 59 H 649 L 646 74 H 626 Z"
+            fill="#ffffff"
+            stroke="#1b1d1e"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <polygon points="651,46 655,28 659,46" fill="#1b1d1e" />
+          <rect x="652.5" y="50" width="5" height="3.5" fill="#f4b43a" />
+
+          {/* S */}
+          <path
+            d="M 698 16 H 752 V 32 H 717 V 39 H 752 V 74 H 698 V 58 H 733 V 51 H 698 Z"
+            fill="#ffffff"
+            stroke="#1b1d1e"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+
+          {/* T */}
+          <path
+            d="M 766 16 H 822 V 33 H 804 V 74 H 784 V 33 H 766 Z"
+            fill="#ffffff"
+            stroke="#1b1d1e"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <rect x="768" y="18" width="6" height="6" fill="#f4b43a" />
         </g>
 
         {/* ================= 1. S : Solid White Block + Slatted Rack Shelves ================= */}
