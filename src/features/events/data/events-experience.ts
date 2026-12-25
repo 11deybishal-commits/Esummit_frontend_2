@@ -492,6 +492,7 @@ export const mockEvents: SummitEvent[] = [
     description:
       "Case Zero is a business case-solving competition built around a real company situation. Teams study a case supplied by the participating company, identify the underlying challenges and propose practical strategies backed by research and clear assumptions. An online PDF submission determines the finalists, who then present their recommendations and defend them before judges at IIIT Nagpur.",
     highlights: [
+      { label: "Registration fee", value: "₹500 per team" },
       { label: "Format", value: "Online case file + offline boardroom" },
       { label: "Round scores", value: "40 marks online + 60 marks finale" },
       { label: "Finale", value: "8-minute presentation + 4-minute Q&A" },
@@ -533,7 +534,7 @@ export const mockEvents: SummitEvent[] = [
       "AI tools are allowed, but you must be able to explain your work.",
       "Plagiarism or fabricated evidence may lead to disqualification; judges’ decisions are final.",
     ],
-    prizePool: defaultPrizePool,
+    prizePool: { total: "₹25,000", first: "₹12,000", second: "₹8,000", third: "₹5,000" },
     organizers: defaultOrganizers,
     registrationUrl: null,
     teamSize: "2–4 members",
