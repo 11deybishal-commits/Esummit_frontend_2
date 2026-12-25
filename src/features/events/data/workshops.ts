@@ -143,19 +143,6 @@ export const workshops: Workshop[] = [
     ],
     audience: "Students who like to build things, whether they are just starting out or already code regularly.",
   },
-  {
-    slug: "coming-soon",
-    title: "Workshop 4: Coming Soon",
-    shortTitle: "Workshop 4",
-    category: "Coming Soon",
-    containerAsset: "/images/events/container-workshops.png",
-    date: "To be announced",
-    format: "Details coming soon",
-    summary: "One more workshop is on its way. Check back for its topic, date and format.",
-    introduction: ["The fourth workshop will be announced soon. Its topic, schedule and session details are still to come."],
-    sections: [],
-    audience: "Details will be announced soon.",
-  },
 ];
 
 export const workshopPath = (slug: string) => `/events/workshops/${slug}`;

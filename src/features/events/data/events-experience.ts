@@ -404,9 +404,9 @@ export const mockEvents: SummitEvent[] = [
   {
     slug: "workshops",
     title: "Workshops",
-    subtitle: "Four hands-on workshops • 29–30 January 2027",
+    subtitle: "Three hands-on workshops • 29–30 January 2027",
     description:
-      "Explore four hands-on workshops at E-Summit 2027, IIIT Nagpur: build an AI agent, learn investing through a stock market simulator, join an industry-led tech workshop, and discover a fourth workshop coming soon.",
+      "Explore three hands-on workshops at E-Summit 2027, IIIT Nagpur: build an AI agent, learn investing through a stock market simulator, and join an industry-led tech workshop.",
     timeline: defaultTimeline,
     rules: defaultRules,
     prizePool: defaultPrizePool,

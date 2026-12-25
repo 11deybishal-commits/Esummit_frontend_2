@@ -1,9 +1,11 @@
 import Link from "next/link";
-import type { Workshop } from "@/features/events/data/workshops";
+import { workshops, type Workshop } from "@/features/events/data/workshops";
 import { EventDetailsStage } from "./EventDetailsStage";
 import styles from "./EventDetails.module.css";
 
 export function WorkshopDetails({ workshop, index }: { workshop: Workshop; index: number }) {
+  const totalSessions = String(workshops.length).padStart(2, "0");
+
   return (
     <div className={styles.workshopsExperience}>
       <EventDetailsStage
@@ -13,7 +15,7 @@ export function WorkshopDetails({ workshop, index }: { workshop: Workshop; index
         backLabel="All workshops"
       >
         <div className={styles.workshopStandaloneIntro}>
-          <span className={styles.bayStamp}>WORKSHOP {String(index + 1).padStart(2, "0")} / 04 • E-SUMMIT ’27</span>
+          <span className={styles.bayStamp}>WORKSHOP {String(index + 1).padStart(2, "0")} / {totalSessions} • E-SUMMIT ’27</span>
           <p className={styles.workshopIntroMeta}>{workshop.category} / {workshop.date}</p>
           <h1>{workshop.shortTitle}</h1>
           <p className={styles.workshopIntroSummary}>{workshop.summary}</p>
@@ -27,15 +29,13 @@ export function WorkshopDetails({ workshop, index }: { workshop: Workshop; index
           <span>WORKSHOP DETAILS / E-SUMMIT ’27</span>
         </div>
         <article className={styles.workshopDetailPanel}>
-          <div className={styles.workshopEyebrow}>Session {String(index + 1).padStart(2, "0")} / 04</div>
+          <div className={styles.workshopEyebrow}>Session {String(index + 1).padStart(2, "0")} / {totalSessions}</div>
           <h2>{workshop.title}</h2>
           <p className={styles.workshopMeta}>{workshop.format} <span aria-hidden="true">•</span> {workshop.date} <span aria-hidden="true">•</span> E-Summit 2027, IIIT Nagpur</p>
           {workshop.registrationFee && <p className={styles.workshopMeta}>Registration fee: {workshop.registrationFee}</p>}
-          {index !== 3 && (
-            <button type="button" className={styles.workshopRegister}>
-              Register now <span aria-hidden="true">↗</span>
-            </button>
-          )}
+          <button type="button" className={styles.workshopRegister}>
+            Register now <span aria-hidden="true">↗</span>
+          </button>
           {workshop.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           {workshop.sections.map((section) => (
             <section key={section.heading} className={styles.workshopSection}>
@@ -49,13 +49,11 @@ export function WorkshopDetails({ workshop, index }: { workshop: Workshop; index
               <p>{workshop.highlight.text}</p>
             </aside>
           )}
-          {index !== 3 && (
-            <section className={styles.workshopSection}>
-              <h3>Who should attend</h3>
-              <p>{workshop.audience}</p>
-              <p>Seats are limited. Registration is through the E-Summit 2027 website.</p>
-            </section>
-          )}
+          <section className={styles.workshopSection}>
+            <h3>Who should attend</h3>
+            <p>{workshop.audience}</p>
+            <p>Seats are limited. Registration is through the E-Summit 2027 website.</p>
+          </section>
         </article>
       </section>
     </div>
