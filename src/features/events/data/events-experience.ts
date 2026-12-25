@@ -155,6 +155,7 @@ export const mockEvents: SummitEvent[] = [
     description:
       "Pitchers is IIIT Nagpur’s flagship startup pitching competition for student founders. Teams shape one early-stage idea into a clear case for the problem, customer, solution and business model. An online idea deck determines who reaches the IIIT Nagpur finale, where shortlisted teams pitch to a panel and defend their assumptions in a live Q&A.",
     highlights: [
+      { label: "Registration fee", value: "₹500 per team" },
       { label: "Format", value: "Online idea deck + offline finale" },
       { label: "Finale", value: "8-minute pitch + 7-minute Q&A" },
       { label: "Eligibility", value: "Undergraduate and postgraduate students across India" },
@@ -179,7 +180,7 @@ export const mockEvents: SummitEvent[] = [
         "Report and complete check-in before the allotted slot. The organisers set the presentation order and may issue display or technical instructions.",
         "Use the submitted or approved version of the deck. Changes to the deck or demo setup must follow organiser instructions.",
         "Founders, mentors, industry professionals or investors may sit on the panel. Judges may direct questions to any team member, so answers should be honest and supported by evidence.",
-        "Winning teams will be recognised at E-Summit. Prize distribution and any mentorship or networking opportunities will be announced by the organisers.",
+        "The top three teams receive the published cash prizes. Any mentorship or networking opportunities will be announced by the organisers.",
       ] },
     ],
     timeline: [
@@ -197,7 +198,7 @@ export const mockEvents: SummitEvent[] = [
       "Judged on problem–solution fit, market viability, originality, business model, scalability and pitch/Q&A.",
       "Plagiarism or fabricated data may lead to disqualification; judges’ decisions are final.",
     ],
-    prizePool: defaultPrizePool,
+    prizePool: { total: "₹45,000", first: "₹20,000", second: "₹15,000", third: "₹10,000" },
     organizers: [
       { name: "Daksh", role: "Event Lead", contact: "+91 92116 61560 • bt25cse088@iiitn.ac.in" },
     ],
