@@ -335,6 +335,7 @@ export const mockEvents: SummitEvent[] = [
     description:
       "Startup Street 2.0 is a one-day, hands-on entrepreneurship competition in which teams run a mini-business from their own campus stall. Visitors spend virtual currency through the official event app, giving each team a live view of its revenue and ranking. Teams must attract customers, make pricing and marketing decisions, and adapt when surprise business challenges change the conditions.",
     highlights: [
+      { label: "Registration fee", value: "₹400 per team" },
       { label: "Format", value: "One-day offline campus stall" },
       { label: "Currency", value: "Virtual currency in the event app" },
       { label: "Winner", value: "Highest final leaderboard revenue" },
@@ -354,7 +355,7 @@ export const mockEvents: SummitEvent[] = [
       { title: "Adapt and win", points: [
         "Surprise crises may change operating costs, market conditions or competition rules. Teams may need to revise pricing, marketing or the business model during the day.",
         "The competition tests creativity, financial management, customer interaction, teamwork and fast decision-making while the venture is actually running.",
-        "The team with the highest final recorded revenue becomes Startup Street Champion, subject to the evaluation rules. Unfair practices or unsafe activities may lead to disqualification.",
+        "The team with the highest final recorded revenue becomes Startup Street Champion, subject to the evaluation rules. The ₹30,000 prize pool is shared among the top 10 teams. Unfair practices or unsafe activities may lead to disqualification.",
       ] },
     ],
     timeline: [
@@ -370,7 +371,7 @@ export const mockEvents: SummitEvent[] = [
       "Adapt to surprise challenges such as cost or rule changes.",
       "Unfair practices or rule violations may lead to disqualification.",
     ],
-    prizePool: defaultPrizePool,
+    prizePool: { total: "₹30,000", note: "Shared among the top 10 teams; individual amounts to be announced." },
     organizers: [
       { name: "Vedant Dhane", role: "Event Lead", contact: "+91 87939 29320 • bt25csh038@iiitn.ac.in" },
     ],
