@@ -31,87 +31,9 @@
 }
 
 .homeShowcase .flowShell {
-  width: 100%;
+  left: -24px;
   min-height: 0;
-  margin: 0;
-  padding-right: clamp(0px, 31vw, 450px);
-  grid-template-columns: auto minmax(240px, 304px);
-  justify-content: start;
-  gap: clamp(24px, 4vw, 60px);
-}
-
-.homeShowcase .legacyTitle {
-  font-size: clamp(2.6rem, 5.2vw, 4.75rem);
-}
-
-.homeShowcase .flowStage {
-  gap: 14px;
-}
-
-.homeShowcase .flowCardSlot {
-  max-width: 304px;
-  padding: 16px 10px 6px;
-}
-
-.homeShowcase .postcard {
-  border-width: 3px;
-  padding: 14px 14px 13px;
-}
-
-.homeShowcase .postcardShadow {
-  border-width: 2.5px;
-  transform: translate(8px, 10px);
-}
-
-.homeShowcase .postcardWrap:hover .postcardShadow {
-  transform: translate(11px, 13px);
-}
-
-.homeShowcase .postcardTape {
-  top: -13px;
-  width: 84px;
-  height: 22px;
-  border-width: 2px;
-}
-
-.homeShowcase .postcardMeta {
-  margin-bottom: 8px;
-}
-
-.homeShowcase .photoFrame {
-  aspect-ratio: 1 / 0.88;
-  border-width: 2.5px;
-}
-
-.homeShowcase .postcardDivider {
-  margin: 10px 0 8px;
-  border-bottom-width: 3px;
-}
-
-.homeShowcase .speakerName {
-  font-size: clamp(1rem, 1.25vw, 1.16rem);
-}
-
-.homeShowcase .speakerRole {
-  margin-top: 3px;
-  font-size: 0.8rem;
-}
-
-.homeShowcase .speakerCompany {
-  font-size: 0.75rem;
-}
-
-.homeShowcase .dotRail {
-  gap: 8px;
-}
-
-.homeShowcase .dotButton {
-  width: 8px;
-  height: 8px;
-}
-
-.homeShowcase .dotActive {
-  width: 22px;
+  padding-right: 0;
 }
 
 .archiveRail {
@@ -1204,6 +1126,7 @@
 
 @media (max-width: 1020px) {
   .homeShowcase .flowShell {
+    left: 0;
     min-height: auto;
     grid-template-columns: 1fr;
     padding-right: 0;
