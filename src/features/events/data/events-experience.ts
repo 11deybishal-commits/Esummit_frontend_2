@@ -276,6 +276,7 @@ export const mockEvents: SummitEvent[] = [
     description:
       "Rebranding Wars 2027: The Creative Crisis Room lets teams act as brand revival strategists. In the online round, they choose a real company and rethink its logo, website homepage or app homescreen, explaining the problem behind their design decisions. Shortlisted teams then enter an onsite design sprint at IIIT Nagpur, respond to a surprise Crisis Twist and pitch an adapted solution.",
     highlights: [
+      { label: "Registration fee", value: "₹300 per team" },
       { label: "Format", value: "Online case study + offline design sprint" },
       { label: "Choices", value: "Logo, website homepage or app homescreen" },
       { label: "Eligibility", value: "College students across India" },
@@ -296,7 +297,7 @@ export const mockEvents: SummitEvent[] = [
       { title: "Grand finale", points: [
         "Finalists receive a brand scenario, create a core redesign plus a supporting brand element, then adapt when the mid-event Crisis Twist is announced.",
         "Submit the redesign deck or file and deliver a 3–5 minute pitch. A view-only Figma or design link may also be included.",
-        "The rulebook mentions ₹400 per team for finale logistics and separately ₹300 per team for final-round participation including one meal. Confirm the payable amount with organisers before registering.",
+        "Registration is ₹300 per team.",
       ] },
       { title: "Respond to the Crisis Twist", points: [
         "The scenario brief describes the company, audience and brand challenge. Alongside the core redesign, prepare a supporting element such as a campaign concept, tagline or social-media preview.",
@@ -317,10 +318,10 @@ export const mockEvents: SummitEvent[] = [
       "All designs must be original; plagiarism and third-party assistance are prohibited.",
       "Bring your own laptop or design equipment to the finale.",
       "Finale deliverables: deck or redesign file, optional Figma link and a short pitch.",
-      "Finale fees per team as listed in the rulebook: ₹400 (logistics and service) and ₹300 (participation, includes one meal); non-refundable.",
+      "Registration fee: ₹300 per team.",
       "Judges’ and organisers’ decisions are final.",
     ],
-    prizePool: defaultPrizePool,
+    prizePool: { total: "₹20,000", first: "₹10,000", second: "₹6,000", third: "₹4,000" },
     organizers: defaultOrganizers,
     registrationUrl: null,
     teamSize: "2–5 members",
