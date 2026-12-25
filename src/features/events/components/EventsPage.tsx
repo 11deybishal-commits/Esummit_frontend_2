@@ -569,7 +569,6 @@ export default function EventsPage({
                   width={1024}
                   height={1280}
                   sizes="(min-width: 901px) 17vw, 22vw"
-                  loading="eager"
                 />
               </div>
             </div>
@@ -806,8 +805,8 @@ export default function EventsPage({
                             alt=""
                             fill
                             sizes="(min-width: 901px) 34vw, (min-width: 600px) 46vw, 94vw"
-                            loading="eager"
-                            priority={animateEntrance && index >= 5}
+                            loading={index < 3 ? "eager" : "lazy"}
+                            priority={animateEntrance && index === 0}
                             draggable={false}
                           />
                           {animateEntrance && (

@@ -104,7 +104,7 @@ export default function HomePage({ eventCount = 8 }: HomePageProps) {
   return (
     <>
       <CursorGlow />
-      <audio ref={shutterAudio} src="/audio/garage-opening.mp3" preload="auto" aria-hidden="true" />
+      <audio ref={shutterAudio} src="/audio/garage-opening.mp3" preload="none" aria-hidden="true" />
       <div
         className={styles.pageDiamondBackdrop}
         data-spotlight={isToolboxSpotlight}
