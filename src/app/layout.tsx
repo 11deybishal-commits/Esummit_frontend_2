@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   category: "Education",
   keywords: ["E-Summit 2027", "E-Summit IIIT Nagpur", "entrepreneurship summit", "startup events", "student entrepreneurship", "workshops", "IIIT Nagpur"],
   referrer: "origin-when-cross-origin",
-  openGraph: { siteName: site.name, type: "website", images: [site.shareImage] },
+  openGraph: { siteName: site.name, type: "website", images: [{ url: site.shareImage, width: 1090, height: 838, alt: site.name }] },
   twitter: { card: "summary_large_image", images: [site.shareImage] },
 };
 

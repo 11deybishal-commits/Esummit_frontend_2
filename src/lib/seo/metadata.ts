@@ -4,7 +4,7 @@ import { absoluteUrl, site } from "@/config/site";
 export function pageMetadata(title: string, description: string, path: string): Metadata {
   const fullTitle = path === "/" ? site.name : `${title} | ${site.name}`;
   const url = absoluteUrl(path);
-  const images = [{ url: absoluteUrl(site.shareImage), width: 1200, height: 630, alt: site.name }];
+  const images = [{ url: absoluteUrl(site.shareImage), width: 1090, height: 838, alt: site.name }];
 
   return {
     title: fullTitle,
