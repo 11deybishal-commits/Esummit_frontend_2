@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import type { SummitEvent } from "@/features/events/types/event";
 import styles from "./EventDetails.module.css";
@@ -234,9 +235,10 @@ export function EventDetailsContent({
             <span aria-hidden="true">↗</span>
           </a>
         ) : (
-          <button type="button" className={styles.actionBtnPrimary} disabled>
+          <Link href="/register" className={styles.actionBtnPrimary}>
             <span>Register on Unstop • Soon</span>
-          </button>
+            <span aria-hidden="true">↗</span>
+          </Link>
         )}
 
         <button

@@ -8,12 +8,9 @@ import { HomeHero, type ShutterState } from "./HomeHero";
 import { HomeScrollGears } from "./HomeScrollGears";
 import { ToolboxSection } from "./ToolboxSection";
 import { WorkshopsSection } from "./WorkshopsSection";
+import { hasEnteredHomeSession, markHomeEntered } from "@/features/home/state/shutter";
 import SpeakersPage from "@/features/speakers/components/SpeakersPage";
 import { speakers } from "@/features/speakers/data/speakers";
-
-// Persists across client-side navigation so returning to Home doesn't re-lock behind the welcome shutter,
-// while resetting automatically on a full page load/refresh.
-let hasEnteredHome = false;
 
 interface HomePageProps {
   eventCount?: number;
@@ -21,7 +18,7 @@ interface HomePageProps {
 
 export default function HomePage({ eventCount = 8 }: HomePageProps) {
   const [shutterState, setShutterState] = useState<ShutterState>(() =>
-    hasEnteredHome ? "open" : "closed"
+    hasEnteredHomeSession() ? "open" : "closed"
   );
   const [isToolboxSpotlight, setIsToolboxSpotlight] = useState(false);
   const shutterAudio = useRef<HTMLAudioElement>(null);
@@ -34,7 +31,9 @@ export default function HomePage({ eventCount = 8 }: HomePageProps) {
   }, []);
 
   useEffect(() => {
-    if (shutterState === "open") homeHeading.current?.focus();
+    if (shutterState !== "open") return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    homeHeading.current?.focus({ preventScroll: true });
   }, [shutterState]);
 
   useEffect(() => {
@@ -75,7 +74,7 @@ export default function HomePage({ eventCount = 8 }: HomePageProps) {
   function openShutter() {
     if (shutterState !== "closed") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      hasEnteredHome = true;
+      markHomeEntered();
       setShutterState("open");
       return;
     }
@@ -89,7 +88,7 @@ export default function HomePage({ eventCount = 8 }: HomePageProps) {
     setShutterState("opening");
     // Complete the reveal if a browser suppresses transitionend.
     fallbackTimer.current = setTimeout(() => {
-      hasEnteredHome = true;
+      markHomeEntered();
       setShutterState("open");
     }, 2050);
   }
@@ -97,7 +96,7 @@ export default function HomePage({ eventCount = 8 }: HomePageProps) {
   function finishOpening(event: TransitionEvent<HTMLDivElement>) {
     if (event.target !== event.currentTarget || event.propertyName !== "transform") return;
     if (fallbackTimer.current) clearTimeout(fallbackTimer.current);
-    hasEnteredHome = true;
+    markHomeEntered();
     setShutterState("open");
   }
 

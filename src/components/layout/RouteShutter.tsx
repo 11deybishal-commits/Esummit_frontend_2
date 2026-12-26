@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { markHomeEntered } from "@/features/home/state/shutter";
 import styles from "./RouteShutter.module.css";
 
 type ShutterPhase = "idle" | "ready" | "closing" | "closed" | "opening";
@@ -93,22 +94,27 @@ export function RouteShutter() {
       ) {
         return;
       }
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
       const target = e.target as Element | null;
       const anchor = target?.closest<HTMLAnchorElement>("a[href]");
       if (!anchor) return;
+
+      let clickedUrl: URL;
+      try {
+        clickedUrl = new URL(anchor.href, window.location.href);
+      } catch {
+        return;
+      }
+      if (clickedUrl.origin === window.location.origin && clickedUrl.pathname === "/") {
+        markHomeEntered();
+      }
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       // Only trigger the garage shutter when switching pages via the Navbar.
       if (!anchor.closest(".site-navbar")) return;
       if (anchor.target && anchor.target !== "_self") return;
       if (anchor.hasAttribute("download")) return;
 
-      let url: URL;
-      try {
-        url = new URL(anchor.href, window.location.href);
-      } catch {
-        return;
-      }
+      const url = clickedUrl;
 
       if (url.origin !== window.location.origin) return;
       if (url.pathname === pathname && !url.hash) return;

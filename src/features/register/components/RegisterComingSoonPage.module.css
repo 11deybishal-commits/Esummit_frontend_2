@@ -1,0 +1,211 @@
+:global(body):has(.page) {
+  background: #060607;
+}
+
+:global(main):has(> .page) {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.page {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  overflow-x: clip;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(104px, 11vw, 144px) clamp(20px, 5vw, 68px) clamp(64px, 8vw, 96px);
+  color: #f4f1ea;
+}
+
+.pageDiamondBackdrop {
+  position: fixed;
+  inset: -10% -4%;
+  z-index: 0;
+  background-color: #060607;
+  background-image: url("/images/homepage/toolbox/diamond-plate-bg.jpg");
+  background-size: clamp(320px, 42vw, 560px) auto;
+  background-repeat: repeat;
+  filter: brightness(1.12);
+  will-change: background-position;
+  animation: diamondBackdropDrift 24s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes diamondBackdropDrift {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 140px 240px;
+  }
+}
+
+.backdropVignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 62% 54% at 50% 42%, rgb(244 180 58 / 0.12), transparent 68%),
+    radial-gradient(ellipse 78% 72% at 50% 50%, transparent 32%, rgb(0 0 0 / 0.62) 100%);
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 880px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(22px, 3vw, 34px);
+}
+
+.badgeRow {
+  display: flex;
+  justify-content: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px;
+  border: 1px solid rgb(244 180 58 / 0.42);
+  background: rgb(21 23 26 / 0.88);
+  color: #f4b43a;
+  font-family: var(--font-cta), sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff5a00;
+  box-shadow: 0 0 10px #ff5a00;
+}
+
+.heading {
+  margin: 0;
+  width: 100%;
+}
+
+.placard {
+  position: relative;
+  width: min(100%, 620px);
+  padding: clamp(22px, 3.2vw, 32px) clamp(22px, 4vw, 40px);
+  border: 1px solid rgb(116 107 93 / 0.65);
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgb(25 24 21 / 0.92), rgb(14 14 13 / 0.94));
+  box-shadow:
+    inset 0 1px 0 rgb(255 244 222 / 0.08),
+    0 22px 50px rgb(0 0 0 / 0.58);
+}
+
+.rivet {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9f927d;
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.45), 0 1px 2px rgb(0 0 0 / 0.8);
+}
+
+.rivetTl { top: 10px; left: 10px; }
+.rivetTr { top: 10px; right: 10px; }
+.rivetBl { bottom: 10px; left: 10px; }
+.rivetBr { bottom: 10px; right: 10px; }
+
+.kicker {
+  margin: 0 0 10px;
+  color: #e9b355;
+  font-family: var(--font-cuprum), sans-serif;
+  font-size: 0.88rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.copy {
+  margin: 0;
+  color: #e5dfd2;
+  font-family: var(--font-cuprum), sans-serif;
+  font-size: clamp(1.06rem, 1.5vw, 1.24rem);
+  line-height: 1.5;
+}
+
+.actions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 3px;
+  font-family: var(--font-cta), sans-serif;
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.primaryAction {
+  background: #f14500;
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgb(241 69 0 / 0.34);
+}
+
+.primaryAction:hover {
+  background: #ff5b1f;
+  transform: translateY(-2px);
+}
+
+.secondaryAction {
+  border: 1px solid rgb(233 179 85 / 0.45);
+  background: rgb(255 255 255 / 0.04);
+  color: #f3ede1;
+}
+
+.secondaryAction:hover {
+  border-color: #f4b43a;
+  color: #f4b43a;
+  transform: translateY(-2px);
+}
+
+.primaryAction:focus-visible,
+.secondaryAction:focus-visible {
+  outline: 2px solid #f4b43a;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pageDiamondBackdrop {
+    animation: none;
+  }
+
+  .primaryAction,
+  .secondaryAction {
+    transition: none;
+  }
+
+  .primaryAction:hover,
+  .secondaryAction:hover {
+    transform: none;
+  }
+}

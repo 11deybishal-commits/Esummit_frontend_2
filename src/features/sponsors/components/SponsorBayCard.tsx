@@ -17,6 +17,89 @@ export function SponsorBayCard({ slot, index, ignited, onInquire }: SponsorBayCa
   const diagonalStep = Math.floor(index / 4) + (index % 4);
   const hasName = Boolean(slot.name?.trim());
   const displayName = slot.name?.trim() || "SLOT AVAILABLE";
+  const websiteUrl = slot.websiteUrl?.trim() || null;
+
+  const cardContent = (
+    <>
+      <span className={styles.borderBeam} aria-hidden="true" />
+      <span className={styles.plateSurface} aria-hidden="true" />
+      <span className={styles.bolts} aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <i />
+      </span>
+
+      <span className={styles.hud}>
+        <span>
+          BAY <b>{"//"}</b> {slot.bayNumber}
+        </span>
+        <span className={styles.status}>
+          <span className={styles.ledBars}>
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className={styles.lockedLabel}>LOCKED</span>
+          <span className={styles.readyLabel}>READY</span>
+        </span>
+      </span>
+
+      <span className={styles.chamber} data-populated={Boolean(slot.logoUrl)}>
+        <span className={styles.worklight} aria-hidden="true" />
+        <span className={styles.lightCone} aria-hidden="true" />
+        <span className={styles.bayWatermark} aria-hidden="true">
+          {slot.bayNumber}
+        </span>
+        <span className={styles.reticle} aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <i />
+          <span />
+        </span>
+        {slot.logoUrl && (
+          <span className={styles.logoFrame}>
+            <Image
+              src={slot.logoUrl}
+              alt={slot.name ?? `Bay ${slot.bayNumber} sponsor`}
+              fill
+              unoptimized
+              sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 90vw"
+              className={styles.logo}
+            />
+          </span>
+        )}
+        <span className={styles.laser} aria-hidden="true" />
+        <span className={`${styles.door} ${styles.doorTop}`} aria-hidden="true">
+          <span>{slot.partnerType}</span>
+        </span>
+        <span className={`${styles.door} ${styles.doorBottom}`} aria-hidden="true">
+          <span className={styles.lockPlate}>Ⅱ</span>
+          <span className={styles.shutterStamp}>
+            SECTOR 04 <b>·</b> {slot.bayNumber}
+          </span>
+        </span>
+        <span className={styles.arrivalGlint} aria-hidden="true" />
+      </span>
+
+      <span className={styles.nameplate} data-populated={hasName}>
+        <span className={styles.nameplateLeft}>
+          <span className={styles.nameplatePip} aria-hidden="true" />
+          <span className={hasName ? styles.nameplateName : styles.nameplatePlaceholder}>
+            {displayName}
+          </span>
+        </span>
+        <span className={styles.nameplateRight}>
+          <span className={styles.nameplateTag}>{slot.partnerType}</span>
+          <ArrowUpRight className={styles.cardArrow} size={13} strokeWidth={2} aria-hidden="true" />
+        </span>
+      </span>
+
+      <span className={styles.hoverSheen} aria-hidden="true" />
+      <span className={styles.glare} aria-hidden="true" />
+    </>
+  );
 
   return (
     <li
@@ -30,92 +113,31 @@ export function SponsorBayCard({ slot, index, ignited, onInquire }: SponsorBayCa
       }
     >
       <div className={styles.card} data-open={ignited}>
-        <button
-          type="button"
-          className={styles.plate}
-          aria-label={
-            hasName
-              ? `View sponsor ${displayName} in bay ${slot.bayNumber}`
-              : `View bay ${slot.bayNumber} sponsorship slot`
-          }
-          aria-haspopup="dialog"
-          onClick={() => onInquire(slot)}
-        >
-          <span className={styles.borderBeam} aria-hidden="true" />
-          <span className={styles.plateSurface} aria-hidden="true" />
-          <span className={styles.bolts} aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
-
-          <span className={styles.hud}>
-            <span>
-              BAY <b>{"//"}</b> {slot.bayNumber}
-            </span>
-            <span className={styles.status}>
-              <span className={styles.ledBars}>
-                <i />
-                <i />
-                <i />
-              </span>
-              <span className={styles.lockedLabel}>LOCKED</span>
-              <span className={styles.readyLabel}>READY</span>
-            </span>
-          </span>
-
-          <span className={styles.chamber}>
-            <span className={styles.worklight} aria-hidden="true" />
-            <span className={styles.lightCone} aria-hidden="true" />
-            <span className={styles.bayWatermark} aria-hidden="true">
-              {slot.bayNumber}
-            </span>
-            <span className={styles.reticle} aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <i />
-              <span />
-            </span>
-            {slot.logoUrl && (
-              <Image
-                src={slot.logoUrl}
-                alt={slot.name ?? `Bay ${slot.bayNumber} sponsor`}
-                fill
-                sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 90vw"
-                className={styles.logo}
-              />
-            )}
-            <span className={styles.laser} aria-hidden="true" />
-            <span className={`${styles.door} ${styles.doorTop}`} aria-hidden="true">
-              <span>{slot.partnerType}</span>
-            </span>
-            <span className={`${styles.door} ${styles.doorBottom}`} aria-hidden="true">
-              <span className={styles.lockPlate}>Ⅱ</span>
-              <span className={styles.shutterStamp}>
-                SECTOR 04 <b>·</b> {slot.bayNumber}
-              </span>
-            </span>
-            <span className={styles.arrivalGlint} aria-hidden="true" />
-          </span>
-
-          <span className={styles.nameplate} data-populated={hasName}>
-            <span className={styles.nameplateLeft}>
-              <span className={styles.nameplatePip} aria-hidden="true" />
-              <span className={hasName ? styles.nameplateName : styles.nameplatePlaceholder}>
-                {displayName}
-              </span>
-            </span>
-            <span className={styles.nameplateRight}>
-              <span className={styles.nameplateTag}>{slot.partnerType}</span>
-              <ArrowUpRight className={styles.cardArrow} size={13} strokeWidth={2} aria-hidden="true" />
-            </span>
-          </span>
-
-          <span className={styles.hoverSheen} aria-hidden="true" />
-          <span className={styles.glare} aria-hidden="true" />
-        </button>
+        {websiteUrl ? (
+          <a
+            href={websiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.plate}
+            aria-label={`Visit ${displayName} website`}
+          >
+            {cardContent}
+          </a>
+        ) : (
+          <button
+            type="button"
+            className={styles.plate}
+            aria-label={
+              hasName
+                ? `View sponsor ${displayName} in bay ${slot.bayNumber}`
+                : `View bay ${slot.bayNumber} sponsorship slot`
+            }
+            aria-haspopup="dialog"
+            onClick={() => onInquire(slot)}
+          >
+            {cardContent}
+          </button>
+        )}
       </div>
     </li>
   );

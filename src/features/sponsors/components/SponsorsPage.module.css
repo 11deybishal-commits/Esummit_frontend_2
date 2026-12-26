@@ -272,6 +272,9 @@
   height: 100%;
   padding: 14px 15px 11px;
   overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  text-align: left;
   clip-path: polygon(
     9px 0,
     calc(100% - 9px) 0,
@@ -571,10 +574,22 @@
   top: -8px;
 }
 
+.logoFrame {
+  position: absolute;
+  inset: 10px 12px;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #ffffff;
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.08),
+    0 4px 14px rgb(0 0 0 / 0.48);
+}
+
 .logo {
   z-index: 2;
   object-fit: contain;
-  padding: 16px 20px;
+  padding: 14px 18px;
 }
 
 .laser {
@@ -725,7 +740,7 @@
 .nameplateName {
   color: var(--cream);
   font-family: var(--font-anybody), sans-serif;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.07em;
   line-height: 1.25;
@@ -1292,7 +1307,7 @@
     padding: 8px 10px;
   }
   .nameplateName {
-    font-size: 11.5px;
+    font-size: 13.5px;
   }
   .nameplateTag {
     max-width: 120px;

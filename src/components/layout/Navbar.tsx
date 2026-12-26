@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { publicNavigation } from "@/config/navigation";
+import { markHomeEntered } from "@/features/home/state/shutter";
 import styles from "./Navbar.module.css";
 
 const primaryLinks = publicNavigation.filter(({ href }) =>
@@ -23,7 +24,18 @@ export function Navbar() {
         Skip to content
       </a>
       <div className={styles.header}>
-        <Link href="/" className={styles.brandGroup} aria-label="E-Summit home">
+        <Link
+          href="/"
+          className={styles.brandGroup}
+          aria-label="E-Summit home"
+          onClick={(event) => {
+            markHomeEntered();
+            if (pathname === "/") {
+              event.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }}
+        >
           <span className={styles.cellLogo}>
             <Image
               src="/images/events/e-cell-logo.png"
@@ -49,9 +61,9 @@ export function Navbar() {
               </Link>
             );
           })}
-          <button type="button" className={styles.registerLink}>
+          <Link href="/register" className={styles.registerLink}>
             Register
-          </button>
+          </Link>
         </nav>
       </div>
     </header>

@@ -10,11 +10,11 @@ import styles from "./EventsPage.module.css";
 
 const unit = (value: number) => `${value / 17.28}cqw`;
 const HOOK_CENTER_X = 0.10337;
-const HOOK_TIP_Y = 0.2672;
+const HOOK_TIP_Y = 0.2742;
 const HOOK_HALF_SPAN = 0.071;
 const HOOK_ROOF_GAP = 6;
 const HOOK_LATCH_GAP = 1;
-const HOOK_START_OFFSET = -0.157;
+const HOOK_START_OFFSET = -0.125;
 
 // Deterministic bottom-to-top gravity choreography (~1.56s total).
 const DROP_CHOREOGRAPHY: Record<
@@ -30,7 +30,7 @@ const DROP_CHOREOGRAPHY: Record<
   crash: { delayMs: 515, startY: "-134vh", driftX: "54px", tumbleDeg: -18, joltDelayMs: 1145 },
   "nagpur-startup": { delayMs: 585, startY: "-148vh", driftX: "-52px", tumbleDeg: 14 },
   workshops: { delayMs: 740, startY: "-150vh", driftX: "32px", tumbleDeg: -15 },
-  monopoly: { delayMs: 810, startY: "-144vh", driftX: "-28px", tumbleDeg: -10 },
+  arthniti: { delayMs: 810, startY: "-144vh", driftX: "-28px", tumbleDeg: -10 },
   "case-study": { delayMs: 880, startY: "-140vh", driftX: "30px", tumbleDeg: 10 },
 };
 
@@ -84,7 +84,8 @@ export default function EventsPage({
   const craneTrackRef = useRef<HTMLDivElement | null>(null);
   const craneSwingRef = useRef<HTMLDivElement | null>(null);
   const craneDropRef = useRef<HTMLDivElement | null>(null);
-  const cableSpoolRef = useRef<HTMLDivElement | null>(null);
+  const cableLeftRef = useRef<HTMLDivElement | null>(null);
+  const cableRightRef = useRef<HTMLDivElement | null>(null);
   const slotRefs = useRef<Record<string, HTMLLIElement | null>>({});
   const rotatorRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const rotationsRef = useRef<Record<string, number>>({});
@@ -185,9 +186,16 @@ export default function EventsPage({
         craneDropRef.current.style.willChange = "transform";
         craneDropRef.current.style.transform = `translate3d(0, ${crane.y.toFixed(1)}px, 0)`;
       }
-      if (cableSpoolRef.current && sceneRect) {
-        cableSpoolRef.current.style.willChange = "transform";
-        cableSpoolRef.current.style.transform = `scale3d(1, ${(Math.max(0, crane.y) / sceneRect.width).toFixed(4)}, 1)`;
+      if (sceneRect) {
+        const spoolScale = Math.max(0, 0.077 + crane.y / sceneRect.width).toFixed(4);
+        if (cableLeftRef.current) {
+          cableLeftRef.current.style.willChange = "transform";
+          cableLeftRef.current.style.transform = `scale3d(1, ${spoolScale}, 1)`;
+        }
+        if (cableRightRef.current) {
+          cableRightRef.current.style.willChange = "transform";
+          cableRightRef.current.style.transform = `scale3d(1, ${spoolScale}, 1)`;
+        }
       }
 
       if (Math.abs(dx) > 0.2 || Math.abs(targetY - crane.y) > 0.2 || Math.abs(crane.swing) > 0.08) {
@@ -206,7 +214,8 @@ export default function EventsPage({
           craneSwingRef.current.style.willChange = "auto";
         }
         if (craneDropRef.current) craneDropRef.current.style.willChange = "auto";
-        if (cableSpoolRef.current) cableSpoolRef.current.style.willChange = "auto";
+        if (cableLeftRef.current) cableLeftRef.current.style.willChange = "auto";
+        if (cableRightRef.current) cableRightRef.current.style.willChange = "auto";
       }
     }
 
@@ -543,25 +552,17 @@ export default function EventsPage({
       <div ref={sceneRef} className={styles.scene}>
         <h1 className={styles.srOnly}>E-Summit ’27 Events</h1>
 
+        <div className={styles.gantryBeam} aria-hidden="true" />
         <div ref={craneTrackRef} className={styles.craneTrack} aria-hidden="true">
+          <div className={styles.trolleyCarriage}>
+            <span className={styles.trolleyWheelLeft} />
+            <span className={styles.trolleyWheelRight} />
+          </div>
           <div ref={craneSwingRef} className={styles.craneSwing}>
             <div className={styles.crane}>
-              <Image
-                className={styles.cable}
-                src="/images/events/crane-upper-cable.svg"
-                alt=""
-                width={154.387}
-                height={4}
-              />
-              <div ref={cableSpoolRef} className={styles.cableSpool} />
+              <div ref={cableLeftRef} className={styles.cableSpoolLeft} />
+              <div ref={cableRightRef} className={styles.cableSpoolRight} />
               <div ref={craneDropRef} className={styles.craneDrop}>
-                <Image
-                  className={styles.connector}
-                  src="/images/events/crane-cable-connector.svg"
-                  alt=""
-                  width={30.2722}
-                  height={6.00004}
-                />
                 <Image
                   className={styles.hook}
                   src="/images/events/crane-hook.png"
