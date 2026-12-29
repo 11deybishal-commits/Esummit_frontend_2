@@ -8,6 +8,7 @@ const orbitron = Orbitron({
   weight: ["700", "800", "900"],
   subsets: ["latin"],
   variable: "--font-display-wide",
+  preload: false,
   display: "swap",
 });
 
@@ -15,6 +16,7 @@ const plusJakarta = Plus_Jakarta_Sans({
   weight: ["500", "600", "700", "800"],
   subsets: ["latin"],
   variable: "--font-clean-sans",
+  preload: false,
   display: "swap",
 });
 
@@ -22,6 +24,7 @@ const archivoBlack = Archivo_Black({
   weight: "400",
   subsets: ["latin"],
   variable: "--font-welcome",
+  preload: false,
   display: "swap",
 });
 
@@ -29,6 +32,7 @@ const anton = Anton({
   weight: "400",
   subsets: ["latin"],
   variable: "--font-cta",
+  preload: false,
   display: "swap",
 });
 
@@ -37,6 +41,7 @@ const anybody = Anybody({
   style: ["normal", "italic"],
   subsets: ["latin"],
   variable: "--font-anybody",
+  preload: false,
   display: "swap",
 });
 
@@ -44,6 +49,7 @@ const cuprum = Cuprum({
   weight: ["400"],
   subsets: ["latin"],
   variable: "--font-cuprum",
+  preload: false,
   display: "swap",
 });
 
@@ -51,6 +57,7 @@ const playfairDisplay = Playfair_Display({
   weight: ["400", "600"],
   subsets: ["latin"],
   variable: "--font-serif",
+  preload: false,
   display: "swap",
 });
 

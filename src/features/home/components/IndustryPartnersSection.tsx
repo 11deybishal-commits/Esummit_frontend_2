@@ -182,8 +182,8 @@ export function IndustryPartnersSection({ shutterState = "open" }: IndustryPartn
                   onClick={() => focusSponsor(idx)}
                   className={`${styles.reelFrame} ${isActive ? styles.reelFrameActive : ""}`}
                   style={{
-                    left: `${50 + xPct}%`,
-                    top: `${50 + yPct}%`,
+                    left: `${(50 + xPct).toFixed(3)}%`,
+                    top: `${(50 + yPct).toFixed(3)}%`,
                     transform: `translate(-50%, -50%) scale(${scale.toFixed(3)}) rotate(${tilt.toFixed(1)}deg)`,
                     opacity: opacity.toFixed(3),
                     zIndex: Math.round(10 + focusWeight * 20),

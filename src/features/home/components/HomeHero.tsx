@@ -37,10 +37,10 @@ export function HomeHero({ shutterState = "open", headingRef, dimmed = false }: 
             <Image
               src="/images/homepage/hero-esummit-reference.png"
               alt="E-Summit 2027 ? Ground Zero: The Garage"
-              width={1895}
-              height={800}
+              width={1920}
+              height={819}
               className={styles.heroArtwork}
-              priority
+              sizes="(min-width: 1800px) 930px, (min-width: 800px) 52vw, 100vw"
             />
           </div>
 

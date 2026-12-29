@@ -25,12 +25,13 @@ export function ESummitLogo({ variant = "shutter", priority = true }: ESummitLog
     return (
       <div className={styles.logoWrap} data-variant="hero">
         <Image
-          src="/images/homepage/esummit-2027-logo.png"
+          src="/images/homepage/esummit-2027-logo.webp"
           alt="E-Summit 2027"
           width={1864}
           height={578}
+          sizes="(min-width: 821px) 12vw, 120px"
           className={styles.logoImg}
-          priority={priority}
+          preload={priority}
         />
       </div>
     );
@@ -61,12 +62,14 @@ export function ESummitLogo({ variant = "shutter", priority = true }: ESummitLog
       >
         <div className={`${styles.pieceClip} ${clipClass}`}>
           <Image
-            src="/images/homepage/esummit-2027-logo.png"
+            src="/images/homepage/esummit-2027-logo.webp"
             alt=""
             width={1864}
             height={578}
+            sizes="(min-width: 1024px) 960px, 94vw"
             className={styles.pieceImg}
-            priority={priority}
+            preload={priority}
+            fetchPriority={priority ? "high" : undefined}
           />
           <div className={styles.glazeSweep} />
         </div>

@@ -12,6 +12,7 @@ import type { ShutterState } from "@/features/home/components/HomeHero";
 import styles from "./SpeakersPage.module.css";
 
 const robotoSlab = Roboto_Slab({
+  preload: false,
   subsets: ["latin"],
   weight: ["400", "600", "700"],
   display: "swap",
