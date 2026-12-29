@@ -73,7 +73,11 @@ export async function EventDetails({ event, workshop }: { event: SummitEvent; wo
           description: workshop?.summary ?? event.description,
           url: absoluteUrl(workshop ? workshopPath(workshop.slug) : eventPath(event.slug)),
           startDate: workshop?.startDate ?? event.startDate,
-          location: workshop ? { "@type": "Place", name: "IIIT Nagpur" } : event.venue ? { "@type": "Place", name: event.venue } : undefined,
+          location: workshop
+            ? { "@type": "Place", name: workshop.venue ?? "IIIT Nagpur" }
+            : event.venue
+              ? { "@type": "Place", name: event.venue }
+              : undefined,
         }}
       />
     </article>

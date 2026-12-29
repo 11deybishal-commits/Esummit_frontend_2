@@ -6,142 +6,181 @@ export interface Workshop {
   containerAsset: string;
   date: string;
   startDate?: string;
+  time?: string;
+  venue?: string;
   format: string;
+  theme?: string;
+  speaker?: string;
+  prizePool?: string;
   registrationFee?: string;
   summary: string;
   introduction: string[];
   sections: { heading: string; items: string[] }[];
   highlight?: { heading: string; text: string };
   audience: string;
+  outcome?: string;
+  disclaimer?: string;
 }
 
 export const workshops: Workshop[] = [
   {
     slug: "ai-agent",
-    title: "Build Your First AI Agent: Agentic AI Hands-On Workshop",
-    shortTitle: "Build Your First AI Agent",
+    title: "Hands-on Agentic AI Session",
+    shortTitle: "Hands-on Agentic AI Session",
     category: "Agentic AI",
     containerAsset: "/images/events/container-startup-street.png",
-    date: "29 January 2027",
+    date: "Friday, 29 January 2027",
     startDate: "2027-01-29",
-    format: "Led by a Microsoft MVP",
+    time: "9:00 AM to 1:00 PM",
+    venue: "IIIT Nagpur",
+    format: "Full hands-on session",
+    theme: "AI agents with Microsoft Foundry",
     registrationFee: "₹500 per participant",
-    summary: "Build, test and ship your own AI agent with guidance from a Microsoft MVP.",
+    summary: "Start from zero and build your own working AI agent in a four-hour hands-on session following Microsoft’s Applied Skills track.",
     introduction: [
-      "AI is moving from chatbots that answer to agents that act. In this fully hands-on workshop, you will build, test and ship an agent, guided by a Microsoft MVP.",
+      "AI agents are changing the way software and startups are built. In this four-hour session, participants will start from zero and build their own working AI agent. The session follows Microsoft’s Applied Skills track.",
+      "The content is based on the Microsoft Learn module on generative AI models and agents, and the Applied Skills credential “Get started developing agents in Microsoft Foundry” (beginner level).",
     ],
     sections: [
       {
-        heading: "What you’ll do",
+        heading: "What participants will learn",
         items: [
-          "Understand how system instructions and tools shape an AI agent’s behaviour.",
-          "Pick the right model for a task using the Microsoft Foundry model catalog.",
-          "Deploy a model in the Foundry portal and carry your Playground settings into code.",
-          "Create and test your own agent in the Foundry portal.",
-          "Validate prompts and agent behaviour in the Playground.",
-          "Call your agent from code using the Foundry Project API.",
+          "Understand how an agent uses a model, system instructions and tools.",
+          "Choose a suitable model from the Foundry model catalog.",
+          "Deploy a model in the Foundry portal.",
+          "Create and test an agent, and check its behaviour in the Playground.",
+          "Call the agent from code using the Foundry Project API.",
         ],
       },
       {
-        heading: "What you’ll walk away with",
+        heading: "What participants will get",
         items: [
-          "A working AI agent that you built yourself.",
-          "A certificate for completing the workshop.",
-          "Practical, portfolio-worthy experience with Microsoft’s AI tooling.",
-          "A clear picture of how real-world agentic AI applications are designed.",
+          "Their own working AI agent.",
+          "Practical experience with Microsoft Foundry.",
+          "A co-branded certificate.",
+          "Microsoft goodies.",
+          "Microsoft Applied Skills credential, awarded only to those who pass the online lab assessment (a retake is allowed after 72 hours).",
+        ],
+      },
+      {
+        heading: "Requirements",
+        items: [
+          "Basic understanding of machine learning and generative AI concepts.",
+          "Familiarity with the new Microsoft Foundry portal is helpful for the credential assessment.",
+          "A laptop, a Microsoft account and a stable internet connection.",
         ],
       },
     ],
     highlight: {
-      heading: "Microsoft goodies for top performers",
-      text: "Stand out during the hands-on session to win exclusive Microsoft goodies.",
+      heading: "Microsoft Applied Skills credential note",
+      text: "The event certificate and the Microsoft credential are separate. The Microsoft credential is earned by passing an online lab assessment that covers deploying a model, creating an agent and testing it (retake allowed after 72 hours).",
     },
-    audience: "Students curious about AI, coding or building products. If you want to move from using AI to building with it, this is for you.",
+    audience: "Coders and non-coders, from first year to final year.",
+    outcome: "Students move from hearing about AI agents to building one themselves, and get a clear path to a recognised Microsoft credential.",
   },
   {
     slug: "finance",
-    title: "Hands-On Finance Workshop: Trade Live. Learn Investing. Win Prizes.",
-    shortTitle: "Trade Live. Learn Investing.",
+    title: "Finance and Stock Market Workshop",
+    shortTitle: "Finance & Stock Market Workshop",
     category: "Finance & Investing",
     containerAsset: "/images/events/container-nagpur-startup.png",
-    date: "29 January 2027",
+    date: "Friday, 29 January 2027",
     startDate: "2027-01-29",
-    format: "BSE 500 simulator + expert-led workshop",
+    time: "To be decided",
+    venue: "IIIT Nagpur",
+    format: "Workshop, stock market segment and trading simulator challenge",
+    speaker: "IIITN alumnus from the first graduating batch, finance educator with 250k+ subscribers",
+    prizePool: "₹5,000 in total, top 3 performers",
     registrationFee: "₹250 per participant",
-    summary: "Trade with virtual money on 27–28 January, then learn investing from an expert on 29 January.",
+    summary: "Build a simple money plan for your early 20s in one sitting, plus a 2-day BSE 500 trading simulator challenge with ₹5,000 in prizes.",
     introduction: [
-      "Learn how the market works by making trading decisions, seeing the results, and having an expert explain the reasons behind them. First you trade, then you learn.",
+      "Students will build a simple money plan for their early 20s, step by step, in one sitting.",
+      "Why attend: Students leave with one clear plan they can start that week, not ten different opinions. They also get to interact with a college alumnus who teaches finance.",
     ],
     sections: [
       {
-        heading: "Step 1: Trade on 27–28 January",
+        heading: "What the workshop covers",
         items: [
-          "Get access to a BSE 500 stock market simulator two days before the workshop.",
-          "Trade with virtual money in a live market environment, without risking your savings.",
-          "Buy and sell BSE 500 stocks, build a portfolio and see how your decisions play out.",
-          "Make mistakes where they cost nothing and teach you a lot.",
+          "1. Why starting early matters: a story with real numbers showing that timing beats the amount invested.",
+          "2. Your skills as an investment: why growing what you can earn matters as much as growing what you save.",
+          "3. Where to put your first salary: a quick tour of the options, then one starting move: a SIP in an index fund, with a small share in gold.",
+          "4. Choosing a fund without getting lost: cutting through fund categories and setting up goal-based buckets.",
+          "5. Organising your money: a three-account setup so the investing habit survives a monthly salary.",
+          "6. Your safety net: emergency fund, health insurance and term insurance.",
+          "Stock market segment (20 to 25 minutes): a focused session on the stock market.",
         ],
       },
       {
-        heading: "Step 2: Learn on 29 January",
+        heading: "Trading simulator challenge",
         items: [
-          "Learn stock market basics from an experienced trainer.",
-          "Explore how to think about investments and compare stocks with other options.",
-          "Understand mutual funds and how they fit into a beginner’s plan.",
-          "Connect your simulator experience to real-world investing decisions.",
+          "Registered students get access to a BSE 500 simulator 2 days before the event.",
+          "They trade with virtual money for two days and practise in market conditions.",
+          "The top 3 performers receive cash prizes from a total pool of ₹5,000.",
+          "Simulator login: Udyam E-Cell will send registered students’ data to the simulator company 3 days before the event, by 26 January. The company will issue each student a unique ID and password. Only the details needed to create logins will be shared, with students’ consent taken at registration.",
         ],
       },
       {
-        heading: "What you’ll walk away with",
+        heading: "Takeaways",
         items: [
-          "Practical trading experience, not just theory.",
-          "An understanding of stock market and mutual fund basics.",
-          "Confidence to start your investing journey and a foundation in personal finance.",
+          "A 30-day action plan.",
+          "A clear first step for investing.",
+          "Hands-on trading practice without risking real money.",
+          "Direct interaction with an alumnus.",
+          "A co-branded certificate of participation from E-Summit.",
         ],
       },
     ],
     highlight: {
-      heading: "Prizes worth up to ₹5,000",
-      text: "Top performers win prizes based on their simulator performance.",
+      heading: "Prize pool: ₹5,000 (top 3 performers)",
+      text: "Registered students trade with virtual money on a BSE 500 simulator for two days before the workshop. The top 3 performers receive cash prizes from a total pool of ₹5,000.",
     },
-    audience: "Complete beginners and curious investors. No prior knowledge of stocks or finance is needed.",
+    audience: "IIIT Nagpur students.",
+    disclaimer: "The workshop is for financial education only and is not personal investment advice.",
   },
   {
-    slug: "tech-industry",
-    title: "Tech Hands-On Workshop by Industry Experts",
-    shortTitle: "Build with Industry Experts",
-    category: "Tech & Industry",
+    slug: "ai-content",
+    title: "AI Content Creation & Monetisation Workshop",
+    shortTitle: "AI Content & Monetisation",
+    category: "AI Content & Monetisation",
     containerAsset: "/images/events/container-hackathon.png",
-    date: "30 January 2027",
+    date: "Saturday, 30 January 2027",
     startDate: "2027-01-30",
-    format: "3–4 hour hands-on workshop with Ankit & Nandani",
+    venue: "IIIT Nagpur",
+    format: "Hands-on AI content pipeline & monetisation workshop",
+    theme: "AI Content Creation & Monetisation",
+    speaker: "Ankit Jha and Nandini Sharma",
     registrationFee: "₹300 per participant",
-    summary: "Build something with industry experts. The workshop topic will be announced soon.",
+    summary: "Set up an end-to-end AI content pipeline with Ankit Jha and Nandini Sharma, see real page use cases, and learn how to monetise content.",
     introduction: [
-      "Tutorials teach syntax. Industry experts show how real products get built. Work directly with people who build and ship products, and create something yourself with their guidance.",
-      "The specific technology and workshop topic will be announced soon.",
+      "AI has changed how content is made: work that needed a writer, designer and editor can now be handled by one person with the right tools.",
+      "In this workshop, Ankit Jha and Nandini Sharma will show how to set up an AI content pipeline, how they use it on real pages, and how that content can become a source of income.",
     ],
     sections: [
       {
-        heading: "What to expect",
+        heading: "What will happen",
         items: [
-          "Code, build and experiment in a fully hands-on session.",
-          "Learn how the technology is used in real projects and teams.",
-          "Work through practical tasks and get your questions answered on the spot.",
-          "Find out what companies expect from freshers in this domain.",
+          "1. Tools and setup: All the tools needed for AI content creation, what each one is used for, and how to set up the entire workflow from the start—covering the path from an idea to a finished post.",
+          "2. Use cases: Different pages where the speakers run their AI content creation pipelines, so participants can see what these pipelines produce in practice.",
+          "3. Live cases and automation: Live demonstrations of how AI fast-tracks content creation, and how a pipeline can be automated so that it runs with very little manual work.",
+          "4. Monetisation: How content can be turned into earnings, including a path towards ₹1 lakh a month (results will differ with the niche, effort and consistency of each person).",
         ],
       },
       {
-        heading: "What you’ll walk away with",
+        heading: "What participants will take away",
         items: [
-          "Practical, project-style experience in the workshop topic.",
-          "A certificate of participation.",
-          "Direct exposure to industry experts and the way they work.",
-          "Skills and confidence to add to your resume and portfolio.",
+          "A clear list of AI tools and how they fit together.",
+          "An understanding of how an automated content pipeline is set up.",
+          "Real examples to learn from.",
+          "A starting plan to monetise their own content.",
+          "A certificate from the speakers.",
         ],
       },
     ],
-    audience: "Students who like to build things, whether they are just starting out or already code regularly.",
+    highlight: {
+      heading: "Certificate & live pipeline demos",
+      text: "See live demonstrations of automated AI content workflows on real pages, get a starting monetisation plan, and receive a certificate from the speakers.",
+    },
+    audience: "Open to students of every branch and year.",
   },
 ];
 
