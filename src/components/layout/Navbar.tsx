@@ -9,11 +9,12 @@ import { markHomeEntered } from "@/features/home/state/shutter";
 import { ESummitLogo } from "@/features/home/components/ESummitLogo";
 import styles from "./Navbar.module.css";
 
-const navLinks = ["/", "/events", "/speakers", "/sponsors"].map(
+const navLinks = ["/", "/events", "/speakers", "/developers", "/team"].map(
   (href) => publicNavigation.find((item) => item.href === href)!,
 );
 
 function isRouteActive(pathname: string, href: string) {
+  if (href.includes("#")) return false;
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
@@ -69,6 +70,9 @@ export function Navbar() {
                 href={href}
                 className={styles.navLink}
                 aria-current={active ? "page" : undefined}
+                onClick={() => {
+                  if (href.startsWith("/#")) markHomeEntered();
+                }}
               >
                 {label}
               </Link>

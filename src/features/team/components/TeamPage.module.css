@@ -1,63 +1,511 @@
-:global(main):has(> .page) { max-width: none; margin: 0; padding: 0; }
-.page { min-height: 100svh; padding: 150px clamp(20px, 5vw, 80px) 96px; color: #f5efe4; background: radial-gradient(ellipse at 80% 5%, rgb(182 99 35 / .17), transparent 42%), linear-gradient(rgb(0 0 0 / .48), rgb(0 0 0 / .76)), url('/images/homepage/toolbox/diamond-plate-bg.jpg') repeat; background-size: auto, auto, clamp(320px, 42vw, 560px) auto; }
-.inner { max-width: 1320px; margin: auto; }
-.header { margin-bottom: 34px; padding-top: 6px; }
-.headerCopy { min-width: 0; }
-.stamp { display: inline-block; padding-left: 10px; border-left: 3px solid #e7ae51; color: #dfc69d; font-family: var(--font-cuprum), sans-serif; font-size: .8rem; font-weight: 700; letter-spacing: .12em; }
-.stamp > span { margin: 0 6px; color: #aa8248; }
-.header h1 { margin: 20px 0 14px; font-family: var(--font-welcome), sans-serif; font-size: clamp(3rem, 5.8vw, 5rem); line-height: 1; letter-spacing: -.025em; }
-.header h1 span { color: #efb64f; }
-.header p { margin: 0; color: #ded5c6; font-family: var(--font-cuprum), sans-serif; font-size: clamp(1.1rem, 1.6vw, 1.25rem); }
-.sectionBar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #615545; color: #b8aa90; font-family: var(--font-cuprum), sans-serif; font-size: .65rem; letter-spacing: .1em; }
-.sectionBar > span:first-child { color: #e7ae51; font-weight: 700; }
-.group { margin-top: 34px; }
-.groupTitle { margin: 0 0 14px; color: #e6ae50; font-family: var(--font-cuprum), sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; gap: 18px; }
-.grid > .card:only-child { grid-column: 1 / -1; justify-self: center; width: 100%; max-width: 300px; }
-.card {
-  --corner-cut: 16px;
-  position: relative;
-  isolation: isolate;
-  min-width: 0;
-  overflow: hidden;
-  padding: 8px;
-  clip-path: polygon(var(--corner-cut) 0, 100% 0, 100% calc(100% - var(--corner-cut)), calc(100% - var(--corner-cut)) 100%, 0 100%, 0 var(--corner-cut));
-  background: linear-gradient(135deg, #f1c477, #8b693b 22%, #4e493d 48%, #ae8041 78%, #edb95e);
+:global(body):has(.page) {
+  background: #02040a;
 }
-/* Inset steel panel leaves a continuous bevel around the cut corners. */
-.card::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 2px;
-  clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
-  background: linear-gradient(135deg, #37382e, #181b18 30%, #181b18 75%, #303127);
-  box-shadow: inset 0 0 0 1px #e8bc6526;
-}
-/* Short hazard marks stamped into the bottom frame rail. */
-.card::after {
-  content: "";
-  position: absolute;
-  right: 24px;
-  bottom: 2px;
-  width: 44px;
-  height: 4px;
-  pointer-events: none;
-  background: repeating-linear-gradient(125deg, #dca64f 0 4px, transparent 4px 8px);
-}
-.card:hover, .card:focus-within { background: linear-gradient(135deg, #ffda94, #bd8e49 22%, #73634a 48%, #d7a353 78%, #ffd27b); }
-.photo { position: relative; aspect-ratio: 4 / 4.4; overflow: hidden; background: #2d302a; border: 1px solid #86714d; border-bottom: 3px solid #d99c42; clip-path: polygon(11px 0, 100% 0, 100% 100%, 0 100%, 0 11px); }
-.portrait { object-fit: cover; object-position: center 25%; transition: transform 250ms ease; }
-.card:hover .portrait { transform: scale(1.035); }
-.number { position: absolute; left: 12px; top: 12px; padding: 5px 8px; background: #11110fe8; color: #f2c46f; font-family: var(--font-cuprum), sans-serif; font-weight: 700; font-size: .72rem; letter-spacing: .1em; }
-.cardBody { padding: 20px; }
-.role { margin: 0 0 6px; color: #e6ae50; font-family: var(--font-cuprum), sans-serif; font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.card h3 { min-height: 2.5em; margin: 0 0 14px; font-family: var(--font-anybody), sans-serif; font-size: clamp(1.1rem, 1.6vw, 1.45rem); line-height: 1.2; }
-.socials { display: flex; gap: 15px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid #ffffff26; }
-.socials a { display: inline-flex; align-items: center; gap: 6px; color: #ded8ce; font-family: var(--font-cuprum), sans-serif; font-size: .95rem; text-decoration: none; }
-.socials a:hover { color: #f0b95c; }
-.socials a > span { color: #d39b43; }
 
-@media (max-width: 700px) { .page { padding-top: 112px; padding-bottom: 64px; } .grid { grid-template-columns: repeat(2, minmax(0, 300px)); gap: 12px; } .cardBody { padding: 15px; } }
-@media (max-width: 540px) { .grid { grid-template-columns: minmax(0, 360px); } .grid > .card:only-child { max-width: none; } .photo { aspect-ratio: 4 / 3.8; } .card h3 { min-height: 0; margin-bottom: 16px; } .sectionBar { font-size: .62rem; } }
-@media (prefers-reduced-motion: reduce) { .portrait { transition: none; } }
+:global(main):has(> .page) {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.page {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  overflow-x: clip;
+  color: #f4f1ea;
+  padding: clamp(118px, 9.5vw, 142px) clamp(12px, 3vw, 48px) 96px;
+}
+
+.gridBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #02040a;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 50% 25%, rgba(16, 32, 68, 0.18), transparent 75%),
+    url("/images/shared/midnight-blueprint-bg.webp");
+  background-size: auto, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 78% 72% at 50% 45%, transparent 32%, rgba(1, 2, 7, 0.78) 100%);
+}
+
+.inner {
+  position: relative;
+  z-index: 10;
+  width: min(100%, 1380px);
+  margin: 0 auto;
+}
+
+/* ================= MEET OUR TEAM HEADER (MATCHING MEET OUR SPEAKERS) ================= */
+.meetHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(2.25rem, 4.2vw, 3.5rem);
+}
+
+.redOutlineHeading {
+  margin: 0;
+  font-family: var(--font-display-wide), sans-serif;
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow:
+    -3px 2px 0 #d92626,
+    -1px -1px 0 #141414,
+    1px -1px 0 #141414,
+    1px 1px 0 #141414;
+}
+
+/* ================= TOP LEADERSHIP (PRESIDENT -> HEADS) ================= */
+.topLeadership {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.presidentWrap {
+  display: flex;
+  justify-content: center;
+}
+
+.presidentFork,
+.headsMerge {
+  width: min(100%, 340px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.forkStem,
+.mergeStem {
+  width: 2.5px;
+  height: 26px;
+  background: linear-gradient(180deg, #ffd1b3, #f14500);
+}
+
+.forkBar,
+.mergeBar {
+  width: 100%;
+  height: 2.5px;
+  background: linear-gradient(90deg, #f14500, #ffe6d6, #f14500);
+}
+
+.forkDrops,
+.mergeDrops {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.forkDrops span,
+.mergeDrops span {
+  width: 2.5px;
+  height: 24px;
+  background: #f14500;
+}
+
+.headsRow {
+  display: flex;
+  justify-content: center;
+  gap: clamp(20px, 7vw, 120px);
+  width: 100%;
+}
+
+/* ================= HIGHWAY & CAR SECTION ================= */
+.highwaySection {
+  --highway-w: clamp(84px, 9vw, 124px);
+  --car-sway-x: 0px;
+  --car-steer: 0deg;
+  --road-shift: 0px;
+  position: relative;
+  width: 100%;
+  padding-top: 12px;
+  padding-bottom: 32px;
+}
+
+.highwayLane {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: var(--highway-w);
+  transform: translateX(-50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.highwayRoad {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #0a0f1d 0%,
+    #04070f 12%,
+    #070c19 50%,
+    #04070f 88%,
+    #0a0f1d 100%
+  );
+  border-left: 3px solid #ffffff;
+  border-right: 3px solid #ffffff;
+  box-shadow:
+    inset 0 0 22px rgba(2, 4, 12, 0.9),
+    0 0 36px rgba(2, 4, 14, 0.78);
+}
+
+.highwayRoad::before,
+.highwayRoad::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: repeating-linear-gradient(
+    180deg,
+    #f14500 0 18px,
+    #ffffff 18px 36px
+  );
+  background-position-y: var(--road-shift);
+  opacity: 0.92;
+}
+
+.highwayRoad::before {
+  left: -7px;
+}
+
+.highwayRoad::after {
+  right: -7px;
+}
+
+.highwayDashes {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(
+    180deg,
+    #ffffff 0 18px,
+    #f14500 18px 34px,
+    transparent 34px 62px
+  );
+  background-position-y: var(--road-shift);
+  opacity: 0.95;
+}
+
+.carStickySlot {
+  position: sticky;
+  top: 38vh;
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+  z-index: 6;
+}
+
+.carMotionWrap {
+  width: clamp(54px, 6.2vw, 82px);
+  transform: translate3d(var(--car-sway-x), 0, 0) rotate(var(--car-steer));
+  will-change: transform;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.85));
+}
+
+.carSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ================= SIMPLE ACROSS-PAGE HEADINGS ================= */
+.highwayGroup {
+  position: relative;
+  z-index: 4;
+  margin-top: 28px;
+}
+
+.highwayGroup + .highwayGroup {
+  margin-top: clamp(54px, 7vw, 88px);
+}
+
+.acrossHeadingBar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.acrossHeadingBar::before,
+.acrossHeadingBar::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 196, 155, 0.72));
+}
+
+.acrossHeadingBar::after {
+  background: linear-gradient(90deg, rgba(255, 196, 155, 0.72), transparent);
+}
+
+.sectionHeading {
+  margin: 0;
+  padding: 8px 26px;
+  background: #080b14;
+  border-top: 2px solid #ffd1b3;
+  border-bottom: 2px solid #ffd1b3;
+  font-family: var(--font-display-wide), sans-serif;
+  font-size: clamp(1.35rem, 2.8vw, 2.2rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: -2px 2px 0 #d92626;
+  white-space: nowrap;
+}
+
+/* ================= SIDEWAYS ROWS (LEFT & RIGHT OF HIGHWAY) ================= */
+.sideRowsStack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(30px, 4.5vw, 52px);
+}
+
+.pairSplitRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--highway-w) minmax(0, 1fr);
+  align-items: center;
+  gap: 0 clamp(14px, 2.6vw, 34px);
+}
+
+.leftLaneSlot {
+  display: flex;
+  justify-content: flex-end;
+  transform: translate3d(26px, 0, 0);
+  opacity: 0.25;
+  transition:
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 540ms ease;
+}
+
+.rightLaneSlot {
+  display: flex;
+  justify-content: flex-start;
+  transform: translate3d(-26px, 0, 0);
+  opacity: 0.25;
+  transition:
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 540ms ease;
+}
+
+.highwayCrossLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.highwayCrossLink span {
+  width: 100%;
+  height: 2px;
+  border-top: 2px dashed rgba(255, 196, 155, 0.45);
+}
+
+.domainSplitRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--highway-w) minmax(0, 1fr);
+  align-items: start;
+  gap: 0 clamp(14px, 2.4vw, 32px);
+}
+
+.leftLaneDomain {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  transform: translate3d(28px, 0, 0);
+  opacity: 0.25;
+  transition:
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 540ms ease;
+}
+
+.rightLaneDomain {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  transform: translate3d(-28px, 0, 0);
+  opacity: 0.25;
+  transition:
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 540ms ease;
+}
+
+.highwaySpacer {
+  width: 100%;
+}
+
+[data-side-row][data-revealed="true"] .leftLaneSlot,
+[data-side-row][data-revealed="true"] .rightLaneSlot,
+[data-side-row][data-revealed="true"] .leftLaneDomain,
+[data-side-row][data-revealed="true"] .rightLaneDomain {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.domainTitle,
+.domainTitleCenter {
+  margin: 0 0 14px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #f14500;
+  font-family: var(--font-anybody), sans-serif;
+  font-size: clamp(1rem, 1.55vw, 1.32rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.domainCardsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.leftLaneDomain .domainCardsRow {
+  justify-content: flex-end;
+}
+
+.rightLaneDomain .domainCardsRow {
+  justify-content: flex-start;
+}
+
+/* ================= FINAL DOMAIN AT END OF HIGHWAY ================= */
+.finalDomainSection {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.highwayFinishCap {
+  width: clamp(84px, 9vw, 124px);
+  height: 16px;
+  margin-bottom: 24px;
+  border-top: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  background: repeating-conic-gradient(#ffffff 0% 25%, #f14500 0% 50%) 50% / 14px 14px;
+}
+
+.finalDomainCards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 960px) {
+  .highwaySection {
+    --highway-w: 62px;
+  }
+
+  .carMotionWrap {
+    width: 44px;
+  }
+
+  .domainSplitRow {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .highwaySpacer {
+    display: none;
+  }
+
+  .leftLaneDomain,
+  .rightLaneDomain {
+    align-items: center;
+    text-align: center;
+    padding: 14px 10px;
+    background: rgba(11, 13, 17, 0.86);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    transform: translate3d(0, 18px, 0);
+  }
+
+  .leftLaneDomain .domainCardsRow,
+  .rightLaneDomain .domainCardsRow {
+    justify-content: center;
+  }
+
+  [data-side-row][data-revealed="true"] .leftLaneDomain,
+  [data-side-row][data-revealed="true"] .rightLaneDomain {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-top: 120px;
+  }
+
+  .highwaySection {
+    --highway-w: 48px;
+  }
+
+  .carMotionWrap {
+    width: 36px;
+  }
+
+  .pairSplitRow {
+    gap: 0 8px;
+  }
+
+  .headsRow {
+    gap: 16px;
+  }
+
+  .presidentFork,
+  .headsMerge {
+    width: min(100%, 210px);
+  }
+
+  .sectionHeading {
+    padding: 7px 14px;
+    font-size: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leftLaneSlot,
+  .rightLaneSlot,
+  .leftLaneDomain,
+  .rightLaneDomain {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+
+  .carMotionWrap {
+    transform: none;
+  }
+}

@@ -9,7 +9,7 @@ import { allSpeakers } from "@/features/speakers/data/speakers";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const events = await getAllEvents();
   return [
-    ...publicNavigation.map(({ href }) => href),
+    ...publicNavigation.filter(({ href }) => !href.includes("#")).map(({ href }) => href),
     ...events.map(({ slug }) => eventPath(slug)),
     ...workshops.map(({ slug }) => workshopPath(slug)),
     ...allSpeakers.map(({ slug }) => `/speakers/${slug}`),

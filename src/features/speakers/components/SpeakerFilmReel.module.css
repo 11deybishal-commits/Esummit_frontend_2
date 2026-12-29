@@ -1,8 +1,8 @@
 .reelShell {
   position: relative;
   width: 100%;
-  border-top: 1.5px solid rgba(255, 255, 255, 0.85);
-  border-bottom: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-top: 1.5px solid rgba(255, 196, 155, 0.65);
+  border-bottom: 1.5px solid rgba(255, 196, 155, 0.65);
   background: transparent;
   padding: 18px 0;
   overflow: hidden;

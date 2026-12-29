@@ -7,8 +7,9 @@ const links = [
   { label: "Events", href: "/events" },
   { label: "Workshops", href: "/events/workshops" },
   { label: "Speakers", href: "/speakers" },
-  { label: "Sponsors", href: "/sponsors" },
-  { label: "Our Developers", href: "/team" },
+  { label: "Sponsors", href: "/#industry-partners" },
+  { label: "Team", href: "/team" },
+  { label: "Our Developers", href: "/developers" },
   { label: "Contact", href: "/contact" },
 ];
 

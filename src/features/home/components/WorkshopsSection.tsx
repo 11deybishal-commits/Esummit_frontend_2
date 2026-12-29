@@ -145,6 +145,26 @@ export function WorkshopsSection({ shutterState = "open" }: WorkshopsSectionProp
                   {activeWorkshop.registrationFee ? ` • ${activeWorkshop.registrationFee}` : ""}
                 </p>
               </div>
+
+              {activeWorkshop.speakerName && activeWorkshop.speakerImage && (
+                <div className={styles.hostBadge}>
+                  <div className={styles.hostAvatarWrap}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={activeWorkshop.speakerImage}
+                      alt={activeWorkshop.speakerName}
+                      className={styles.hostAvatar}
+                    />
+                  </div>
+                  <div className={styles.hostInfo}>
+                    <span className={styles.hostLabel}>HOSTED BY</span>
+                    <strong className={styles.hostName}>{activeWorkshop.speakerName}</strong>
+                    {activeWorkshop.speakerRole && (
+                      <span className={styles.hostRole}>{activeWorkshop.speakerRole}</span>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className={styles.boxesPanel}>

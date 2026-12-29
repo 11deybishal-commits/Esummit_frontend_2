@@ -76,10 +76,10 @@ export function ToolboxSection({
     },
     {
       id: "about",
-      title: "ABOUT ESUMMIT",
-      description: "Explore our industry partners & summit legacy.",
+      title: "SPONSORS",
+      description: "Explore our industry partners & summit sponsors.",
       href: "#industry-partners",
-      ctaLabel: "ABOUT",
+      ctaLabel: "SPONSORS",
       side: "right",
       clockPosition: "bottom",
       scrollTargetId: "industry-partners",
@@ -287,7 +287,7 @@ export function ToolboxSection({
 
                 <div className={`${styles.faceLettering} ${item.faceClassName}`} aria-hidden="true">
                   <span className={styles.clockLabel}>
-                    {item.clockPosition === "right" ? "SPEAKER SESSIONS" : item.clockPosition === "bottom" ? "ABOUT" : item.title}
+                    {item.clockPosition === "right" ? "SPEAKER SESSIONS" : item.clockPosition === "bottom" ? "SPONSORS" : item.title}
                   </span>
                 </div>
 
@@ -298,7 +298,7 @@ export function ToolboxSection({
                   aria-controls={item.scrollTargetId ? undefined : panelId}
                   aria-label={
                     item.scrollTargetId
-                      ? "Scroll to Industry Partners and About E-Summit"
+                      ? "Scroll to Industry Partners and Sponsors"
                       : `Open ${item.title} toolbox`
                   }
                   onFocus={() => {

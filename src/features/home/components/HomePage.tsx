@@ -32,6 +32,14 @@ export default function HomePage({ eventCount = 8 }: HomePageProps) {
 
   useEffect(() => {
     if (shutterState !== "open") return;
+    const hash = window.location.hash.slice(1);
+    if (hash) {
+      const target = document.getElementById(hash);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+    }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     homeHeading.current?.focus({ preventScroll: true });
   }, [shutterState]);

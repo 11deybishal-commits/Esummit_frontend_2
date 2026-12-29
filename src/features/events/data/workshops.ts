@@ -11,6 +11,9 @@ export interface Workshop {
   format: string;
   theme?: string;
   speaker?: string;
+  speakerName?: string;
+  speakerRole?: string;
+  speakerImage?: string;
   prizePool?: string;
   registrationFee?: string;
   summary: string;
@@ -35,6 +38,9 @@ export const workshops: Workshop[] = [
     venue: "IIIT Nagpur",
     format: "Full hands-on session",
     theme: "AI agents with Microsoft Foundry",
+    speakerName: "Kashish Sharma",
+    speakerRole: "Microsoft MVP",
+    speakerImage: "/images/workshops/kashish-sharma.webp",
     registrationFee: "₹500 per participant",
     summary: "Start from zero and build your own working AI agent in a four-hour hands-on session following Microsoft’s Applied Skills track.",
     introduction: [
@@ -90,6 +96,9 @@ export const workshops: Workshop[] = [
     venue: "IIIT Nagpur",
     format: "Workshop, stock market segment and trading simulator challenge",
     speaker: "IIITN alumnus from the first graduating batch, finance educator with 250k+ subscribers",
+    speakerName: "Anushri Laddha",
+    speakerRole: "Finance Content Creator",
+    speakerImage: "/images/workshops/anushri-laddha.webp",
     prizePool: "₹5,000 in total, top 3 performers",
     registrationFee: "₹250 per participant",
     summary: "Build a simple money plan for your early 20s in one sitting, plus a 2-day BSE 500 trading simulator challenge with ₹5,000 in prizes.",
