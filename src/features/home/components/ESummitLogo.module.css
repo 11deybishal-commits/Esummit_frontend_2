@@ -7,7 +7,6 @@
   max-width: min(94vw, 960px, 126svh);
   margin-top: clamp(0.15rem, 1vh, 0.55rem);
   user-select: none;
-  animation: logoEntrance 1000ms cubic-bezier(0.16, 1, 0.3, 1) 120ms backwards;
 }
 
 .logoWrap[data-variant="hero"] {
@@ -78,8 +77,8 @@
     transparent 76%
   );
   background-size: 240% 100%;
-  -webkit-mask-image: url("/images/homepage/esummit-2027-logo.png");
-  mask-image: url("/images/homepage/esummit-2027-logo.png");
+  -webkit-mask-image: url("/images/homepage/esummit-2027-logo.webp");
+  mask-image: url("/images/homepage/esummit-2027-logo.webp");
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;

@@ -13,9 +13,7 @@ type ClockPosition = "top" | "right" | "bottom" | "left";
 interface ToolboxItem {
   id: ToolboxId;
   title: string;
-  description: string;
   href: string;
-  ctaLabel: string;
   side: "left" | "right";
   clockPosition: ClockPosition;
   scrollTargetId?: string;
@@ -25,18 +23,15 @@ interface ToolboxItem {
 
 interface ToolboxSectionProps {
   shutterState?: ShutterState;
-  eventCount: number;
   onSpotlightChange?: (active: boolean) => void;
 }
 
 export function ToolboxSection({
   shutterState = "open",
-  eventCount,
   onSpotlightChange,
 }: ToolboxSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const [hoveredId, setHoveredId] = useState<ToolboxId | null>(null);
-  const [openId, setOpenId] = useState<ToolboxId | null>(null);
 
   useScrollReveal(sectionRef);
 
@@ -44,9 +39,7 @@ export function ToolboxSection({
     {
       id: "workshops",
       title: "WORKSHOPS",
-      description: "Get to know about various workshops conducted in ESummit’27",
       href: "/events/workshops",
-      ctaLabel: "ALL WORKSHOPS",
       side: "left",
       clockPosition: "top",
       faceAsset: "/images/homepage/toolbox/face-workshops.svg",
@@ -55,9 +48,7 @@ export function ToolboxSection({
     {
       id: "events",
       title: "EVENTS",
-      description: `Here are the ${eventCount} amazing Events in ESummit’27`,
       href: "/events",
-      ctaLabel: "ALL EVENTS",
       side: "left",
       clockPosition: "left",
       faceAsset: "/images/homepage/toolbox/face-events.svg",
@@ -66,9 +57,7 @@ export function ToolboxSection({
     {
       id: "speakers",
       title: "SPEAKERS",
-      description: "Have a look at our Guest speakers for ESummit’27!",
       href: "/speakers",
-      ctaLabel: "SPEAKERS",
       side: "right",
       clockPosition: "right",
       faceAsset: "/images/homepage/toolbox/face-speakers.svg",
@@ -77,9 +66,7 @@ export function ToolboxSection({
     {
       id: "about",
       title: "SPONSORS",
-      description: "Explore our industry partners & summit sponsors.",
       href: "#industry-partners",
-      ctaLabel: "SPONSORS",
       side: "right",
       clockPosition: "bottom",
       scrollTargetId: "industry-partners",
@@ -90,23 +77,13 @@ export function ToolboxSection({
 
   function scrollToPartners() {
     setHoveredId(null);
-    setOpenId(null);
     const target = document.getElementById("industry-partners");
     if (target) {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
 
-  useEffect(() => {
-    if (!openId) return;
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpenId(null);
-    }
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [openId]);
-
-  const spotlightId = openId ?? hoveredId;
+  const spotlightId = hoveredId;
 
   useEffect(() => {
     onSpotlightChange?.(spotlightId !== null);
@@ -121,15 +98,6 @@ export function ToolboxSection({
       inert={shutterState !== "open"}
       data-spotlight={spotlightId !== null}
     >
-      <button
-        type="button"
-        className={styles.scrim}
-        data-visible={openId !== null}
-        aria-label="Close open toolbox"
-        tabIndex={openId ? 0 : -1}
-        onClick={() => setOpenId(null)}
-      />
-
       <div className={styles.stage}>
         <header className={styles.header} data-reveal="">
           <h2 id="toolbox-heading" className={styles.heading}>
@@ -140,8 +108,7 @@ export function ToolboxSection({
         <div className={styles.grid}>
           <div
             className={styles.centerGearWrap}
-            data-dimmed={openId !== null}
-            data-hovered={openId ? undefined : (hoveredId ?? undefined)}
+            data-hovered={hoveredId ?? undefined}
             aria-hidden="true"
           >
             <div className={styles.gearBloom} />
@@ -155,12 +122,10 @@ export function ToolboxSection({
           </div>
 
           {items.map((item, index) => {
-            const isOpen = openId === item.id;
             const isHovered = hoveredId === item.id;
-            const isFocused = !openId && isHovered;
+            const isFocused = isHovered;
             const isDimmed = spotlightId !== null && spotlightId !== item.id;
             const isMirrored = item.side === "right";
-            const panelId = `toolbox-panel-${item.id}`;
 
             return (
               <div
@@ -171,9 +136,8 @@ export function ToolboxSection({
                 data-stagger={index % 2 === 1 ? "right" : "left"}
                 data-focused={isFocused}
                 data-dimmed={isDimmed}
-                data-open={isOpen}
                 onMouseEnter={() => {
-                  if (!openId) setHoveredId(item.id);
+                  setHoveredId(item.id);
                 }}
                 onMouseLeave={() => {
                   if (hoveredId === item.id) setHoveredId(null);
@@ -199,121 +163,28 @@ export function ToolboxSection({
                   </div>
                 </div>
 
-                <div className={styles.openAssembly}>
-                  <div
-                    className={
-                      isMirrored
-                        ? `${styles.backAssembly} ${styles.mirrorLayer}`
-                        : styles.backAssembly
-                    }
-                    aria-hidden="true"
-                  >
-                    <div className={styles.interiorLayer}>
-                      <Image
-                        src="/images/homepage/toolbox/toolbox-interior-left.svg"
-                        alt=""
-                        width={570}
-                        height={450}
-                        unoptimized
-                        className={styles.fillContain}
-                      />
-                    </div>
-
-                    <div className={styles.lidClip}>
-                      <div className={styles.lidArtwork}>
-                        <Image
-                          src="/images/homepage/toolbox/toolbox-closed.png"
-                          alt=""
-                          width={1200}
-                          height={675}
-                          className={styles.fillCover}
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-label={item.title}
-                    className={styles.risingPanel}
-                  >
-                    <div className={styles.panelTopBar}>
-                      <span className={styles.panelDivider} aria-hidden="true" />
-                      <button
-                        type="button"
-                        className={styles.closeBtn}
-                        aria-label={`Close ${item.title}`}
-                        tabIndex={isOpen ? 0 : -1}
-                        onClick={() => setOpenId(null)}
-                      >
-                        ×
-                      </button>
-                    </div>
-                    <h2 className={styles.panelTitle}>{item.title}</h2>
-                    <p className={styles.panelDescription}>{item.description}</p>
-                    <div className={styles.panelActions}>
-                      <Link
-                        href={item.href}
-                        className={styles.viewButton}
-                        tabIndex={isOpen ? 0 : -1}
-                      >
-                        {item.ctaLabel}
-                      </Link>
-                    </div>
-                  </div>
-
-                  <div
-                    className={
-                      isMirrored
-                        ? `${styles.frontAssembly} ${styles.mirrorLayer}`
-                        : styles.frontAssembly
-                    }
-                    aria-hidden="true"
-                  >
-                    <div className={styles.baseClip}>
-                      <div className={styles.baseArtwork}>
-                        <Image
-                          src="/images/homepage/toolbox/toolbox-closed.png"
-                          alt=""
-                          width={1200}
-                          height={675}
-                          className={styles.fillCover}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
                 <div className={`${styles.faceLettering} ${item.faceClassName}`} aria-hidden="true">
                   <span className={styles.clockLabel}>
                     {item.clockPosition === "right" ? "SPEAKER SESSIONS" : item.clockPosition === "bottom" ? "SPONSORS" : item.title}
                   </span>
                 </div>
 
-                <button
-                  type="button"
+                <Link
+                  href={item.href}
                   className={styles.triggerButton}
-                  aria-expanded={item.scrollTargetId ? undefined : isOpen}
-                  aria-controls={item.scrollTargetId ? undefined : panelId}
                   aria-label={
                     item.scrollTargetId
                       ? "Scroll to Industry Partners and Sponsors"
-                      : `Open ${item.title} toolbox`
+                      : `View ${item.title}`
                   }
-                  onFocus={() => {
-                    if (!openId) setHoveredId(item.id);
-                  }}
-                  onBlur={() => {
-                    if (hoveredId === item.id) setHoveredId(null);
-                  }}
-                  onClick={() => {
-                    if (item.scrollTargetId) {
-                      scrollToPartners();
-                      return;
-                    }
+                  onFocus={() => setHoveredId(item.id)}
+                  onBlur={() => setHoveredId(null)}
+                  onNavigate={(event) => {
                     setHoveredId(null);
-                    setOpenId(item.id);
+                    if (item.scrollTargetId) {
+                      event.preventDefault();
+                      scrollToPartners();
+                    }
                   }}
                 />
               </div>

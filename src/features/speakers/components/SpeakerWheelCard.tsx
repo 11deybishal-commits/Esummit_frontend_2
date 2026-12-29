@@ -127,8 +127,8 @@ function ChainringBackground() {
               <g key={i}>
                 <path d={d} fill="black" />
                 <circle
-                  cx={cx1 + 45 * Math.cos(bh)}
-                  cy={cy1 + 45 * Math.sin(bh)}
+                  cx={Number((cx1 + 45 * Math.cos(bh)).toFixed(3))}
+                  cy={Number((cy1 + 45 * Math.sin(bh)).toFixed(3))}
                   r="2.2"
                   fill="black"
                 />

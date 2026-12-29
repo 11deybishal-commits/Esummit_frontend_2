@@ -199,7 +199,7 @@ export function RouteShutter() {
       <audio
         ref={audioRef}
         src="/audio/garage-opening.mp3"
-        preload="auto"
+        preload="none"
         aria-hidden="true"
       />
       {phase !== "idle" && (

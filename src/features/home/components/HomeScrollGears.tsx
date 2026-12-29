@@ -24,7 +24,7 @@ export function HomeScrollGears({ shutterState, dimmed = false }: HomeScrollGear
           alt=""
           width={736}
           height={736}
-          priority
+          sizes="(min-width: 800px) 171px, 80px"
           className={styles.gearImage}
         />
       </div>
@@ -35,7 +35,7 @@ export function HomeScrollGears({ shutterState, dimmed = false }: HomeScrollGear
           alt=""
           width={2160}
           height={2160}
-          priority
+          sizes="(min-width: 800px) 570px, 320px"
           className={styles.gearImage}
         />
       </div>

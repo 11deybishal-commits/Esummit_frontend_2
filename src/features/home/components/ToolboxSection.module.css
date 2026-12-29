@@ -8,50 +8,6 @@
   color: #ffffff;
 }
 
-.bayMarker {
-  position: absolute;
-  top: 24px;
-  right: clamp(1.25rem, 4.86vw, 5.25rem);
-  left: clamp(1.25rem, 4.86vw, 5.25rem);
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #766c5a 12%, #766c5a 88%, transparent);
-  opacity: 0.76;
-  pointer-events: none;
-}
-
-.bayMarker span {
-  position: absolute;
-  top: -11px;
-  right: 4%;
-  padding: 4px 12px;
-  border: 1px solid #766c5a;
-  background: #151716;
-  color: #c9b895;
-  font-family: var(--font-anybody), sans-serif;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  white-space: nowrap;
-}
-
-.scrim {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  border: 0;
-  background: rgba(9, 8, 10, 0.54);
-  backdrop-filter: blur(12px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 320ms ease-in-out;
-}
-
-.scrim[data-visible="true"] {
-  opacity: 1;
-  pointer-events: auto;
-  cursor: pointer;
-}
-
 .stage {
   position: relative;
   margin-inline: auto;
@@ -245,103 +201,9 @@
   pointer-events: none;
 }
 
-.fillContain {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  pointer-events: none;
-}
-
-.openAssembly {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 180ms ease-out;
-}
-
-.card[data-open="true"] .openAssembly {
-  opacity: 1;
-  pointer-events: auto;
-  z-index: 20;
-}
-
 .card[data-open="true"] .faceLettering {
   opacity: 0;
   transition: opacity 160ms ease;
-}
-
-.interiorLayer {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.lidClip {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 2;
-  width: 99.3%;
-  height: 47.45%;
-  overflow: hidden;
-  clip-path: polygon(0% 0%, 100% 0%, 99.47% 71.66%, 20.41% 99.77%, 0% 85.71%);
-  transform: translateY(0);
-  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-
-.card[data-open="true"] .lidClip {
-  transform: translateY(-51.99%);
-}
-
-.lidArtwork {
-  position: absolute;
-  top: -10.3%;
-  left: -34.28%;
-  width: 163.6%;
-  height: 244%;
-}
-
-.baseClip {
-  position: absolute;
-  top: 33.8%;
-  left: -0.44%;
-  z-index: 4;
-  width: 98.86%;
-  height: 68.02%;
-  overflow: hidden;
-  clip-path: polygon(0% 10%, 20.5% 19.79%, 100% 0%, 100% 61.44%, 20.95% 99.83%, 1.87% 83.49%);
-  pointer-events: none;
-}
-
-.baseArtwork {
-  position: absolute;
-  top: -56.84%;
-  left: -34.34%;
-  width: 164.32%;
-  height: 170.2%;
-}
-
-.backAssembly {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.frontAssembly {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-}
-
-.mirrorLayer {
-  transform: scaleX(-1);
 }
 
 .faceLettering {
@@ -394,127 +256,6 @@
   height: 43.92%;
 }
 
-.risingPanel {
-  position: absolute;
-  bottom: 60%;
-  left: 7%;
-  z-index: 3;
-  display: flex;
-  width: 86%;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  border: 2px solid #8d3937;
-  border-radius: 12px;
-  background: #191819;
-  padding: clamp(0.6rem, 2.2cqw, 1rem) clamp(0.8rem, 2.8cqw, 1.35rem) clamp(1rem, 3.6cqw, 1.65rem);
-  text-align: center;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.46);
-  opacity: 0;
-  transform: translateY(45%);
-  transition:
-    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 320ms ease-out;
-}
-
-.card[data-open="true"] .risingPanel {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.panelTopBar {
-  position: relative;
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  margin-bottom: clamp(0.25rem, 0.6vw, 0.45rem);
-}
-
-.panelDivider {
-  height: 2px;
-  flex: 1;
-  background: #6a3333;
-}
-
-.closeBtn {
-  display: inline-flex;
-  height: clamp(1.25rem, 6cqw, 1.75rem);
-  width: clamp(1.25rem, 6cqw, 1.75rem);
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #503637;
-  border-radius: 6px;
-  background: #2b2324;
-  font-size: clamp(0.75rem, 3.6cqw, 0.95rem);
-  font-weight: 700;
-  line-height: 1;
-  color: #f2a19a;
-  cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease;
-}
-
-.closeBtn:hover,
-.closeBtn:focus-visible {
-  background: #402628;
-  color: #ffffff;
-}
-
-.panelTitle {
-  margin: 0;
-  font-family: var(--font-cta), sans-serif;
-  font-size: clamp(1rem, 7.6cqw, 2.25rem);
-  font-weight: 400;
-  letter-spacing: 0.03em;
-  line-height: 1.05;
-  color: #e9dfc9;
-  text-transform: uppercase;
-}
-
-.panelDescription {
-  margin: clamp(0.25rem, 1.5cqw, 0.5rem) 0 clamp(0.45rem, 2.4cqw, 0.9rem);
-  max-width: 92%;
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: clamp(0.75rem, 4.6cqw, 1.3rem);
-  font-weight: 400;
-  line-height: 1.15;
-  color: #b65f3c;
-}
-
-.panelActions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(0.4rem, 1.6cqw, 0.7rem);
-}
-
-.viewButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: clamp(3.75rem, 22cqw, 6.25rem);
-  height: clamp(1.65rem, 8.8cqw, 2.55rem);
-  border-radius: 9999px;
-  background: #f2b544;
-  padding-inline: clamp(0.85rem, 4cqw, 1.35rem);
-  font-family: var(--font-cta), sans-serif;
-  font-size: clamp(0.88rem, 5cqw, 1.55rem);
-  line-height: 1;
-  letter-spacing: 0.04em;
-  color: #000000;
-  text-decoration: none;
-  transition: transform 160ms ease-out, background-color 160ms ease-out;
-}
-
-.viewButton:hover,
-.viewButton:focus-visible {
-  background: #ffca63;
-  transform: scale(1.05);
-}
-
 .triggerButton {
   position: absolute;
   inset: 2% 1% 2% 1%;
@@ -533,10 +274,6 @@
   .section {
     padding-left: clamp(1.25rem, 6vw, 6.5rem);
     padding-right: clamp(7rem, 24vw, 24rem);
-  }
-
-  .bayMarker {
-    right: clamp(7rem, 24vw, 24rem);
   }
 
   .stage {
@@ -597,19 +334,6 @@
   .card[data-open="true"] {
     scroll-margin-top: 160px;
   }
-
-  .risingPanel {
-    padding: clamp(0.5rem, 2cqw, 0.85rem) clamp(0.75rem, 2.5cqw, 1.15rem) clamp(0.85rem, 3cqw, 1.35rem);
-  }
-
-  .panelTitle {
-    font-size: clamp(1rem, 6.4cqw, 1.85rem);
-  }
-
-  .panelDescription {
-    margin: clamp(0.2rem, 1.2cqw, 0.4rem) 0 clamp(0.4rem, 2cqw, 0.75rem);
-    font-size: clamp(0.75rem, 4cqw, 1.1rem);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -625,13 +349,8 @@
     transition: none;
   }
 
-  .scrim,
   .hoverHalo,
   .closedAssembly,
-  .openAssembly,
-  .lidClip,
-  .risingPanel,
-  .viewButton,
   .centerGearWrap {
     transition: none;
   }
@@ -644,13 +363,13 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: url("/images/homepage/toolbox/figma-events.png") center / contain no-repeat;
+  background: url("/images/homepage/toolbox/figma-events.webp") center / contain no-repeat;
   pointer-events: none;
 }
 .card[data-clock="top"]::before,
-.card[data-clock="right"]::before { background-image: url("/images/homepage/toolbox/figma-workshops.png"); }
-.card[data-clock="bottom"]::before { background-image: url("/images/homepage/toolbox/figma-about.png"); }
-.closedAssembly, .backAssembly, .frontAssembly { display: none; }
+.card[data-clock="right"]::before { background-image: url("/images/homepage/toolbox/figma-workshops.webp"); }
+.card[data-clock="bottom"]::before { background-image: url("/images/homepage/toolbox/figma-about.webp"); }
+.closedAssembly { display: none; }
 @media (min-width: 900px) {
   .section { min-height: 980px; padding: 112px 3% 96px; }
   .stage { z-index: 21; max-width: 1280px; }
@@ -723,7 +442,6 @@
   .card[data-clock="bottom"] .triggerButton { display: block; }
   .card[data-open="true"] { z-index: 25; }
   .card[data-open="true"]::before { filter: brightness(.45); }
-  .card[data-open="true"] .risingPanel { bottom: -45px; z-index: 30; }
   .triggerButton { inset: 0; }
 }
 @media (max-width: 899px) {

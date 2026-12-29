@@ -8,18 +8,14 @@ import { HomeHero, type ShutterState } from "./HomeHero";
 import { IndustryPartnersSection } from "./IndustryPartnersSection";
 import { ToolboxSection } from "./ToolboxSection";
 import { WorkshopsSection } from "./WorkshopsSection";
-import { hasEnteredHomeSession, markHomeEntered } from "@/features/home/state/shutter";
+import { useHasEnteredHomeSession, markHomeEntered } from "@/features/home/state/shutter";
 import SpeakersPage from "@/features/speakers/components/SpeakersPage";
 import { speakers } from "@/features/speakers/data/speakers";
 
-interface HomePageProps {
-  eventCount?: number;
-}
-
-export default function HomePage({ eventCount = 8 }: HomePageProps) {
-  const [shutterState, setShutterState] = useState<ShutterState>(() =>
-    hasEnteredHomeSession() ? "open" : "closed",
-  );
+export default function HomePage() {
+  const hasEntered = useHasEnteredHomeSession();
+  const [shutterPhase, setShutterState] = useState<ShutterState>("closed");
+  const shutterState: ShutterState = hasEntered ? "open" : shutterPhase;
   const [isToolboxSpotlight, setIsToolboxSpotlight] = useState(false);
   const shutterAudio = useRef<HTMLAudioElement>(null);
   const homeHeading = useRef<HTMLHeadingElement>(null);
@@ -111,7 +107,7 @@ export default function HomePage({ eventCount = 8 }: HomePageProps) {
   return (
     <>
       <CursorGlow />
-      <audio ref={shutterAudio} src="/audio/garage-opening.mp3" preload="auto" aria-hidden="true" />
+      <audio ref={shutterAudio} src="/audio/garage-opening.mp3" preload="none" aria-hidden="true" />
       <div
         className={styles.pageGarageBackdrop}
         data-spotlight={isToolboxSpotlight}
@@ -120,7 +116,6 @@ export default function HomePage({ eventCount = 8 }: HomePageProps) {
       <HomeHero shutterState={shutterState} headingRef={homeHeading} dimmed={isToolboxSpotlight} />
       <ToolboxSection
         shutterState={shutterState}
-        eventCount={eventCount}
         onSpotlightChange={setIsToolboxSpotlight}
       />
       <IndustryPartnersSection shutterState={shutterState} />
