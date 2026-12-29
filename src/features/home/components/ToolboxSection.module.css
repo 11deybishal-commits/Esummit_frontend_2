@@ -265,6 +265,12 @@
 .card[data-open="true"] .openAssembly {
   opacity: 1;
   pointer-events: auto;
+  z-index: 20;
+}
+
+.card[data-open="true"] .faceLettering {
+  opacity: 0;
+  transition: opacity 160ms ease;
 }
 
 .interiorLayer {
@@ -646,17 +652,18 @@
 .card[data-clock="bottom"]::before { background-image: url("/images/homepage/toolbox/figma-about.png"); }
 .closedAssembly, .backAssembly, .frontAssembly { display: none; }
 @media (min-width: 900px) {
-  .section { min-height: 970px; padding: 120px 3% 90px; }
-  .stage { z-index: 21; max-width: 1320px; }
-  .header { margin-bottom: 14px; }
-  .heading { font-size: clamp(36px, 4vw, 52px); white-space: nowrap; }
+  .section { min-height: 980px; padding: 112px 3% 96px; }
+  .stage { z-index: 21; max-width: 1280px; }
+  .header { margin-bottom: clamp(2rem, 4svh, 3rem); }
+  .heading { font-size: clamp(34px, 3.8vw, 50px); white-space: nowrap; }
   .grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(270px, 350px) minmax(0, 1fr);
-    grid-template-rows: 255px 230px 255px;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 320px) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
     align-items: center;
     justify-items: center;
-    gap: 0 12px;
+    row-gap: clamp(3.5rem, 6.5svh, 5rem);
+    column-gap: clamp(1.25rem, 2.8vw, 2.75rem);
     transform: none;
   }
   .card,
@@ -664,18 +671,18 @@
   .card[data-clock="left"],
   .card[data-clock="right"],
   .card[data-clock="bottom"] {
-    width: min(100%, 300px);
-    height: 220px;
+    width: min(100%, 305px);
+    height: 222px;
     max-width: none;
     aspect-ratio: auto;
     align-self: center;
     justify-self: center;
     transform: none;
   }
-  .card[data-clock="top"] { grid-column: 2; grid-row: 1; width: min(100%, 350px); height: 255px; }
-  .card[data-clock="left"] { grid-column: 1; grid-row: 2; }
-  .card[data-clock="right"] { grid-column: 3; grid-row: 2; }
-  .card[data-clock="bottom"] { grid-column: 2; grid-row: 3; width: min(100%, 310px); height: 235px; }
+  .card[data-clock="top"] { grid-column: 2; grid-row: 1; }
+  .card[data-clock="left"] { grid-column: 1; grid-row: 2; justify-self: end; }
+  .card[data-clock="right"] { grid-column: 3; grid-row: 2; justify-self: start; }
+  .card[data-clock="bottom"] { grid-column: 2; grid-row: 3; }
   .card[data-revealed="true"],
   .card[data-clock="left"][data-revealed="true"],
   .card[data-clock="right"][data-revealed="true"] { transform: none; }
@@ -685,7 +692,7 @@
     grid-column: 2;
     grid-row: 2;
     inset: auto;
-    width: clamp(210px, 18vw, 275px);
+    width: clamp(185px, 16vw, 232px);
     aspect-ratio: 1;
     transform: none;
     z-index: 6;
@@ -697,18 +704,22 @@
   .card .faceEvents,
   .card .faceSpeakers,
   .card .faceAbout {
-    inset: auto 0 -21px 0;
+    top: calc(100% + 8px);
+    bottom: auto;
+    left: 0;
+    right: 0;
     width: 100%;
     height: auto;
     text-align: center;
     z-index: 7;
   }
   .clockLabel {
-    font-size: clamp(19px, 2vw, 28px);
+    font-size: clamp(18px, 1.75vw, 24px);
+    line-height: 1.15;
     color: #f6d8d5;
     text-shadow: -2px 2px #a92128, 1px 1px #111;
   }
-  .card[data-clock="top"] .clockLabel { font-size: clamp(25px, 2.5vw, 34px); color: #fff; }
+  .card[data-clock="top"] .clockLabel { font-size: clamp(20px, 2vw, 27px); color: #fff; }
   .card[data-clock="bottom"] .triggerButton { display: block; }
   .card[data-open="true"] { z-index: 25; }
   .card[data-open="true"]::before { filter: brightness(.45); }
@@ -716,20 +727,19 @@
   .triggerButton { inset: 0; }
 }
 @media (max-width: 899px) {
-  .grid { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; gap: clamp(4.25rem, 8svh, 5.5rem); }
   .centerGearWrap { display: block; grid-row: 3; width: min(42vw, 190px); }
   .card[data-clock="bottom"] { grid-row: 5; }
   .card[data-clock="bottom"] .triggerButton { display: block; }
-  .card[data-clock="bottom"] .faceLettering { inset: auto 0 -24px; width: 100%; height: auto; }
-}
-
-@media (max-width: 899px) {
   .card .faceLettering,
   .card .faceWorkshops,
   .card .faceEvents,
   .card .faceSpeakers,
   .card .faceAbout {
-    inset: auto 0 -28px 0;
+    top: calc(100% + 8px);
+    bottom: auto;
+    left: 0;
+    right: 0;
     width: 100%;
     height: auto;
   }

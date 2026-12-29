@@ -18,8 +18,8 @@ export function Footer() {
       <div className={styles.inner}>
         <div className={styles.top}>
           <div className={styles.brand}>
-            <Link href="/" aria-label="E-Summit home" className={styles.logo}>
-              <Image src="/images/homepage/esummit-wordmark.png" alt="E-Summit" width={300} height={129} />
+            <Link href="/" aria-label="E-Summit 2027 home" className={styles.logo}>
+              <Image src="/images/homepage/esummit-2027-logo.png" alt="E-Summit 2027" width={1864} height={578} />
             </Link>
             <span className={styles.edition}>2027 <span> / </span> THE GARAGE EDITION</span>
             <p>E-Cell, IIIT Nagpur</p>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { markHomeEntered } from "@/features/home/state/shutter";
@@ -27,43 +28,42 @@ export function RouteShutter() {
     rafsRef.current = [];
   }, []);
 
-  const playSoothingAudio = useCallback(() => {
+  const playShutterAudio = useCallback(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    audio.currentTime = 0;
-    audio.volume = 0.04;
+    audio.currentTime = 0.28;
+    audio.volume = 0.12;
     void audio.play().catch(() => {});
 
-    // Gentle fade-in to 0.34, then gentle fade-out as shutter settles open.
     const fadeIn = setInterval(() => {
-      if (audio.volume >= 0.32) {
-        audio.volume = 0.34;
+      if (audio.volume >= 0.5) {
+        audio.volume = 0.52;
         clearInterval(fadeIn);
         return;
       }
-      audio.volume = Math.min(0.34, audio.volume + 0.05);
-    }, 35);
+      audio.volume = Math.min(0.52, audio.volume + 0.08);
+    }, 30);
     intervalsRef.current.push(fadeIn);
 
     const startFadeOut = setTimeout(() => {
       clearInterval(fadeIn);
       const fadeOut = setInterval(() => {
-        if (audio.volume <= 0.03) {
+        if (audio.volume <= 0.04) {
           audio.pause();
           clearInterval(fadeOut);
           return;
         }
-        audio.volume = Math.max(0, audio.volume - 0.04);
-      }, 40);
+        audio.volume = Math.max(0, audio.volume - 0.05);
+      }, 35);
       intervalsRef.current.push(fadeOut);
-    }, 760);
+    }, 740);
     timersRef.current.push(startFadeOut);
   }, []);
 
   const openShutterCleanly = useCallback(() => {
     clearTimers();
-    playSoothingAudio();
+    playShutterAudio();
 
     const raf1 = window.requestAnimationFrame(() => {
       const raf2 = window.requestAnimationFrame(() => {
@@ -76,12 +76,12 @@ export function RouteShutter() {
     const done = setTimeout(() => {
       setPhase("idle");
       audioRef.current?.pause();
-    }, 1160);
+    }, 1150);
 
     timersRef.current.push(done);
-  }, [clearTimers, playSoothingAudio]);
+  }, [clearTimers, playShutterAudio]);
 
-  // Intercept internal link clicks to drop the shutter BEFORE swapping routes.
+  // Intercept any internal route link click to drop the shutter before swapping routes.
   useEffect(() => {
     const onDocumentClick = (e: MouseEvent) => {
       if (
@@ -98,27 +98,29 @@ export function RouteShutter() {
       const anchor = target?.closest<HTMLAnchorElement>("a[href]");
       if (!anchor) return;
 
-      let clickedUrl: URL;
+      const rawHref = anchor.getAttribute("href");
+      if (!rawHref || rawHref.startsWith("#") || rawHref.startsWith("mailto:") || rawHref.startsWith("tel:")) {
+        return;
+      }
+      if (anchor.target && anchor.target !== "_self") return;
+      if (anchor.hasAttribute("download")) return;
+
+      let url: URL;
       try {
-        clickedUrl = new URL(anchor.href, window.location.href);
+        url = new URL(anchor.href, window.location.href);
       } catch {
         return;
       }
-      if (clickedUrl.origin === window.location.origin && clickedUrl.pathname === "/") {
+
+      if (url.origin !== window.location.origin) return;
+      if (url.pathname === "/") {
         markHomeEntered();
       }
 
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      // Only trigger the garage shutter when switching pages via the Navbar.
-      if (!anchor.closest(".site-navbar")) return;
-      if (anchor.target && anchor.target !== "_self") return;
-      if (anchor.hasAttribute("download")) return;
 
-      const url = clickedUrl;
-
-      if (url.origin !== window.location.origin) return;
-      if (url.pathname === pathname && !url.hash) return;
-      if (url.pathname === pathname && url.hash) return;
+      // Skip same-route clicks (including hash jumps within the current page).
+      if (url.pathname === pathname && url.search === window.location.search) return;
 
       e.preventDefault();
       clearTimers();
@@ -138,7 +140,7 @@ export function RouteShutter() {
       const navTimer = setTimeout(() => {
         setPhase("closed");
         router.push(nextUrl);
-      }, 270);
+      }, 240);
 
       // Safety fallback in case navigation is blocked or delayed.
       const safetyTimer = setTimeout(() => {
@@ -157,7 +159,7 @@ export function RouteShutter() {
     };
   }, [clearTimers, openShutterCleanly, pathname, router]);
 
-  // Trigger roll-up once the destination route actually mounts.
+  // Trigger roll-up on every route change (clicked links, programmatic redirects, back/forward).
   useEffect(() => {
     if (prevPathname.current === null) {
       prevPathname.current = pathname;
@@ -173,16 +175,20 @@ export function RouteShutter() {
       return;
     }
 
-    const wasNavbarTransition = Boolean(pendingHrefRef.current);
+    const wasClickTransition = Boolean(pendingHrefRef.current);
     pendingHrefRef.current = null;
 
-    if (!wasNavbarTransition) return;
+    if (!wasClickTransition) {
+      // Programmatic redirect or browser history navigation: show closed shutter, then roll up.
+      clearTimers();
+      setPhase("closed");
+    }
 
     const settle = setTimeout(() => {
       openShutterCleanly();
-    }, 65);
+    }, wasClickTransition ? 65 : 50);
     timersRef.current.push(settle);
-  }, [openShutterCleanly, pathname]);
+  }, [clearTimers, openShutterCleanly, pathname]);
 
   useEffect(() => {
     return () => clearTimers();
@@ -202,6 +208,16 @@ export function RouteShutter() {
           <div className={styles.roller} />
           <div className={styles.shutter}>
             <div className={styles.shutterTexture} />
+            <div className={styles.shutterCenter}>
+              <Image
+                src="/images/homepage/esummit-2027-logo.png"
+                alt=""
+                width={1864}
+                height={578}
+                className={styles.shutterLogo}
+                priority
+              />
+            </div>
             <div className={styles.shutterEdge} />
           </div>
           <div className={styles.railLeft} />

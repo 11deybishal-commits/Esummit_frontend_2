@@ -253,7 +253,7 @@ export const speakers: Speaker[] = [
     edition: "E-Summit",
     tag: "VLSI & Semiconductors",
     image: "/images/speakers/bhupendra-singh-reniwal.webp",
-    cutoutImage: "/images/speakers/bhupendra-singh-reniwal-cutout.png",
+    cutoutImage: "/images/speakers/bhupendra-singh-reniwal-cutout-v2.png",
     shortBio:
       "Assistant Professor at IIT Jodhpur, former Intel, IBM & UST Global semiconductor engineer, and SIRE-2022 Fellow specializing in FinFET memory, STTRAMs, and AI hardware accelerators.",
     about: [

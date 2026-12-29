@@ -8,7 +8,7 @@ import { HomeHero, type ShutterState } from "./HomeHero";
 import { IndustryPartnersSection } from "./IndustryPartnersSection";
 import { ToolboxSection } from "./ToolboxSection";
 import { WorkshopsSection } from "./WorkshopsSection";
-import { markHomeEntered } from "@/features/home/state/shutter";
+import { hasEnteredHomeSession, markHomeEntered } from "@/features/home/state/shutter";
 import SpeakersPage from "@/features/speakers/components/SpeakersPage";
 import { speakers } from "@/features/speakers/data/speakers";
 
@@ -17,7 +17,9 @@ interface HomePageProps {
 }
 
 export default function HomePage({ eventCount = 8 }: HomePageProps) {
-  const [shutterState, setShutterState] = useState<ShutterState>("open");
+  const [shutterState, setShutterState] = useState<ShutterState>(() =>
+    hasEnteredHomeSession() ? "open" : "closed",
+  );
   const [isToolboxSpotlight, setIsToolboxSpotlight] = useState(false);
   const shutterAudio = useRef<HTMLAudioElement>(null);
   const homeHeading = useRef<HTMLHeadingElement>(null);
@@ -78,8 +80,8 @@ export default function HomePage({ eventCount = 8 }: HomePageProps) {
     }
     const audio = shutterAudio.current;
     if (audio) {
-      audio.currentTime = 0;
-      audio.volume = 0.55;
+      audio.currentTime = 0.05;
+      audio.volume = 0.72;
       // Playback is tied to this user gesture; audio failure must not block entry.
       void audio.play().catch(() => {});
     }
@@ -101,7 +103,7 @@ export default function HomePage({ eventCount = 8 }: HomePageProps) {
   return (
     <>
       <CursorGlow />
-      <audio ref={shutterAudio} src="/audio/garage-opening.mp3" preload="none" aria-hidden="true" />
+      <audio ref={shutterAudio} src="/audio/garage-opening.mp3" preload="auto" aria-hidden="true" />
       <div
         className={styles.pageGarageBackdrop}
         data-spotlight={isToolboxSpotlight}
@@ -129,7 +131,7 @@ export default function HomePage({ eventCount = 8 }: HomePageProps) {
                   <span className="sr-only">ESUMMIT</span>
                 </h1>
                 <div className={styles.summit}>
-                  <ESummitLogo />
+                  <ESummitLogo variant="shutter" />
                 </div>
                 <button
                   autoFocus
@@ -139,7 +141,7 @@ export default function HomePage({ eventCount = 8 }: HomePageProps) {
                   onClick={openShutter}
                   disabled={shutterState === "opening"}
                 >
-                  GET STARTED
+                  ENTER
                 </button>
               </div>
               <div className={styles.shutterEdge} aria-hidden="true" />

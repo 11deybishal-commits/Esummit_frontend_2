@@ -4,7 +4,7 @@
   inset: 0;
   overflow: hidden;
   isolation: isolate;
-  background: #151613;
+  background: #08090b;
   transition: background-color 900ms ease 800ms;
 }
 
@@ -29,11 +29,9 @@
 
 .shutterViewport {
   position: absolute;
-  inset: clamp(10px, 2.2vw, 32px);
+  inset: 0;
   overflow: hidden;
-  border-radius: 5px;
   perspective: 1200px;
-  box-shadow: 0 0 0 1px #70726740, 0 24px 70px #0008;
   transition: opacity 540ms ease 1240ms;
 }
 
@@ -88,25 +86,15 @@
 .shutterTexture {
   position: absolute;
   inset: 0;
-  background-color: #9e9688;
+  background-color: #090a0c;
   background-image:
-    radial-gradient(ellipse at 50% 42%, rgba(255, 249, 236, 0.28), transparent 68%),
-    linear-gradient(90deg, rgba(16, 15, 13, 0.56), transparent 16%, transparent 84%, rgba(16, 15, 13, 0.58)),
-    repeating-linear-gradient(
-      to bottom,
-      #27241f 0px,
-      #d4cdbe 2px,
-      #bbb4a5 5px,
-      #cbc4b5 10px,
-      #a8a193 20px,
-      #958e80 28px,
-      #777064 33px,
-      #423d35 36px,
-      #221f1a 38px,
-      #595349 40px,
-      #b7b0a1 42px
-    );
-  box-shadow: inset 0 22px 35px rgba(15, 13, 10, 0.68), inset 0 -30px 60px rgba(18, 16, 13, 0.48);
+    radial-gradient(ellipse 68% 48% at 50% 42%, rgba(255, 200, 120, 0.08), transparent 72%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.36) 54%, rgba(0, 0, 0, 0.58) 100%),
+    url("/images/homepage/shutter-door.jpg");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 24px 42px rgba(0, 0, 0, 0.55), inset 0 -36px 70px rgba(0, 0, 0, 0.72);
 }
 
 .shutterTexture::after {
@@ -124,8 +112,8 @@
   bottom: -13px;
   left: 0;
   height: 15px;
-  background: linear-gradient(#343028, #8c8475 32%, #24211c 70%, #0d0c0a);
-  box-shadow: 0 18px 26px rgba(0, 0, 0, 0.55);
+  background: linear-gradient(#1f2124, #4e5158 32%, #17191c 70%, #070809);
+  box-shadow: 0 18px 26px rgba(0, 0, 0, 0.72);
 }
 
 .shutterContent {
@@ -165,12 +153,12 @@
 .introTitle span { display: block; }
 
 .welcome {
-  color: #141516;
-  font-size: clamp(1.45rem, min(3.6vw, 5.4svh), 3.25rem);
-  letter-spacing: 0.16em;
+  color: #f7f2e7;
+  font-size: clamp(1.35rem, min(3.3vw, 4.8svh), 3rem);
+  letter-spacing: 0.22em;
   text-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.42),
-    0 3px 8px rgba(0, 0, 0, 0.28);
+    0 2px 14px rgba(0, 0, 0, 0.9),
+    0 0 28px rgba(255, 184, 92, 0.32);
   animation: titleZoom 1100ms cubic-bezier(.16, 1, .3, 1) 80ms backwards;
 }
 
@@ -195,38 +183,24 @@
   align-items: center;
   justify-content: center;
   gap: 0.65em;
-  margin-top: clamp(1.35rem, 4vh, 2.6rem);
-  border: 2px solid #2b2720;
-  border-radius: 4px;
-  background-color: #5b5448;
-  background-image:
-    radial-gradient(ellipse at 50% 35%, rgba(255, 232, 186, 0.18), transparent 72%),
-    linear-gradient(90deg, rgba(16, 14, 11, 0.34), transparent 16%, transparent 84%, rgba(16, 14, 11, 0.36)),
-    repeating-linear-gradient(
-      to bottom,
-      #343028 0px,
-      #736b5c 2px,
-      #645c4f 6px,
-      #6f6759 11px,
-      #595246 18px,
-      #4a443a 23px,
-      #2b2721 25px,
-      #4e483d 27px
-    );
-  padding: 0.52em 1.9em;
-  color: #f6efe2;
+  margin-top: clamp(1.5rem, 4.2vh, 2.8rem);
+  border: 1.5px solid rgba(244, 180, 58, 0.72);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #1d1f23 0%, #101114 55%, #090a0c 100%);
+  padding: 0.56em 2.25em;
+  color: #fff6e5;
   cursor: pointer;
   font-family: var(--font-cta), sans-serif;
   font-size: clamp(1.25rem, min(2.4vw, 3.8svh), 2.1rem);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.2em;
   line-height: 1.1;
   text-transform: uppercase;
-  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.72);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
   box-shadow:
-    inset 0 1px 0 rgba(255, 244, 222, 0.28),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.42),
-    5px 7px 0 rgba(18, 16, 13, 0.48);
-  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms ease, filter 140ms ease, color 140ms ease;
+    inset 0 1px 0 rgba(255, 224, 160, 0.28),
+    0 0 24px rgba(244, 180, 58, 0.22),
+    0 12px 28px rgba(0, 0, 0, 0.72);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, border-color 160ms ease, color 140ms ease;
 }
 
 .startButton::after {
@@ -239,13 +213,13 @@
 
 @media (hover: hover) and (pointer: fine) {
   .startButton:hover {
-    transform: translate(-2px, -2px);
-    filter: brightness(1.09);
-    color: #fff8ea;
+    transform: translateY(-2px);
+    border-color: #f4b43a;
+    color: #ffffff;
     box-shadow:
-      inset 0 1px 0 rgba(255, 244, 222, 0.36),
-      inset 0 -2px 4px rgba(0, 0, 0, 0.42),
-      7px 9px 0 rgba(18, 16, 13, 0.54);
+      inset 0 1px 0 rgba(255, 232, 180, 0.42),
+      0 0 34px rgba(244, 180, 58, 0.42),
+      0 14px 32px rgba(0, 0, 0, 0.8);
   }
 
   .startButton:hover::after {
@@ -388,8 +362,8 @@
   right: 0;
   height: 32px;
   border-radius: 50%;
-  background: linear-gradient(#1a1814, #9b9486 35%, #4a453c 65%, #12100d);
-  box-shadow: 0 9px 15px #0009;
+  background: linear-gradient(#0c0d0f, #3e4147 38%, #1e2024 68%, #070809);
+  box-shadow: 0 9px 18px #000c;
 }
 
 .railLeft, .railRight {
@@ -398,8 +372,8 @@
   top: 0;
   bottom: 0;
   width: 10px;
-  background: linear-gradient(90deg, #171512, #878073 40%, #2d2922 70%, #100f0c);
-  box-shadow: 4px 0 12px #0008;
+  background: linear-gradient(90deg, #0b0c0e, #2f3237 40%, #15171a 70%, #070809);
+  box-shadow: 4px 0 12px #000a;
   transition: opacity 400ms ease 1300ms;
 }
 .railLeft { left: 0; }

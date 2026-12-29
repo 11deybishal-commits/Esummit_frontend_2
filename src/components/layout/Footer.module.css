@@ -20,7 +20,7 @@
 .inner { width: min(100% - 48px, 1320px); margin: 0 auto; }
 .top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: clamp(30px, 6vw, 100px); padding: 50px 0 40px; }
 .logo { display: block; width: min(260px, 100%); }
-.logo img { display: block; width: 100%; height: auto; margin: -18px 0 -20px; }
+.logo img { display: block; width: 100%; height: auto; margin: 0 0 10px; }
 .edition { color: #e8ac50; font-family: var(--font-cta), sans-serif; font-size: 1.05rem; letter-spacing: .06em; }
 .edition span { color: #7d786c; }
 .brand p, .visit p { margin: 12px 0 0; color: #c0bcb3; font-family: var(--font-cuprum), sans-serif; font-size: 1.1rem; line-height: 1.45; }

@@ -11,8 +11,7 @@ interface SpeakerFilmReelProps {
 
 export function SpeakerFilmReel({ speakers }: SpeakerFilmReelProps) {
   return (
-    <div className={styles.reelShell} aria-label="Auto-scrolling past speakers film reel">
-      <div className={styles.sprocketTrackTop} aria-hidden="true" />
+    <div className={styles.reelShell} aria-label="Auto-scrolling past speakers reel">
       <div className={styles.viewport}>
         <div className={styles.marqueeTrack}>
           {[0, 1].map((dupIndex) => (
@@ -35,7 +34,6 @@ export function SpeakerFilmReel({ speakers }: SpeakerFilmReelProps) {
           ))}
         </div>
       </div>
-      <div className={styles.sprocketTrackBottom} aria-hidden="true" />
     </div>
   );
 }

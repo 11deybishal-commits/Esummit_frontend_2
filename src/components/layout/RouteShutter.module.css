@@ -10,9 +10,9 @@
 .backdrop {
   position: absolute;
   inset: 0;
-  background: rgb(14 13 11 / 0.42);
+  background: rgb(6 7 9 / 0.52);
   opacity: 0;
-  transition: opacity 240ms ease;
+  transition: opacity 220ms ease;
 }
 
 .stage[data-phase="closing"] .backdrop,
@@ -33,10 +33,10 @@
   right: 0;
   height: 30px;
   border-radius: 50%;
-  background: linear-gradient(#1a1814, #9b9486 35%, #4a453c 65%, #12100d);
-  box-shadow: 0 9px 18px rgb(0 0 0 / 0.6);
+  background: linear-gradient(#0c0d0f, #3e4147 38%, #1e2024 68%, #070809);
+  box-shadow: 0 9px 18px rgb(0 0 0 / 0.72);
   opacity: 0;
-  transition: opacity 220ms ease;
+  transition: opacity 200ms ease;
 }
 
 .railLeft,
@@ -46,10 +46,10 @@
   top: 0;
   bottom: 0;
   width: 10px;
-  background: linear-gradient(90deg, #171512, #878073 40%, #2d2922 70%, #100f0c);
-  box-shadow: 4px 0 12px rgb(0 0 0 / 0.55);
+  background: linear-gradient(90deg, #0b0c0e, #2f3237 40%, #15171a 70%, #070809);
+  box-shadow: 4px 0 12px rgb(0 0 0 / 0.65);
   opacity: 0;
-  transition: opacity 220ms ease;
+  transition: opacity 200ms ease;
 }
 
 .railLeft {
@@ -80,6 +80,9 @@
 .shutter {
   position: absolute;
   inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transform: translate3d(0, -104%, 0);
   will-change: transform;
 }
@@ -91,7 +94,7 @@
 
 .stage[data-phase="closing"] .shutter {
   transform: translate3d(0, 0, 0);
-  transition: transform 260ms cubic-bezier(0.32, 0.08, 0.24, 1);
+  transition: transform 230ms cubic-bezier(0.32, 0.08, 0.24, 1);
 }
 
 .stage[data-phase="closed"] .shutter {
@@ -101,33 +104,41 @@
 
 .stage[data-phase="opening"] .shutter {
   transform: translate3d(0, -106%, 0);
-  transition: transform 1120ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .shutterTexture {
   position: absolute;
   inset: 0;
-  background-color: #9e9688;
+  background-color: #090a0c;
   background-image:
-    radial-gradient(ellipse at 50% 42%, rgb(255 249 236 / 0.24), transparent 68%),
-    linear-gradient(90deg, rgb(16 15 13 / 0.54), transparent 16%, transparent 84%, rgb(16 15 13 / 0.56)),
-    repeating-linear-gradient(
-      to bottom,
-      #27241f 0px,
-      #d4cdbe 2px,
-      #bbb4a5 5px,
-      #cbc4b5 10px,
-      #a8a193 20px,
-      #958e80 28px,
-      #777064 33px,
-      #423d35 36px,
-      #221f1a 38px,
-      #595349 40px,
-      #b7b0a1 42px
-    );
+    radial-gradient(ellipse 68% 48% at 50% 42%, rgba(255, 200, 120, 0.08), transparent 72%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.36) 54%, rgba(0, 0, 0, 0.58) 100%),
+    url("/images/homepage/shutter-door.jpg");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
   box-shadow:
-    inset 0 22px 35px rgb(15 13 10 / 0.68),
-    inset 0 -30px 60px rgb(18 16 13 / 0.48);
+    inset 0 24px 42px rgb(0 0 0 / 0.55),
+    inset 0 -36px 70px rgb(0 0 0 / 0.72);
+}
+
+.shutterCenter {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(90vw, 820px);
+  padding: 24px;
+}
+
+.shutterLogo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.78));
 }
 
 .shutterEdge {
@@ -136,8 +147,8 @@
   bottom: -13px;
   left: 0;
   height: 15px;
-  background: linear-gradient(#343028, #8c8475 32%, #24211c 70%, #0d0c0a);
-  box-shadow: 0 18px 26px rgb(0 0 0 / 0.55);
+  background: linear-gradient(#1f2124, #4e5158 32%, #17191c 70%, #070809);
+  box-shadow: 0 18px 26px rgb(0 0 0 / 0.7);
 }
 
 @media (prefers-reduced-motion: reduce) {

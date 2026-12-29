@@ -42,6 +42,9 @@ export function AllSpeakersPage({ currentSpeakers, pastSpeakers }: AllSpeakersPa
               <h2 className={styles.featuredSpeakerName}>{leftSpeaker.name}</h2>
               <p className={styles.featuredSpeakerRole}>{leftSpeaker.role}</p>
               <p className={styles.featuredSpeakerCompany}>{leftSpeaker.company}</p>
+              <Link href="/register" className={styles.featuredRegisterBtn}>
+                Register
+              </Link>
             </div>
 
             <div className={styles.featuredCardsPair}>
@@ -66,6 +69,9 @@ export function AllSpeakersPage({ currentSpeakers, pastSpeakers }: AllSpeakersPa
               <h2 className={styles.featuredSpeakerName}>{rightSpeaker.name}</h2>
               <p className={styles.featuredSpeakerRole}>{rightSpeaker.role}</p>
               <p className={styles.featuredSpeakerCompany}>{rightSpeaker.company}</p>
+              <Link href="/register" className={styles.featuredRegisterBtn}>
+                Register
+              </Link>
             </div>
           </div>
         )}

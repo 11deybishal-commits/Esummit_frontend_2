@@ -1,41 +1,288 @@
 .logoWrap {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  max-width: min(92vw, 900px, 115svh);
-  margin-top: clamp(0.15rem, 1vh, 0.5rem);
+  max-width: min(94vw, 960px, 126svh);
+  margin-top: clamp(0.15rem, 1vh, 0.55rem);
   user-select: none;
-  animation: logoEntrance 1100ms cubic-bezier(0.16, 1, 0.3, 1) 140ms backwards;
+  animation: logoEntrance 1000ms cubic-bezier(0.16, 1, 0.3, 1) 120ms backwards;
 }
 
 .logoWrap[data-variant="hero"] {
   width: 100%;
+  height: 100%;
+  max-width: none;
   margin-top: 0;
-  animation: heroLogoAmbientGlow 4.2s ease-in-out infinite alternate;
+  animation: none;
 }
 
-@keyframes heroLogoAmbientGlow {
+.logoImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1864 / 578;
+}
+
+.pieceLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.65));
+}
+
+.pieceLayer[data-active="true"] {
+  z-index: 4;
+  filter:
+    brightness(1.08)
+    drop-shadow(0 0 18px rgba(248, 198, 23, 0.78))
+    drop-shadow(0 0 6px rgba(255, 255, 255, 0.55))
+    drop-shadow(0 12px 24px rgba(0, 0, 0, 0.75));
+}
+
+.pieceClip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.pieceImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+/* Light glaze sheen sweeping across the hovered letter (masked to the artwork) */
+.glazeSweep {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 24%,
+    rgba(255, 245, 200, 0.25) 42%,
+    rgba(255, 255, 255, 0.78) 50%,
+    rgba(255, 235, 165, 0.25) 58%,
+    transparent 76%
+  );
+  background-size: 240% 100%;
+  -webkit-mask-image: url("/images/homepage/esummit-2027-logo.png");
+  mask-image: url("/images/homepage/esummit-2027-logo.png");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.pieceLayer[data-active="true"] .glazeSweep {
+  opacity: 1;
+  animation: glazeSweepMove 1.15s ease-in-out infinite;
+}
+
+@keyframes glazeSweepMove {
   0% {
-    filter:
-      drop-shadow(0 0 10px rgba(255, 255, 255, 0.24))
-      drop-shadow(0 0 24px rgba(241, 69, 0, 0.28))
-      drop-shadow(0 8px 18px rgba(0, 0, 0, 0.68));
+    background-position: 140% 0;
   }
   100% {
-    filter:
-      drop-shadow(0 0 16px rgba(255, 240, 200, 0.42))
-      drop-shadow(0 0 36px rgba(244, 180, 58, 0.42))
-      drop-shadow(0 10px 22px rgba(0, 0, 0, 0.72));
+    background-position: -60% 0;
   }
+}
+
+/* Exact non-overlapping puzzle-piece slices of esummit-2027-logo.png */
+.clipE {
+  clip-path: polygon(0% 0%, 20.33% 0%, 20.33% 100%, 0% 100%);
+}
+
+.clipS {
+  clip-path: polygon(20.33% 15%, 31.2% 15%, 31.2% 35.12%, 40.24% 35.12%, 40.24% 100%, 20.33% 100%);
+}
+
+.clipCrane {
+  clip-path: polygon(20.33% 0%, 60.5% 0%, 60.5% 35.12%, 31.2% 35.12%, 31.2% 15%, 20.33% 15%);
+}
+
+.clipUContainer {
+  clip-path: polygon(40.24% 35.12%, 54.45% 35.12%, 54.45% 100%, 40.24% 100%);
+}
+
+.clipMTop {
+  clip-path: polygon(60.5% 0%, 76.88% 0%, 76.88% 60.5%, 54.45% 58%, 54.45% 35.12%, 60.5% 35.12%);
+}
+
+.clipMBottom {
+  clip-path: polygon(54.45% 58%, 76.88% 60.5%, 76.88% 100%, 54.45% 100%);
+}
+
+.clipIDot {
+  clip-path: polygon(76.88% 0%, 82.99% 0%, 82.99% 57.79%, 76.88% 57.79%);
+}
+
+.clipIStem {
+  clip-path: polygon(76.88% 57.79%, 82.99% 57.79%, 82.99% 100%, 76.88% 100%);
+}
+
+.clipT {
+  clip-path: polygon(82.99% 0%, 100% 0%, 100% 33.91%, 92.06% 33.91%, 92.06% 100%, 82.99% 100%);
+}
+
+.clipYear {
+  clip-path: polygon(92.06% 33.91%, 100% 33.91%, 100% 100%, 92.06% 100%);
+}
+
+/* Interactive hit zones */
+.hitZone {
+  position: absolute;
+  z-index: 10;
+  cursor: pointer;
+  outline: none;
+}
+
+.hitE { left: 0%; top: 12%; width: 20.33%; height: 88%; }
+.hitS { left: 20.33%; top: 35%; width: 19.91%; height: 65%; }
+.hitCrane { left: 31%; top: 0%; width: 29.5%; height: 35%; }
+.hitU { left: 40.24%; top: 35%; width: 14.21%; height: 65%; }
+.hitM { left: 54.45%; top: 12%; width: 22.43%; height: 88%; }
+.hitI { left: 76.88%; top: 12%; width: 6.11%; height: 88%; }
+.hitT { left: 82.99%; top: 12%; width: 9.07%; height: 88%; }
+.hitYear { left: 92.06%; top: 34%; width: 7.94%; height: 66%; }
+
+/* Playful letter animations */
+.animE { transform-origin: 10% 70%; }
+.animE[data-active="true"] {
+  animation: ePlayfulNudge 950ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+.animS { transform-origin: 30% 90%; }
+.animS[data-active="true"] {
+  animation: sPlayfulBounce 1000ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+.animCrane { transform-origin: 36% 24%; }
+.animCrane[data-active="true"] {
+  animation: cranePickUpFlex 1800ms ease-in-out infinite;
+}
+
+.animUContainer { transform-origin: 48% 36%; }
+.animUContainer[data-active="true"] {
+  animation: uContainerLiftSwing 1800ms cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+
+.animMTop { transform-origin: 66% 58%; }
+.animMTop[data-active="true"] {
+  animation: mTopJump 1100ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+.animMBottom { transform-origin: 66% 96%; }
+.animMBottom[data-active="true"] {
+  animation: mBottomCushion 1100ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+.animIDot { transform-origin: 80% 42%; }
+.animIDot[data-active="true"] {
+  animation: iDotHopFlip 1100ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+.animIStem { transform-origin: 80% 96%; }
+.animIStem[data-active="true"] {
+  animation: iStemBounce 1100ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+.animT { transform-origin: 88% 96%; }
+.animT[data-active="true"] {
+  animation: tStampTilt 1050ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+.animYear { transform-origin: 96% 68%; }
+.animYear[data-active="true"] {
+  animation: yearPulseHop 950ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+@keyframes ePlayfulNudge {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translate(-4px, -10px) rotate(-1.6deg) scale(1.02); }
+  55% { transform: translate(3px, -5px) rotate(1deg) scale(1.015); }
+}
+
+@keyframes sPlayfulBounce {
+  0%, 100% { transform: translateY(0) scaleX(1) scaleY(1); }
+  18% { transform: translateY(4px) scaleX(1.04) scaleY(0.95); }
+  48% { transform: translateY(-16px) scaleX(0.97) scaleY(1.04) rotate(-1.4deg); }
+  75% { transform: translateY(2px) scaleX(1.02) scaleY(0.97); }
+}
+
+@keyframes cranePickUpFlex {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  30% { transform: rotate(1.4deg) translateY(-2px); }
+  65% { transform: rotate(-0.8deg) translateY(-1px); }
+}
+
+@keyframes uContainerLiftSwing {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-20px) rotate(3.2deg); }
+  55% { transform: translateY(-26px) rotate(-3deg); }
+  80% { transform: translateY(-10px) rotate(1.5deg); }
+}
+
+@keyframes mTopJump {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  15% { transform: translateY(4px) scaleY(0.95); }
+  46% { transform: translateY(-26px) rotate(-3.5deg) scale(1.02); }
+  78% { transform: translateY(3px) scaleY(0.96); }
+}
+
+@keyframes mBottomCushion {
+  0%, 100% { transform: scaleX(1) scaleY(1); }
+  15% { transform: scaleX(1.03) scaleY(0.95); }
+  46% { transform: scaleX(0.99) scaleY(1.02); }
+  78% { transform: scaleX(1.04) scaleY(0.94); }
+}
+
+@keyframes iDotHopFlip {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  20% { transform: translateY(6px) scale(1.06, 0.9); }
+  50% { transform: translateY(-26px) rotate(180deg) scale(1.06); }
+  82% { transform: translateY(-2px) rotate(360deg); }
+}
+
+@keyframes iStemBounce {
+  0%, 100% { transform: scaleX(1) scaleY(1); }
+  20% { transform: scaleX(1.05) scaleY(0.94); }
+  50% { transform: scaleX(0.98) scaleY(1.03); }
+}
+
+@keyframes tStampTilt {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  28% { transform: translateY(-12px) rotate(-3.5deg); }
+  58% { transform: translateY(-8px) rotate(3deg); }
+  82% { transform: translateY(3px) rotate(0deg); }
+}
+
+@keyframes yearPulseHop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translate(4px, -10px) scale(1.05); }
+  75% { transform: translateY(2px) scale(0.98); }
 }
 
 @keyframes logoEntrance {
   from {
     opacity: 0;
-    transform: scale(0.84) translateY(12px);
+    transform: scale(0.88) translateY(12px);
   }
   65% {
     opacity: 1;
-    transform: scale(1.025) translateY(0);
+    transform: scale(1.02) translateY(0);
   }
   to {
     opacity: 1;
@@ -43,479 +290,10 @@
   }
 }
 
-.logoSvg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.letter {
-  cursor: pointer;
-  outline: none;
-}
-
-.letterBody {
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-}
-
-/* ==================== E : Sliding Filing Drawers ==================== */
-.letterE .letterBody {
-  transform-origin: 50% 80%;
-}
-
-.drawerUpper,
-.drawerLower,
-.drawerRail,
-.drawerFilesUpper,
-.drawerFilesLower {
-  transition: transform 420ms cubic-bezier(0.22, 1.28, 0.36, 1);
-  transform-box: fill-box;
-  transform-origin: 0% 50%;
-}
-
-.drawerLower {
-  transition-delay: 55ms;
-}
-
-.drawerFilesUpper,
-.drawerFilesLower {
-  transform-origin: 50% 100%;
-  transition-duration: 480ms;
-}
-
-.letterE[data-active="true"] .letterBody {
-  transform: translateY(-4px);
-}
-
-.letterE[data-active="true"] .drawerRail {
-  transform: translateX(12px);
-}
-
-.letterE[data-active="true"] .drawerUpper {
-  transform: translate(26px, -3px);
-}
-
-.letterE[data-active="true"] .drawerLower {
-  transform: translate(34px, 3px);
-}
-
-.letterE[data-active="true"] .drawerFilesUpper {
-  animation: filesFanUpper 950ms cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
-}
-
-.letterE[data-active="true"] .drawerFilesLower {
-  animation: filesFanLower 1050ms cubic-bezier(0.22, 1, 0.36, 1) 90ms infinite alternate;
-}
-
-@keyframes filesFanUpper {
-  0% {
-    transform: translateY(0) rotate(0deg);
-  }
-  100% {
-    transform: translateY(-5px) rotate(-2.5deg);
-  }
-}
-
-@keyframes filesFanLower {
-  0% {
-    transform: translateY(0) rotate(0deg);
-  }
-  100% {
-    transform: translateY(-6px) rotate(2.5deg);
-  }
-}
-
-/* ==================== S : Springy Architectural Foundation ==================== */
-.letterS .letterBody {
-  transform-origin: 50% 100%;
-}
-
-.sBrackets {
-  opacity: 0;
-  transition: opacity 200ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  transform: scale(0.92);
-}
-
-.letterS[data-active="true"] .sBrackets {
-  opacity: 1;
-  transform: scale(1.02);
-}
-
-.letterS[data-active="true"] .letterBody {
-  animation: sBounceSpring 1100ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
-}
-
-@keyframes sBounceSpring {
-  0%, 100% {
-    transform: translateY(0) scaleX(1) scaleY(1);
-  }
-  15% {
-    transform: translateY(3px) scaleX(1.05) scaleY(0.93);
-  }
-  42% {
-    transform: translateY(-14px) scaleX(0.96) scaleY(1.05) rotate(-1.5deg);
-  }
-  65% {
-    transform: translateY(2px) scaleX(1.03) scaleY(0.95);
-  }
-  82% {
-    transform: translateY(-4px) scaleX(0.99) scaleY(1.01);
-  }
-}
-
-/* ==================== U : Working Tower Crane & Container ==================== */
-.craneMast {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-}
-
-.craneBoom {
-  transform-box: fill-box;
-  transform-origin: 17% 12%;
-}
-
-.craneTrolley {
-  transform-box: fill-box;
-  transform-origin: 50% 0%;
-}
-
-.craneHoist {
-  transform-box: fill-box;
-  transform-origin: 50% 0%;
-}
-
-.craneSwing {
-  transform-box: fill-box;
-  transform-origin: 50% 0%;
-}
-
-.craneBeacon {
-  fill: #232527;
-  stroke: #1b1d1e;
-  stroke-width: 1.8;
-  transition: fill 180ms ease;
-}
-
-/* Sympathetic micro-jiggle on crane mast when S bounces beneath it */
-.letterU[data-s-active="true"] .craneMast,
-.letterU[data-s-active="true"] .craneBoom {
-  animation: craneSympatheticShake 1100ms ease infinite;
-}
-
-@keyframes craneSympatheticShake {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  15% {
-    transform: translateY(2px);
-  }
-  42% {
-    transform: translateY(-9px);
-  }
-  65% {
-    transform: translateY(1px);
-  }
-}
-
-.letterU[data-active="true"] .craneBeacon {
-  fill: #f4b43a;
-  animation: beaconFlash 650ms ease-in-out infinite alternate;
-}
-
-@keyframes beaconFlash {
-  from {
-    fill: #f4b43a;
-    opacity: 0.7;
-  }
-  to {
-    fill: #ffe07d;
-    opacity: 1;
-  }
-}
-
-.letterU[data-active="true"] .craneBoom {
-  animation: craneBoomFlex 2600ms ease-in-out infinite;
-}
-
-.letterU[data-active="true"] .craneTrolley {
-  animation: craneTrolleyTravel 2600ms cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-}
-
-.letterU[data-active="true"] .craneHoist {
-  animation: craneHoistLift 2600ms cubic-bezier(0.42, 0, 0.58, 1) infinite;
-}
-
-.letterU[data-active="true"] .craneSwing {
-  animation: craneLoadPendulum 2600ms ease-in-out infinite;
-}
-
-@keyframes craneBoomFlex {
-  0%, 100% {
-    transform: rotate(0deg);
-  }
-  25% {
-    transform: rotate(0.9deg);
-  }
-  60% {
-    transform: rotate(-0.5deg);
-  }
-  82% {
-    transform: rotate(0.6deg);
-  }
-}
-
-@keyframes craneTrolleyTravel {
-  0%, 100% {
-    transform: translateX(0);
-  }
-  30% {
-    transform: translateX(-28px);
-  }
-  68% {
-    transform: translateX(15px);
-  }
-}
-
-@keyframes craneHoistLift {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  22% {
-    transform: translateY(-22px);
-  }
-  48% {
-    transform: translateY(-14px);
-  }
-  72% {
-    transform: translateY(-26px);
-  }
-  88% {
-    transform: translateY(4px);
-  }
-}
-
-@keyframes craneLoadPendulum {
-  0%, 100% {
-    transform: rotate(0deg);
-  }
-  24% {
-    transform: rotate(4.2deg);
-  }
-  52% {
-    transform: rotate(-3.8deg);
-  }
-  76% {
-    transform: rotate(2.6deg);
-  }
-  90% {
-    transform: rotate(-1deg);
-  }
-}
-
-/* ==================== M & M : Stacked Boxes Jumping on Each Other ==================== */
-.letterM1 .letterBody,
-.letterM2 .letterBody {
-  transform-origin: 50% 100%;
-}
-
-/* Top M Box hovered: leaps up and lands back on Bottom M Box */
-.letterM1[data-active="true"] .letterBody {
-  animation: boxJumpOnTop 1250ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
-}
-
-/* Bottom M Box reacts (compresses when top M launches & lands) */
-.letterM2[data-top-jumping="true"] .letterBody {
-  animation: boxBaseCushion 1250ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
-}
-
-/* Bottom M Box hovered: pops upward and launches Top M Box into a bounce */
-.letterM2[data-active="true"] .letterBody {
-  animation: boxBottomHeave 1200ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
-}
-
-.letterM1[data-bottom-heaving="true"] .letterBody {
-  animation: boxTopLaunched 1200ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
-}
-
-@keyframes boxJumpOnTop {
-  0%, 100% {
-    transform: translateY(0) scaleX(1) scaleY(1) rotate(0deg);
-  }
-  12% {
-    transform: translateY(6px) scaleX(1.06) scaleY(0.91) rotate(0deg);
-  }
-  42% {
-    transform: translateY(-48px) scaleX(0.95) scaleY(1.07) rotate(-6deg);
-  }
-  56% {
-    transform: translateY(-42px) scaleX(0.97) scaleY(1.04) rotate(4deg);
-  }
-  78% {
-    transform: translateY(6px) scaleX(1.07) scaleY(0.9) rotate(0deg);
-  }
-  90% {
-    transform: translateY(-4px) scaleX(0.99) scaleY(1.02) rotate(0deg);
-  }
-}
-
-@keyframes boxBaseCushion {
-  0%, 100% {
-    transform: translateY(0) scaleX(1) scaleY(1);
-  }
-  12% {
-    transform: translateY(2px) scaleX(1.04) scaleY(0.94);
-  }
-  26% {
-    transform: translateY(-2px) scaleX(0.98) scaleY(1.02);
-  }
-  70% {
-    transform: translateY(0) scaleX(1) scaleY(1);
-  }
-  79% {
-    transform: translateY(4px) scaleX(1.06) scaleY(0.92);
-  }
-  91% {
-    transform: translateY(-2px) scaleX(0.99) scaleY(1.02);
-  }
-}
-
-@keyframes boxBottomHeave {
-  0%, 100% {
-    transform: translateY(0) scaleX(1) scaleY(1);
-  }
-  14% {
-    transform: translateY(4px) scaleX(1.05) scaleY(0.93);
-  }
-  34% {
-    transform: translateY(-10px) scaleX(0.97) scaleY(1.05);
-  }
-  65% {
-    transform: translateY(3px) scaleX(1.03) scaleY(0.95);
-  }
-}
-
-@keyframes boxTopLaunched {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  14% {
-    transform: translateY(6px) scaleX(1.04) scaleY(0.94);
-  }
-  44% {
-    transform: translateY(-42px) rotate(6deg) scale(1.02);
-  }
-  74% {
-    transform: translateY(5px) scaleX(1.05) scaleY(0.92) rotate(0deg);
-  }
-  88% {
-    transform: translateY(-3px) rotate(-1deg);
-  }
-}
-
-/* ==================== i : Bouncing & Flipping Pixel Dot ==================== */
-.iDot {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-}
-
-.iStem {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-}
-
-.letterI[data-active="true"] .iDot {
-  animation: iDotBounceFlip 1150ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
-}
-
-.letterI[data-active="true"] .iStem {
-  animation: iStemSquash 1150ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
-}
-
-@keyframes iDotBounceFlip {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg) scale(1);
-  }
-  14% {
-    transform: translateY(10px) rotate(0deg) scaleX(1.1) scaleY(0.86);
-  }
-  46% {
-    transform: translateY(-44px) rotate(180deg) scale(1.04);
-  }
-  76% {
-    transform: translateY(12px) rotate(360deg) scaleX(1.12) scaleY(0.84);
-  }
-  90% {
-    transform: translateY(-4px) rotate(360deg) scale(1);
-  }
-}
-
-@keyframes iStemSquash {
-  0%, 100% {
-    transform: scaleX(1) scaleY(1);
-  }
-  14% {
-    transform: scaleX(1.06) scaleY(0.95);
-  }
-  46% {
-    transform: scaleX(0.98) scaleY(1.02);
-  }
-  76% {
-    transform: scaleX(1.08) scaleY(0.93);
-  }
-}
-
-/* ==================== T : Playful Heavy Balance Beam / Stamp ==================== */
-.letterT .letterBody {
-  transform-origin: 50% 100%;
-}
-
-.letterT[data-active="true"] .letterBody {
-  animation: tBeamTiltStamp 1200ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
-}
-
-@keyframes tBeamTiltStamp {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg) scaleX(1) scaleY(1);
-  }
-  14% {
-    transform: translateY(4px) scaleX(1.05) scaleY(0.94);
-  }
-  36% {
-    transform: translateY(-16px) rotate(-6.5deg) scale(1.02);
-  }
-  58% {
-    transform: translateY(-10px) rotate(5.5deg) scale(1.01);
-  }
-  78% {
-    transform: translateY(5px) rotate(0deg) scaleX(1.06) scaleY(0.93);
-  }
-  90% {
-    transform: translateY(-3px) rotate(0deg) scale(1);
-  }
-}
-
-/* ==================== Reduced Motion ==================== */
 @media (prefers-reduced-motion: reduce) {
   .logoWrap,
-  .letterBody,
-  .drawerUpper,
-  .drawerLower,
-  .drawerRail,
-  .drawerFilesUpper,
-  .drawerFilesLower,
-  .craneMast,
-  .craneBoom,
-  .craneTrolley,
-  .craneHoist,
-  .craneSwing,
-  .craneBeacon,
-  .iDot,
-  .iStem {
+  .pieceLayer,
+  .glazeSweep {
     animation: none !important;
     transition: none !important;
   }
