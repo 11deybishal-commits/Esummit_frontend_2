@@ -116,7 +116,7 @@
 
 .activeNameWrap {
   position: absolute;
-  right: clamp(320px, 31vw, 440px);
+  right: calc(clamp(460px, 44vw, 640px) * 0.44 + clamp(96px, 8.5vw, 130px));
   top: 50%;
   transform: translateY(-50%);
   z-index: 40;
@@ -124,17 +124,44 @@
   pointer-events: auto;
 }
 
-.activePartnerName {
-  display: inline-block;
-  font-family: var(--font-clean-sans), sans-serif;
-  font-size: clamp(1.35rem, 2.1vw, 2rem);
-  font-weight: 800;
-  line-height: 1.1;
-  color: #ffffff;
+.activePartnerLink {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.45rem;
   text-decoration: none;
-  white-space: nowrap;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
   animation: partnerReveal 280ms ease-out both;
+}
+
+.activePartnerName {
+  font-family: var(--font-display-wide), sans-serif;
+  font-size: clamp(1.45rem, 2.25vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  white-space: nowrap;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+  transition: color 160ms ease;
+}
+
+.activePartnerRule {
+  display: block;
+  width: 2.25rem;
+  height: 2px;
+  background: #e51e40;
+  transition: width 200ms ease;
+}
+
+.activePartnerLink:hover .activePartnerName,
+.activePartnerLink:focus-visible .activePartnerName {
+  color: #f4f4f5;
+}
+
+.activePartnerLink:hover .activePartnerRule,
+.activePartnerLink:focus-visible .activePartnerRule {
+  width: 3.5rem;
 }
 
 @keyframes partnerReveal {
@@ -150,10 +177,10 @@
 
 .halfWheelCore {
   position: absolute;
-  right: calc(clamp(410px, 38vw, 540px) * -0.46);
+  right: calc(clamp(460px, 44vw, 640px) * -0.5);
   top: 50%;
   transform: translateY(-50%);
-  width: clamp(410px, 38vw, 540px);
+  width: clamp(460px, 44vw, 640px);
   aspect-ratio: 1;
   flex-shrink: 0;
 }
@@ -174,7 +201,7 @@
 
 .reelFrame {
   position: absolute;
-  width: clamp(112px, 10.5vw, 148px);
+  width: clamp(128px, 11.5vw, 166px);
   padding: 0;
   border: 0;
   background: transparent;
@@ -224,17 +251,21 @@
   }
 
   .activeNameWrap {
-    right: 225px;
+    right: 235px;
   }
 
   .halfWheelCore {
-    right: -165px;
-    width: 340px;
+    right: -190px;
+    width: 380px;
+  }
+
+  .reelFrame {
+    width: 104px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .activePartnerName {
+  .activePartnerLink {
     animation: none;
   }
 }

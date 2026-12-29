@@ -116,4 +116,4 @@
   .largeGear { bottom: 0; }
 }
 
-@media (min-width: 800px) { .goldGear { width: 30%; left: 19%; top: -2%; } }
+@media (min-width: 800px) { .goldGear { width: 30%; left: 14%; top: -6%; } }

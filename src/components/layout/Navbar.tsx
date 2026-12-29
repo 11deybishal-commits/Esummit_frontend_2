@@ -9,17 +9,17 @@ import { markHomeEntered } from "@/features/home/state/shutter";
 import { ESummitLogo } from "@/features/home/components/ESummitLogo";
 import styles from "./Navbar.module.css";
 
-const primaryLinks = publicNavigation.filter(({ href }) =>
-  href !== "/" && href !== "/contact" && href !== "/gallery" && href !== "/team"
+const navLinks = ["/", "/events", "/speakers", "/sponsors"].map(
+  (href) => publicNavigation.find((item) => item.href === href)!,
 );
 
 function isRouteActive(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function Navbar() {
   const pathname = usePathname() || "/";
-  const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 40);
@@ -27,12 +27,9 @@ export function Navbar() {
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
-  const links = isHome
-    ? ["/", "/events", "/speakers", "/sponsors"].map((href) => publicNavigation.find((item) => item.href === href)!)
-    : primaryLinks;
 
   return (
-    <header className={`site-navbar ${styles.headerWrap} ${isHome ? styles.homeHeader : ""}`} data-scrolled={scrolled}>
+    <header className={`site-navbar ${styles.headerWrap} ${styles.homeHeader}`} data-scrolled={scrolled}>
       <a href="#main" className={styles.skip}>
         Skip to content
       </a>
@@ -49,11 +46,9 @@ export function Navbar() {
             }
           }}
         >
-          {isHome && (
-            <span className={styles.summitLogo}>
-              <ESummitLogo variant="hero" />
-            </span>
-          )}
+          <span className={styles.summitLogo}>
+            <ESummitLogo variant="hero" />
+          </span>
           <span className={styles.cellLogo}>
             <Image
               src="/images/events/e-cell-logo.png"
@@ -66,7 +61,7 @@ export function Navbar() {
         </Link>
 
         <nav id="primary-navigation" className={styles.nav} aria-label="Main navigation">
-          {links.map(({ href, label }) => {
+          {navLinks.map(({ href, label }) => {
             const active = isRouteActive(pathname, href);
             return (
               <Link
@@ -79,9 +74,8 @@ export function Navbar() {
               </Link>
             );
           })}
-          {!isHome && <Link href="/register" className={styles.registerLink}>Register</Link>}
         </nav>
-        {isHome && <Link href="/register" className={styles.registerLink}>Register</Link>}
+        <Link href="/register" className={styles.registerLink}>Register</Link>
       </div>
     </header>
   );

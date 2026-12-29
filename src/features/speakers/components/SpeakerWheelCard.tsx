@@ -84,32 +84,37 @@ function ChainringBackground() {
   const botMaskId = `${uid}-bot-mask`;
 
   // Top smaller 6-cutout chainring (shifted slightly right, near top)
-  const cx1 = 148;
-  const cy1 = 92;
-  const topGear = buildGearTeethPath(cx1, cy1, 24, 58, 66);
+  const cx1 = 140;
+  const cy1 = 96;
+  const topGear = buildGearTeethPath(cx1, cy1, 24, 50, 57);
 
   // Bottom larger 5-arm chainring (shifted slightly left, lower half)
-  const cx2 = 112;
-  const cy2 = 294;
-  const botGear = buildGearTeethPath(cx2, cy2, 32, 82, 92);
+  const cx2 = 114;
+  const cy2 = 296;
+  const botGear = buildGearTeethPath(cx2, cy2, 32, 74, 83);
 
-  // Continuous figure-8 belt wrapping outside both chainrings
-  const beltPath = buildFigure8BeltPath(cx1, cy1, 77, cx2, cy2, 103);
+  // Continuous figure-8 belt wrapping outside both chainrings with safe margin inside 254x416
+  const beltPath = buildFigure8BeltPath(cx1, cy1, 67, cx2, cy2, 93);
 
   return (
-    <svg viewBox="0 0 254 416" className={styles.patternSvg} aria-hidden="true">
+    <svg
+      viewBox="0 0 254 416"
+      preserveAspectRatio="xMidYMid meet"
+      className={styles.patternSvg}
+      aria-hidden="true"
+    >
       <defs>
         <path id={beltId} d={beltPath} />
 
         {/* 6 sector cutouts for top chainring */}
         <mask id={topMaskId}>
           <rect width="254" height="416" fill="white" />
-          <circle cx={cx1} cy={cy1} r="17" fill="black" />
+          <circle cx={cx1} cy={cy1} r="15" fill="black" />
           {Array.from({ length: 6 }, (_, i) => {
             const a1 = ((i * 60 + 10) * Math.PI) / 180;
             const a2 = ((i * 60 + 50) * Math.PI) / 180;
-            const rIn = 26;
-            const rOut = 48;
+            const rIn = 22;
+            const rOut = 41;
             const d = [
               `M ${(cx1 + rIn * Math.cos(a1)).toFixed(1)} ${(cy1 + rIn * Math.sin(a1)).toFixed(1)}`,
               `L ${(cx1 + rOut * Math.cos(a1)).toFixed(1)} ${(cy1 + rOut * Math.sin(a1)).toFixed(1)}`,
@@ -122,9 +127,9 @@ function ChainringBackground() {
               <g key={i}>
                 <path d={d} fill="black" />
                 <circle
-                  cx={cx1 + 52 * Math.cos(bh)}
-                  cy={cy1 + 52 * Math.sin(bh)}
-                  r="2.4"
+                  cx={cx1 + 45 * Math.cos(bh)}
+                  cy={cy1 + 45 * Math.sin(bh)}
+                  r="2.2"
                   fill="black"
                 />
               </g>
@@ -135,12 +140,12 @@ function ChainringBackground() {
         {/* 5 wide cutouts for bottom larger chainring */}
         <mask id={botMaskId}>
           <rect width="254" height="416" fill="white" />
-          <circle cx={cx2} cy={cy2} r="52" fill="black" />
+          <circle cx={cx2} cy={cy2} r="44" fill="black" />
           {Array.from({ length: 5 }, (_, i) => {
             const a1 = ((i * 72 + 12) * Math.PI) / 180;
             const a2 = ((i * 72 + 60) * Math.PI) / 180;
-            const rIn = 57;
-            const rOut = 74;
+            const rIn = 49;
+            const rOut = 66;
             const d = [
               `M ${(cx2 + rIn * Math.cos(a1)).toFixed(1)} ${(cy2 + rIn * Math.sin(a1)).toFixed(1)}`,
               `L ${(cx2 + rOut * Math.cos(a1)).toFixed(1)} ${(cy2 + rOut * Math.sin(a1)).toFixed(1)}`,
@@ -153,9 +158,9 @@ function ChainringBackground() {
               <g key={i}>
                 <path d={d} fill="black" />
                 <circle
-                  cx={Number((cx2 + 64 * Math.cos(bh)).toFixed(3))}
-                  cy={Number((cy2 + 64 * Math.sin(bh)).toFixed(3))}
-                  r="2.8"
+                  cx={Number((cx2 + 57 * Math.cos(bh)).toFixed(3))}
+                  cy={Number((cy2 + 57 * Math.sin(bh)).toFixed(3))}
+                  r="2.6"
                   fill="black"
                 />
               </g>
@@ -165,8 +170,8 @@ function ChainringBackground() {
       </defs>
 
       {/* Static chainrings */}
-      <path d={topGear} fill="#2d2f32" mask={`url(#${topMaskId})`} />
-      <path d={botGear} fill="#2d2f32" mask={`url(#${botMaskId})`} />
+      <path d={topGear} fill="#282a2d" opacity="0.88" mask={`url(#${topMaskId})`} />
+      <path d={botGear} fill="#282a2d" opacity="0.88" mask={`url(#${botMaskId})`} />
 
       {/* Continuous figure-8 belt lettering */}
       <text className={styles.beltText}>
@@ -186,28 +191,57 @@ export function SpeakerWheelCard({
   const src = speaker.cutoutImage ?? speaker.image;
 
   return (
-    <div className={styles.cardWrap}>
-      <div className={`${styles.card} ${compact ? styles.cardCompact : ""}`}>
-        {/* Static exact figure-8 chainring + belt text background */}
-        <div className={styles.patternLayer} aria-hidden="true">
-          <ChainringBackground />
-        </div>
-
-        {/* Clean body-outline portrait cutout in front */}
-        <div className={styles.portraitLayer}>
-          {src && (
-            <div className={styles.cutoutWrap}>
-              <Image
-                src={src}
-                alt={speaker.name}
-                fill
-                sizes={compact ? "240px" : "(max-width: 760px) 80vw, 340px"}
-                className={styles.cutoutImg}
-                priority={!compact}
-              />
+    <div className={compact ? styles.cardWrap : styles.cardWrapClassic}>
+      <div className={`${styles.card} ${compact ? styles.cardCompact : styles.cardClassic}`}>
+        {compact ? (
+          <>
+            {/* Clipped card slab with studio lighting & figure-8 chainring background */}
+            <div className={styles.cardSurface} aria-hidden="true">
+              <div className={styles.patternLayer}>
+                <ChainringBackground />
+              </div>
+              <div className={styles.bottomFade} />
             </div>
-          )}
-        </div>
+
+            {/* 3D pop-out portrait cutout rising above the card frame */}
+            <div className={styles.portraitLayer}>
+              {src && (
+                <div className={styles.cutoutWrap}>
+                  <Image
+                    src={src}
+                    alt={speaker.name}
+                    fill
+                    sizes="240px"
+                    className={styles.cutoutImg}
+                  />
+                </div>
+              )}
+            </div>
+          </>
+        ) : (
+          <>
+            {/* Static exact figure-8 chainring + belt text background */}
+            <div className={styles.patternLayer} aria-hidden="true">
+              <ChainringBackground />
+            </div>
+
+            {/* Clean body-outline portrait cutout in front */}
+            <div className={styles.portraitLayerClassic}>
+              {src && (
+                <div className={styles.cutoutWrapClassic}>
+                  <Image
+                    src={src}
+                    alt={speaker.name}
+                    fill
+                    sizes="(max-width: 760px) 80vw, 340px"
+                    className={styles.cutoutImgClassic}
+                    priority
+                  />
+                </div>
+              )}
+            </div>
+          </>
+        )}
       </div>
 
       {!hideCaption && (

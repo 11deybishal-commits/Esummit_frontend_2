@@ -74,9 +74,12 @@ export function IndustryPartnersSection({ shutterState = "open" }: IndustryPartn
       const rawAngle = 180 + idx * stepDeg - wheelAngle;
       const deltaFromFocus = normalizeAngle(rawAngle - 180);
       const absDelta = Math.abs(deltaFromFocus);
-      const rad = (rawAngle * Math.PI) / 180;
-      const visible = absDelta <= 88;
-      const focusWeight = Math.max(0, 1 - absDelta / 72);
+      // Spread visible cards wider along the left arc so 7 cards (1 focal + 3 above + 3 below)
+      // orbit cleanly without overlapping each other or the half-wheel.
+      const visualAngle = 180 + deltaFromFocus * 1.28;
+      const rad = (visualAngle * Math.PI) / 180;
+      const visible = absDelta <= 72;
+      const focusWeight = Math.pow(Math.max(0, 1 - absDelta / 24), 2);
 
       return {
         sponsor,
@@ -142,8 +145,9 @@ export function IndustryPartnersSection({ shutterState = "open" }: IndustryPartn
           aria-label="Rotating film reel of industry partners"
         >
           <div className={styles.activeNameWrap} aria-live="polite">
-            <Link href="/sponsors" className={styles.activePartnerName} key={activeSponsor.id}>
-              {activeSponsor.name}
+            <Link href="/sponsors" className={styles.activePartnerLink} key={activeSponsor.id}>
+              <span className={styles.activePartnerName}>{activeSponsor.name}</span>
+              <span className={styles.activePartnerRule} aria-hidden="true" />
             </Link>
           </div>
 
@@ -165,11 +169,11 @@ export function IndustryPartnersSection({ shutterState = "open" }: IndustryPartn
             {positionedItems.map(({ sponsor, idx, rad, deltaFromFocus, focusWeight, visible }) => {
               if (!visible) return null;
               const isActive = idx === activeIndex;
-              const xPct = Math.cos(rad) * 45;
-              const yPct = Math.sin(rad) * 45;
-              const scale = 0.54 + focusWeight * 0.46;
-              const opacity = 0.35 + focusWeight * 0.65;
-              const tilt = isActive ? 0 : deltaFromFocus * 0.58;
+              const xPct = Math.cos(rad) * 44;
+              const yPct = Math.sin(rad) * 44;
+              const scale = 0.5 + focusWeight * 0.5;
+              const opacity = 0.45 + focusWeight * 0.55;
+              const tilt = isActive ? 0 : deltaFromFocus * 0.62;
 
               return (
                 <button

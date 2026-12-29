@@ -5,7 +5,7 @@
   width: 100%;
   flex-direction: column;
   overflow-x: clip;
-  overflow-y: hidden;
+  overflow-y: visible;
   background: transparent;
   color: #ffffff;
 }
