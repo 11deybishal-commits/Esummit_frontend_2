@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import type { Speaker } from "../data/speakers";
 import { HangingTie } from "./HangingTie";
+import { SpeakerFilmReel } from "./SpeakerFilmReel";
 import type { ShutterState } from "@/features/home/components/HomeHero";
 import styles from "./SpeakersPage.module.css";
 
@@ -156,6 +157,30 @@ export default function SpeakersPage({
       } as CSSProperties)
     : undefined;
 
+  if (home) {
+    return (
+      <section
+        className={`${styles.homeShowcase} ${robotoSlab.className}`}
+        aria-labelledby="speakers-legacy-heading"
+        aria-hidden={shutterState !== "open"}
+        inert={shutterState !== "open"}
+      >
+        <div className={styles.homeLegacyInner}>
+          <div className={styles.homeLegacyHeader}>
+            <h2 id="speakers-legacy-heading" className={styles.redOutlineHeading}>
+              OUR LEGACY
+            </h2>
+            <Link href="/speakers" className={styles.showAllLink}>
+              Meet all speakers ↗
+            </Link>
+          </div>
+
+          <SpeakerFilmReel speakers={speakers} />
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       className={`${home ? styles.homeShowcase : styles.page} ${robotoSlab.className}`}
@@ -209,13 +234,15 @@ export default function SpeakersPage({
                       <span className={styles.stampTag}>{nextSpeaker.tag}</span>
                     </div>
                     <div className={styles.photoFrame}>
-                      <Image
-                        src={nextSpeaker.image}
-                        alt=""
-                        fill
-                        sizes="(max-width: 640px) 84vw, 380px"
-                        className={styles.portrait}
-                      />
+                      {nextSpeaker.image && (
+                        <Image
+                          src={nextSpeaker.image}
+                          alt=""
+                          fill
+                          sizes="(max-width: 640px) 84vw, 380px"
+                          className={styles.portrait}
+                        />
+                      )}
                     </div>
                     <div className={styles.postcardDivider} />
                     <div className={styles.postcardBody}>
@@ -256,14 +283,16 @@ export default function SpeakersPage({
                       </div>
 
                       <div className={styles.photoFrame}>
-                        <Image
-                          src={currentSpeaker.image}
-                          alt={currentSpeaker.name}
-                          fill
-                          sizes="(max-width: 640px) 84vw, 380px"
-                          className={styles.portrait}
-                          priority
-                        />
+                        {currentSpeaker.image && (
+                          <Image
+                            src={currentSpeaker.image}
+                            alt={currentSpeaker.name}
+                            fill
+                            sizes="(max-width: 640px) 84vw, 380px"
+                            className={styles.portrait}
+                            priority
+                          />
+                        )}
                       </div>
 
                       <div className={styles.postcardDivider} aria-hidden="true" />
@@ -365,14 +394,16 @@ export default function SpeakersPage({
                   </div>
 
                   <div className={styles.spotlightPhotoFrame}>
-                    <Image
-                      src={activeSpeaker.image}
-                      alt={activeSpeaker.name}
-                      fill
-                      sizes="(max-width: 760px) 84vw, 320px"
-                      className={styles.portrait}
-                      priority
-                    />
+                    {activeSpeaker.image && (
+                      <Image
+                        src={activeSpeaker.image}
+                        alt={activeSpeaker.name}
+                        fill
+                        sizes="(max-width: 760px) 84vw, 320px"
+                        className={styles.portrait}
+                        priority
+                      />
+                    )}
                   </div>
                 </div>
 

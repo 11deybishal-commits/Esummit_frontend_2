@@ -280,13 +280,21 @@
 
 .heroColumn {
   display: flex;
-  width: min(100%, clamp(18rem, min(44vw, 64svh), 46rem));
+  width: min(100%, clamp(20rem, min(52vw, 72svh), 50rem));
   flex-direction: column;
   align-items: flex-start;
 }
 
-.heroWordmark {
+.wordmarkLockupRow {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(0.45rem, 1vw, 0.9rem);
   width: 100%;
+}
+
+.heroWordmark {
+  flex: 1;
+  min-width: 0;
   overflow: visible;
   opacity: 0;
   transform: translateY(18px);
@@ -295,14 +303,20 @@
     transform 750ms cubic-bezier(0.22, 1, 0.36, 1) 760ms;
 }
 
-.heroYear {
-  margin: -0.04em 0 0 clamp(0.25rem, 1.2vw, 1.25rem);
+.heroYearVertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: clamp(0.25rem, 0.6vw, 0.55rem);
   font-family: var(--font-anybody), sans-serif;
-  font-size: clamp(2.85rem, min(7vw, 10.5svh), 7.25rem);
+  font-size: clamp(1.3rem, min(3.1vw, 4.6svh), 3rem);
   font-weight: 700;
-  font-variation-settings: "wdth" 100;
-  line-height: 1;
-  color: #b65f3c;
+  line-height: 0.92;
+  color: #ffffff;
+  text-shadow:
+    0 0 12px rgba(241, 69, 0, 0.65),
+    0 4px 14px rgba(0, 0, 0, 0.75);
   opacity: 0;
   transform: translateY(18px);
   transition:
@@ -310,37 +324,239 @@
     transform 750ms cubic-bezier(0.22, 1, 0.36, 1) 900ms;
 }
 
-.editionBadge {
-  position: relative;
-  display: inline-flex;
-  width: fit-content;
-  max-width: 100%;
-  min-height: clamp(3.35rem, min(6.5vw, 9.6svh), 6.4rem);
-  align-items: center;
-  justify-content: center;
-  margin-top: clamp(0.45rem, 1.1svh, 0.95rem);
-  margin-left: clamp(0.2rem, 1vw, 1.1rem);
-  padding: clamp(0.48rem, 0.95vw, 0.85rem) clamp(1.35rem, 2.5vw, 2.45rem);
-  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.62));
-  opacity: 0;
-  transform: translateY(20px) scale(0.97);
-  transition:
-    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1) 1040ms,
-    transform 800ms cubic-bezier(0.22, 1, 0.36, 1) 1040ms;
-}
-
 .hero[data-state="opening"] .heroWordmark,
 .hero[data-state="open"] .heroWordmark,
-.hero[data-state="opening"] .heroYear,
-.hero[data-state="open"] .heroYear {
+.hero[data-state="opening"] .heroYearVertical,
+.hero[data-state="open"] .heroYearVertical {
   opacity: 1;
   transform: translateY(0);
 }
 
-.hero[data-state="opening"] .editionBadge,
-.hero[data-state="open"] .editionBadge {
+/* ================= GROUND ZERO: THE GARAGE (CRAZY ROCKING EFFECT) ================= */
+.groundZeroBadge {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin-top: clamp(0.5rem, 1.3svh, 1.1rem);
+  padding: clamp(0.45rem, 0.9vw, 0.7rem) clamp(0.95rem, 1.8vw, 1.5rem) clamp(0.55rem, 1vw, 0.8rem);
+  border-radius: 6px;
+  border: 1.5px solid rgba(255, 76, 36, 0.55);
+  background:
+    linear-gradient(125deg, rgba(22, 14, 14, 0.92) 0%, rgba(12, 13, 16, 0.88) 65%, rgba(42, 14, 10, 0.9) 100%);
+  box-shadow:
+    0 0 26px rgba(241, 69, 0, 0.35),
+    inset 0 1px 0 rgba(255, 224, 180, 0.25),
+    0 14px 28px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0;
+  transform-origin: center left;
+  transform: translateY(20px) scale(0.97);
+  transition:
+    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1) 1040ms,
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1) 1040ms,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.hero[data-state="opening"] .groundZeroBadge,
+.hero[data-state="open"] .groundZeroBadge {
   opacity: 1;
   transform: translateY(0) scale(1);
+  animation: groundZeroRock 4.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) 1.4s infinite;
+}
+
+.groundZeroBadge:hover {
+  border-color: #f4b43a;
+  box-shadow:
+    0 0 42px rgba(241, 69, 0, 0.72),
+    0 0 18px rgba(244, 180, 58, 0.45),
+    inset 0 1px 0 rgba(255, 238, 196, 0.45);
+  animation: groundZeroTurboRev 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite !important;
+}
+
+.gzEnergySweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 90, 0, 0.22) 44%,
+    rgba(255, 212, 112, 0.38) 50%,
+    rgba(255, 90, 0, 0.22) 56%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  animation: gzSweep 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.gzSparks {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 14% 28%, rgba(255, 200, 90, 0.85) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 82% 24%, rgba(255, 95, 30, 0.9) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 68% 76%, rgba(255, 224, 140, 0.8) 0 1.2px, transparent 2px);
+  animation: gzSparkPulse 1.8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.groundZeroText {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: clamp(0.4rem, 0.9vw, 0.75rem);
+  font-family: var(--font-anybody), sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.gzPrefix {
+  font-size: clamp(0.95rem, min(2vw, 3svh), 1.65rem);
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  text-shadow:
+    -2px 0 rgba(255, 60, 0, 0.55),
+    2px 0 rgba(80, 210, 255, 0.4),
+    0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.gzMainWrap {
+  position: relative;
+  display: inline-block;
+}
+
+.gzGlow {
+  position: absolute;
+  inset: 0;
+  font-size: clamp(1.2rem, min(2.7vw, 4svh), 2.3rem);
+  letter-spacing: 0.06em;
+  color: #ff4500;
+  filter: blur(10px);
+  opacity: 0.75;
+  animation: gzNeonFlicker 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.gzMain {
+  position: relative;
+  font-size: clamp(1.2rem, min(2.7vw, 4svh), 2.3rem);
+  letter-spacing: 0.06em;
+  background: linear-gradient(180deg, #ffffff 0%, #ffd584 48%, #ff5a18 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+}
+
+.gzAccentTrack {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff2b2b, #f4b43a, #ff5500);
+  overflow: hidden;
+  box-shadow: 0 0 12px rgba(255, 68, 0, 0.8);
+}
+
+.gzAccentBolt {
+  position: absolute;
+  inset: 0;
+  width: 36%;
+  background: linear-gradient(90deg, transparent, #ffffff, transparent);
+  animation: gzBoltSlide 1.7s linear infinite;
+}
+
+@keyframes groundZeroRock {
+  0%, 72%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) skewX(-6deg);
+  }
+  76% {
+    transform: translate3d(-2px, -2px, 0) rotate(-1.8deg) skewX(-9deg);
+  }
+  80% {
+    transform: translate3d(3px, 1px, 0) rotate(1.6deg) skewX(-4deg);
+  }
+  84% {
+    transform: translate3d(-2px, 1px, 0) rotate(-1.1deg) skewX(-8deg);
+  }
+  88% {
+    transform: translate3d(2px, -1px, 0) rotate(0.9deg) skewX(-5deg);
+  }
+  92% {
+    transform: translate3d(0, 0, 0) rotate(0deg) skewX(-6deg);
+  }
+}
+
+@keyframes groundZeroTurboRev {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-0.8deg) skewX(-7deg) scale(1.03);
+  }
+  25% {
+    transform: translate3d(-3px, -2px, 0) rotate(1.2deg) skewX(-9deg) scale(1.04);
+  }
+  50% {
+    transform: translate3d(3px, 1px, 0) rotate(-1.4deg) skewX(-5deg) scale(1.03);
+  }
+  75% {
+    transform: translate3d(-2px, 2px, 0) rotate(1deg) skewX(-8deg) scale(1.04);
+  }
+}
+
+@keyframes gzSweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  55%, 100% {
+    transform: translateX(140%);
+  }
+}
+
+@keyframes gzSparkPulse {
+  0% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes gzNeonFlicker {
+  0%, 100% {
+    opacity: 0.7;
+    filter: blur(10px);
+  }
+  48% {
+    opacity: 0.95;
+    filter: blur(13px);
+  }
+  52% {
+    opacity: 0.52;
+    filter: blur(8px);
+  }
+  56% {
+    opacity: 0.92;
+    filter: blur(12px);
+  }
+}
+
+@keyframes gzBoltSlide {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(340%);
+  }
 }
 
 .ribbonTeal {
@@ -641,12 +857,17 @@
 @media (prefers-reduced-motion: reduce) {
   .heroMain,
   .heroWordmark,
-  .heroYear,
-  .editionBadge {
+  .heroYearVertical,
+  .groundZeroBadge {
     transition: none;
+    animation: none;
   }
 
-  .heroBackdrop {
+  .heroBackdrop,
+  .gzEnergySweep,
+  .gzSparks,
+  .gzGlow,
+  .gzAccentBolt {
     animation: none;
     transform: none;
   }
@@ -654,4 +875,48 @@
   .garageScene {
     transition: none;
   }
+}
+
+/* Reference desktop hero geometry. */
+@media (min-width: 800px) {
+  .heroMain { align-items: flex-start; padding: clamp(210px, 35svh, 250px) 7% 40px; }
+  .heroColumn { width: min(570px, 58vw); }
+  .wordmarkLockupRow { gap: 0; }
+  .heroYearVertical { font-size: clamp(22px, 2.6vw, 34px); line-height: .9; padding-bottom: 5px; }
+  .groundZeroBadge {
+    margin-top: -3px; padding: 2px 8px 5px;
+    border: 0; background: transparent; box-shadow: none;
+    border-radius: 0; overflow: visible; animation: none !important;
+  }
+  .groundZeroBadge:hover { border: 0; box-shadow: none; animation: none !important; }
+  .gzEnergySweep, .gzSparks { display: none; }
+}
+
+@media (min-width: 800px) {
+  .heroMain { padding-top: clamp(198px, 33svh, 236px); }
+  .groundZeroBadge { margin-top: -16px; }
+  .groundZeroText, .gzPrefix, .gzMain { color: #fff; text-shadow: -2px 2px #c9162e, 2px 2px #111; }
+  .groundZeroBadge .gzGlow { display: none; }
+  .groundZeroBadge .gzAccentTrack { background: #e51e40; box-shadow: none; }
+}
+
+@media (min-width: 800px) {
+  .gzPrefix { font-size: 24px; }
+  .gzMain { font-size: 32px; background: none; -webkit-text-fill-color: #fff; }
+}
+
+.heroArtworkWrap { width: 100%; }
+.heroArtwork { display: block; width: 100%; height: auto; object-fit: fill; }
+@media (min-width: 800px) {
+  .heroColumn { width: min(610px, 60vw); }
+  .heroArtwork { height: clamp(190px, 20vw, 230px); }
+  .heroColumn > div:last-child { margin-top: 8px; }
+}
+@media (max-width: 799px) {
+  .heroArtwork { aspect-ratio: 2.65 / 1; }
+}
+
+@media (min-width: 800px) {
+  .heroColumn { width: clamp(570px, 52vw, 930px); max-width: 100%; }
+  .heroArtwork { height: clamp(195px, 18vw, 315px); }
 }

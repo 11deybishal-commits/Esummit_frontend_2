@@ -81,7 +81,19 @@
 
 .heading {
   margin: 0;
-  line-height: 1;
+  text-align: center;
+  font-family: var(--font-display-wide), sans-serif;
+  font-size: clamp(1.85rem, 4vw, 3.35rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow:
+    -3px 2px 0 #d92626,
+    -1px -1px 0 #141414,
+    1px -1px 0 #141414,
+    1px 1px 0 #141414;
 }
 
 .grid {
@@ -111,18 +123,7 @@
 }
 
 .gearBloom {
-  position: absolute;
-  inset: -55%;
-  opacity: 0;
-  background: radial-gradient(
-    circle at center,
-    rgba(255, 196, 110, 0.25) 0%,
-    rgba(246, 151, 46, 0.11) 36%,
-    transparent 70%
-  );
-  filter: blur(18px);
-  transition: opacity 320ms ease-out;
-  pointer-events: none;
+  display: none;
 }
 
 .centerGearWrap[data-hovered] .gearBloom {
@@ -139,20 +140,20 @@
   transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.centerGearWrap[data-hovered="about"] .centerGearImg {
-  transform: rotate(-52.03deg);
-}
-
-.centerGearWrap[data-hovered="events"] .centerGearImg {
-  transform: rotate(52.03deg);
-}
-
 .centerGearWrap[data-hovered="workshops"] .centerGearImg {
-  transform: rotate(-127.97deg);
+  transform: rotate(0deg);
 }
 
 .centerGearWrap[data-hovered="speakers"] .centerGearImg {
-  transform: rotate(127.97deg);
+  transform: rotate(90deg);
+}
+
+.centerGearWrap[data-hovered="about"] .centerGearImg {
+  transform: rotate(180deg);
+}
+
+.centerGearWrap[data-hovered="events"] .centerGearImg {
+  transform: rotate(-90deg);
 }
 
 .card {
@@ -203,20 +204,7 @@
 }
 
 .hoverHalo {
-  position: absolute;
-  inset: -8% -6% -12%;
-  z-index: 0;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(255, 195, 115, 0.2) 0%,
-    rgba(241, 118, 36, 0.08) 48%,
-    transparent 74%
-  );
-  filter: blur(18px);
-  opacity: 0;
-  transition: opacity 260ms ease-out;
-  pointer-events: none;
+  display: none;
 }
 
 .card[data-focused="true"] .hoverHalo {
@@ -352,8 +340,24 @@
 
 .faceLettering {
   position: absolute;
+  inset: auto 0 -2.2rem 0;
   z-index: 5;
+  text-align: center;
   pointer-events: none;
+}
+
+.clockLabel {
+  display: inline-block;
+  font-family: var(--font-display-wide), sans-serif;
+  font-size: clamp(0.85rem, 1.35vw, 1.15rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow:
+    -2px 1.5px 0 #d92626,
+    -1px -1px 0 #141414,
+    1px 1px 0 #141414;
 }
 
 .faceAbout {
@@ -522,31 +526,60 @@
 @media (min-width: 900px) {
   .section {
     padding-left: clamp(1.25rem, 6vw, 6.5rem);
-    padding-right: clamp(7rem, 26vw, 27rem);
+    padding-right: clamp(7rem, 24vw, 24rem);
   }
 
   .bayMarker {
-    right: clamp(7rem, 26vw, 27rem);
+    right: clamp(7rem, 24vw, 24rem);
   }
 
   .stage {
-    max-width: 40rem;
+    max-width: 58rem;
     margin-inline: auto;
   }
 
+  /* 12, 3, 6, 9 o'clock diamond layout around the full center wheel */
   .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(2.5rem, 5.5svh, 4.25rem) clamp(2rem, 4vw, 4rem);
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: clamp(1.25rem, 2.8svh, 2.5rem) clamp(1.5rem, 3vw, 3rem);
+    align-items: center;
+    justify-items: center;
+  }
+
+  .card[data-clock="top"] {
+    grid-column: 2;
+    grid-row: 1;
+    width: min(100%, 20.5rem);
+  }
+
+  .card[data-clock="left"] {
+    grid-column: 1;
+    grid-row: 2;
+    width: min(100%, 20.5rem);
+    justify-self: end;
   }
 
   .centerGearWrap {
-    position: absolute;
-    top: 50%;
-    left: 50%;
+    grid-column: 2;
+    grid-row: 2;
+    position: relative;
     display: block;
-    width: clamp(6rem, 10vw, 10rem);
+    width: clamp(9.5rem, 15vw, 13.5rem);
     aspect-ratio: 1;
-    transform: translate(-50%, -50%);
+  }
+
+  .card[data-clock="right"] {
+    grid-column: 3;
+    grid-row: 2;
+    width: min(100%, 20.5rem);
+    justify-self: start;
+  }
+
+  .card[data-clock="bottom"] {
+    grid-column: 2;
+    grid-row: 3;
+    width: min(100%, 20.5rem);
   }
 }
 
@@ -595,5 +628,109 @@
   .viewButton,
   .centerGearWrap {
     transition: none;
+  }
+}
+
+
+/* Four toolkit bays around the mechanical clock gear. */
+.section { background: transparent; }
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/images/homepage/toolbox/figma-events.png") center / contain no-repeat;
+  pointer-events: none;
+}
+.card[data-clock="top"]::before,
+.card[data-clock="right"]::before { background-image: url("/images/homepage/toolbox/figma-workshops.png"); }
+.card[data-clock="bottom"]::before { background-image: url("/images/homepage/toolbox/figma-about.png"); }
+.closedAssembly, .backAssembly, .frontAssembly { display: none; }
+@media (min-width: 900px) {
+  .section { min-height: 970px; padding: 120px 3% 90px; }
+  .stage { z-index: 21; max-width: 1320px; }
+  .header { margin-bottom: 14px; }
+  .heading { font-size: clamp(36px, 4vw, 52px); white-space: nowrap; }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 350px) minmax(0, 1fr);
+    grid-template-rows: 255px 230px 255px;
+    align-items: center;
+    justify-items: center;
+    gap: 0 12px;
+    transform: none;
+  }
+  .card,
+  .card[data-clock="top"],
+  .card[data-clock="left"],
+  .card[data-clock="right"],
+  .card[data-clock="bottom"] {
+    width: min(100%, 300px);
+    height: 220px;
+    max-width: none;
+    aspect-ratio: auto;
+    align-self: center;
+    justify-self: center;
+    transform: none;
+  }
+  .card[data-clock="top"] { grid-column: 2; grid-row: 1; width: min(100%, 350px); height: 255px; }
+  .card[data-clock="left"] { grid-column: 1; grid-row: 2; }
+  .card[data-clock="right"] { grid-column: 3; grid-row: 2; }
+  .card[data-clock="bottom"] { grid-column: 2; grid-row: 3; width: min(100%, 310px); height: 235px; }
+  .card[data-revealed="true"],
+  .card[data-clock="left"][data-revealed="true"],
+  .card[data-clock="right"][data-revealed="true"] { transform: none; }
+  .centerGearWrap {
+    position: relative;
+    display: block;
+    grid-column: 2;
+    grid-row: 2;
+    inset: auto;
+    width: clamp(210px, 18vw, 275px);
+    aspect-ratio: 1;
+    transform: none;
+    z-index: 6;
+    align-self: center;
+    justify-self: center;
+  }
+  .card .faceLettering,
+  .card .faceWorkshops,
+  .card .faceEvents,
+  .card .faceSpeakers,
+  .card .faceAbout {
+    inset: auto 0 -21px 0;
+    width: 100%;
+    height: auto;
+    text-align: center;
+    z-index: 7;
+  }
+  .clockLabel {
+    font-size: clamp(19px, 2vw, 28px);
+    color: #f6d8d5;
+    text-shadow: -2px 2px #a92128, 1px 1px #111;
+  }
+  .card[data-clock="top"] .clockLabel { font-size: clamp(25px, 2.5vw, 34px); color: #fff; }
+  .card[data-clock="bottom"] .triggerButton { display: block; }
+  .card[data-open="true"] { z-index: 25; }
+  .card[data-open="true"]::before { filter: brightness(.45); }
+  .card[data-open="true"] .risingPanel { bottom: -45px; z-index: 30; }
+  .triggerButton { inset: 0; }
+}
+@media (max-width: 899px) {
+  .grid { grid-template-columns: 1fr; }
+  .centerGearWrap { display: block; grid-row: 3; width: min(42vw, 190px); }
+  .card[data-clock="bottom"] { grid-row: 5; }
+  .card[data-clock="bottom"] .triggerButton { display: block; }
+  .card[data-clock="bottom"] .faceLettering { inset: auto 0 -24px; width: 100%; height: auto; }
+}
+
+@media (max-width: 899px) {
+  .card .faceLettering,
+  .card .faceWorkshops,
+  .card .faceEvents,
+  .card .faceSpeakers,
+  .card .faceAbout {
+    inset: auto 0 -28px 0;
+    width: 100%;
+    height: auto;
   }
 }

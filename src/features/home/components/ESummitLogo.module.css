@@ -10,7 +10,22 @@
 .logoWrap[data-variant="hero"] {
   width: 100%;
   margin-top: 0;
-  animation: none;
+  animation: heroLogoAmbientGlow 4.2s ease-in-out infinite alternate;
+}
+
+@keyframes heroLogoAmbientGlow {
+  0% {
+    filter:
+      drop-shadow(0 0 10px rgba(255, 255, 255, 0.24))
+      drop-shadow(0 0 24px rgba(241, 69, 0, 0.28))
+      drop-shadow(0 8px 18px rgba(0, 0, 0, 0.68));
+  }
+  100% {
+    filter:
+      drop-shadow(0 0 16px rgba(255, 240, 200, 0.42))
+      drop-shadow(0 0 36px rgba(244, 180, 58, 0.42))
+      drop-shadow(0 10px 22px rgba(0, 0, 0, 0.72));
+  }
 }
 
 @keyframes logoEntrance {

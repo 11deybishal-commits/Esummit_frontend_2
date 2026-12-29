@@ -346,31 +346,24 @@
   .startButton { margin-top: 0.9rem; font-size: clamp(1rem, 4.2vh, 1.5rem); }
 }
 
-.pageDiamondBackdrop {
+.pageGarageBackdrop {
   position: fixed;
-  inset: -10% -4%;
+  inset: 0;
   z-index: 0;
-  background-color: #060607;
-  background-image: url("/images/homepage/toolbox/diamond-plate-bg.jpg");
-  background-size: clamp(320px, 42vw, 560px) auto;
-  background-repeat: repeat;
-  will-change: background-position, filter;
-  animation: diamondBackdropDrift 24s linear infinite;
+  background-color: #050607;
+  background-image:
+    linear-gradient(180deg, rgba(4, 5, 7, 0.45) 0%, rgba(4, 5, 7, 0.18) 40%, rgba(4, 5, 7, 0.65) 100%),
+    radial-gradient(ellipse 80% 70% at 50% 45%, transparent 45%, rgba(0, 0, 0, 0.72) 100%),
+    url("/images/homepage/garage-backdrop.jpg");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
   transition: filter 280ms ease-out;
   pointer-events: none;
 }
 
-@keyframes diamondBackdropDrift {
-  0% {
-    background-position: 0px 0px;
-  }
-  100% {
-    background-position: 140px 240px;
-  }
-}
-
-.pageDiamondBackdrop[data-spotlight="true"] {
-  filter: blur(5px) brightness(0.55);
+.pageGarageBackdrop[data-spotlight="true"] {
+  filter: blur(6px) brightness(0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -429,4 +422,11 @@
   .shutterStage[data-state="opening"] .roller {
     animation: rollerSpinMobile 1250ms ease both;
   }
+}
+
+/* Figma screenshot garage plate: common fixed scene across the home sections. */
+.pageGarageBackdrop {
+  background-image: url("/images/homepage/figma-garage-bg.png");
+  background-size: cover;
+  background-position: center center;
 }

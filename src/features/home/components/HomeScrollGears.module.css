@@ -1,8 +1,8 @@
 .gearsCluster {
-  position: fixed;
+  position: absolute;
   right: 0;
   bottom: 0;
-  z-index: 51;
+  z-index: 6;
   width: clamp(19rem, min(60vw, 52svh), 28rem);
   aspect-ratio: 1;
   overflow: visible;
@@ -35,10 +35,14 @@
   width: 25%;
   aspect-ratio: 1;
   opacity: 0.75;
-  transform: scaleY(-1) rotate(var(--gold-wheel-deg, 0deg));
+  transform: rotate(var(--gold-wheel-deg, 0deg));
   will-change: transform;
   pointer-events: none;
   user-select: none;
+}
+
+.goldGear .gearImage {
+  transform: scaleY(-1);
 }
 
 .largeGear {
@@ -89,6 +93,10 @@
   }
 
   .goldGear {
+    transform: rotate(0deg);
+  }
+
+  .goldGear .gearImage {
     transform: scaleY(-1);
   }
 
@@ -96,3 +104,16 @@
     transform: rotate(116.54deg);
   }
 }
+
+@media (min-width: 800px) {
+  .gearsCluster { width: min(52vw, 570px); right: -3%; bottom: -15%; }
+  .goldGear { width: 25%; left: 12%; top: 1%; opacity: 1; }
+  .largeGear { width: 100%; right: -31%; bottom: -33%; opacity: 1; }
+}
+
+@media (min-width: 800px) {
+  .gearsCluster { right: -9%; }
+  .largeGear { bottom: 0; }
+}
+
+@media (min-width: 800px) { .goldGear { width: 30%; left: 19%; top: -2%; } }

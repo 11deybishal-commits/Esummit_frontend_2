@@ -29,8 +29,9 @@ export function HomeScrollGears({ shutterState, dimmed = false }: HomeScrollGear
         return;
       }
       const scrollY = Math.max(0, window.scrollY);
-      cluster.style.setProperty("--large-wheel-deg", `${(scrollY * 0.025).toFixed(2)}deg`);
-      cluster.style.setProperty("--gold-wheel-deg", `${(-scrollY * 0.075).toFixed(2)}deg`);
+      // Larger wheel rotates anticlockwise (-deg) and smaller wheel rotates clockwise (+deg).
+      cluster.style.setProperty("--large-wheel-deg", `${(-scrollY * 0.045).toFixed(2)}deg`);
+      cluster.style.setProperty("--gold-wheel-deg", `${(scrollY * 0.11).toFixed(2)}deg`);
     }
 
     function handleScroll() {
@@ -59,10 +60,10 @@ export function HomeScrollGears({ shutterState, dimmed = false }: HomeScrollGear
     >
       <div className={styles.goldGear}>
         <Image
-          src="/images/homepage/hero-gear-gold.png"
+          src="/images/homepage/toolbox/center-gear.png"
           alt=""
-          width={1024}
-          height={1024}
+          width={736}
+          height={736}
           priority
           className={styles.gearImage}
         />

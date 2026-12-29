@@ -1,92 +1,37 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRef, useState } from "react";
 import { workshops, workshopPath } from "@/features/events/data/workshops";
 import { useScrollReveal } from "@/features/home/hooks/useScrollReveal";
-import { WorkshopsHeadingWordmark } from "./BlueprintHeadings";
 import type { ShutterState } from "./HomeHero";
 import styles from "./WorkshopsSection.module.css";
-
-interface WorkshopShipment {
-  number: string;
-  code: string;
-  bay: string;
-  title: string;
-  description: string;
-  schedule: string;
-  registrationFee?: string;
-  containerAsset: string;
-  href: string;
-}
-
-const shipments: WorkshopShipment[] = workshops.map((workshop, index) => {
-  const number = String(index + 1).padStart(2, "0");
-  return {
-    number,
-    code: `SHIPMENT // ${number}`,
-    bay: workshop.category,
-    title: workshop.shortTitle,
-    description: workshop.summary,
-    schedule: workshop.date,
-    registrationFee: workshop.registrationFee,
-    containerAsset: workshop.containerAsset,
-    href: workshopPath(workshop.slug),
-  };
-});
 
 interface WorkshopsSectionProps {
   shutterState?: ShutterState;
 }
 
+function getWorkshopEmblem(slug: string) {
+  if (slug === "ai-agent") return { tag: "Microsoft", accent: "MS" };
+  if (slug === "finance") return { tag: "BSE 500 SIMULATOR", accent: "₹5K" };
+  return { tag: "CREATOR PIPELINE", accent: "AI" };
+}
+
 export function WorkshopsSection({ shutterState = "open" }: WorkshopsSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const router = useRouter();
-  const [unpackingId, setUnpackingId] = useState<string | null>(null);
-  const [washActive, setWashActive] = useState(false);
-  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useScrollReveal(sectionRef);
 
-  useEffect(() => {
-    shipments.forEach((shipment) => router.prefetch(shipment.href));
-    function handlePageShow() {
-      setUnpackingId(null);
-      setWashActive(false);
-    }
-    window.addEventListener("pageshow", handlePageShow);
-    return () => {
-      window.removeEventListener("pageshow", handlePageShow);
-      timersRef.current.forEach((timer) => clearTimeout(timer));
-      timersRef.current = [];
-    };
-  }, [router]);
+  const total = workshops.length;
+  const activeWorkshop = workshops[activeIndex] ?? workshops[0];
+  const prevIndex = (activeIndex - 1 + total) % total;
+  const nextIndex = (activeIndex + 1) % total;
+  const prevWorkshop = workshops[prevIndex];
+  const nextWorkshop = workshops[nextIndex];
 
-  function handleUnpack(event: MouseEvent<HTMLAnchorElement>, shipment: WorkshopShipment) {
-    if (
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    ) {
-      return;
-    }
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    event.preventDefault();
-    if (unpackingId) return;
-
-    setUnpackingId(shipment.number);
-
-    const washTimer = setTimeout(() => setWashActive(true), 460);
-    const navTimer = setTimeout(() => router.push(shipment.href), 680);
-    timersRef.current.push(washTimer, navTimer);
-  }
+  const activeEmblem = getWorkshopEmblem(activeWorkshop.slug);
+  const previewHighlights = activeWorkshop.sections[0]?.items.slice(0, 3) ?? [];
 
   return (
     <section
@@ -97,110 +42,128 @@ export function WorkshopsSection({ shutterState = "open" }: WorkshopsSectionProp
       aria-hidden={shutterState !== "open"}
       inert={shutterState !== "open"}
     >
-      <div className={styles.backdrop} aria-hidden="true" />
-      <div className={styles.bayMarker} aria-hidden="true">
-        <span>CARGO BAY / 02</span>
-      </div>
-      <Image
-        src="/images/events/crane-hook.png"
-        alt=""
-        width={1024}
-        height={1280}
-        className={styles.yardHoist}
-        aria-hidden="true"
-      />
-      <div className={styles.portalWash} data-active={washActive} aria-hidden="true" />
-
       <div className={styles.container}>
         <header className={styles.header} data-reveal="">
           <h2 id="workshops-heading" className={styles.heading}>
-            <span className="sr-only">Workshops</span>
-            <WorkshopsHeadingWordmark />
+            WORKSHOPS
           </h2>
         </header>
 
-        <div className={styles.yardStack} data-unpacking={unpackingId !== null}>
-          {shipments.map((shipment) => {
-            const isUnpacking = unpackingId === shipment.number;
+        <div className={styles.showcaseStage} data-reveal="">
+          {/* Left flanking card (Previous workshop) */}
+          <button
+            type="button"
+            className={`${styles.sidePeekCard} ${styles.sidePeekLeft}`}
+            onClick={() => setActiveIndex(prevIndex)}
+            aria-label={`Show previous workshop: ${prevWorkshop.title}`}
+          >
+            <span className={styles.peekIndex}>0{prevIndex + 1}</span>
+            <strong className={styles.peekTitle}>{prevWorkshop.shortTitle}</strong>
+            <span className={styles.peekDate}>{prevWorkshop.date}</span>
+            <span className={styles.peekArrow} aria-hidden="true">←</span>
+          </button>
 
-            return (
-              <article
-                key={shipment.number}
-                className={styles.shipmentRow}
-                data-reveal=""
-                data-active={isUnpacking}
-              >
-                <div className={styles.hoistRail} aria-hidden="true">
-                  <span className={styles.hoistNode}>{shipment.number}</span>
+          {/* Center featured workshop card */}
+          <article className={styles.centerCard} aria-live="polite">
+            <div className={styles.centerTopRow}>
+              <div className={styles.brandTile}>
+                {activeWorkshop.slug === "ai-agent" ? (
+                  <div className={styles.msGridMark} aria-hidden="true">
+                    <span style={{ background: "#f25022" }} />
+                    <span style={{ background: "#7fba00" }} />
+                    <span style={{ background: "#00a4ef" }} />
+                    <span style={{ background: "#ffb900" }} />
+                  </div>
+                ) : (
+                  <span className={styles.emblemCode}>{activeEmblem.accent}</span>
+                )}
+                <span className={styles.brandTileSub}>{activeEmblem.tag}</span>
+              </div>
+
+              <div className={styles.centerTitleBlock}>
+                <span className={styles.sessionTag}>
+                  SESSION 0{activeIndex + 1} / 0{total} • {activeWorkshop.category.toUpperCase()}
+                </span>
+                <h3 className={styles.centerTitle}>{activeWorkshop.slug === "ai-agent" ? "MICROSOFT- BUILD YOUR OWN AGENTIC AI" : activeWorkshop.title}</h3>
+                <p className={styles.centerMeta}>
+                  {activeWorkshop.date}
+                  {activeWorkshop.time && activeWorkshop.time !== "To be decided" ? ` • ${activeWorkshop.time}` : ""}
+                  {" • "}
+                  {activeWorkshop.venue ?? "IIIT Nagpur"}
+                  {activeWorkshop.registrationFee ? ` • ${activeWorkshop.registrationFee}` : ""}
+                </p>
+              </div>
+            </div>
+
+            {/* Boxes area replacing the black placeholder rectangle */}
+            <div className={styles.boxesPanel}>
+              <div className={styles.summaryRow}>
+                <p className={styles.activeSummary}>{activeWorkshop.summary}</p>
+                <div className={styles.activeActions}>
+                  <Link href={workshopPath(activeWorkshop.slug)} className={styles.exploreBtn}>
+                    Explore workshop <span aria-hidden="true">↗</span>
+                  </Link>
                 </div>
+              </div>
 
-                <Link
-                  href={shipment.href}
-                  className={styles.crateLink}
-                  data-unpacking={isUnpacking}
-                  onClick={(event) => handleUnpack(event, shipment)}
-                >
-                  <div className={styles.steelShell} aria-hidden="true">
-                    <div className={styles.cargoInterior}>
-                      <span className={styles.interiorSub}>{shipment.code}</span>
-                      <span className={styles.interiorTitle}>Unpacking Workshops...</span>
+              {previewHighlights.length > 0 && (
+                <div className={styles.highlightBoxes}>
+                  {previewHighlights.map((point, idx) => (
+                    <div key={point} className={styles.highlightBox}>
+                      <span className={styles.boxNumber}>0{idx + 1}</span>
+                      <p>{point}</p>
                     </div>
+                  ))}
+                </div>
+              )}
 
-                    <div className={styles.doorLeft}>
-                      <div className={styles.containerHalfLeft}>
-                        <Image
-                          src={shipment.containerAsset}
-                          alt=""
-                          width={1536}
-                          height={864}
-                          className={styles.containerImage}
-                        />
+              <div className={styles.allWorkshopsGrid} role="tablist" aria-label="Select workshop">
+                {workshops.map((workshop, idx) => {
+                  const selected = idx === activeIndex;
+                  return (
+                    <button
+                      key={workshop.slug}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      onClick={() => setActiveIndex(idx)}
+                      className={`${styles.workshopSelectorBox} ${selected ? styles.workshopSelectorActive : ""}`}
+                    >
+                      <div className={styles.selectorTop}>
+                        <span className={styles.selectorNum}>WORKSHOP 0{idx + 1}</span>
+                        {workshop.registrationFee && (
+                          <span className={styles.selectorFee}>{workshop.registrationFee.replace(" per participant", "")}</span>
+                        )}
                       </div>
-                    </div>
+                      <strong className={styles.selectorName}>{workshop.shortTitle}</strong>
+                      <span className={styles.selectorMeta}>
+                        {workshop.date} • {workshop.venue ?? "IIIT Nagpur"}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </article>
 
-                    <div className={styles.doorRight}>
-                      <div className={styles.containerHalfRight}>
-                        <Image
-                          src={shipment.containerAsset}
-                          alt=""
-                          width={1536}
-                          height={864}
-                          className={styles.containerImage}
-                        />
-                      </div>
-                    </div>
+          {/* Right flanking card (Next workshop) */}
+          <button
+            type="button"
+            className={`${styles.sidePeekCard} ${styles.sidePeekRight}`}
+            onClick={() => setActiveIndex(nextIndex)}
+            aria-label={`Show next workshop: ${nextWorkshop.title}`}
+          >
+            <span className={styles.peekIndex}>0{nextIndex + 1}</span>
+            <strong className={styles.peekTitle}>{nextWorkshop.shortTitle}</strong>
+            <span className={styles.peekDate}>{nextWorkshop.date}</span>
+            <span className={styles.peekArrow} aria-hidden="true">→</span>
+          </button>
+        </div>
 
-                    <div className={styles.steelVignette} />
-                  </div>
-
-                  <div className={styles.placard}>
-                    <span className={`${styles.rivet} ${styles.rivetTl}`} aria-hidden="true" />
-                    <span className={`${styles.rivet} ${styles.rivetTr}`} aria-hidden="true" />
-                    <span className={`${styles.rivet} ${styles.rivetBl}`} aria-hidden="true" />
-                    <span className={`${styles.rivet} ${styles.rivetBr}`} aria-hidden="true" />
-
-                    <div className={styles.placardMeta}>
-                      <span className={styles.manifestCode}>{shipment.code}</span>
-                      <span className={styles.bayTag}>{shipment.bay}</span>
-                    </div>
-
-                    <div className={styles.placardMain}>
-                      <div className={styles.placardText}>
-                        <h3 className={styles.crateTitle}>{shipment.title}</h3>
-                        <p className={styles.crateDescription}>{shipment.description}</p>
-                        {shipment.registrationFee && <p className={styles.crateDescription}>Registration: {shipment.registrationFee}</p>}
-                      </div>
-
-                      <div className={styles.placardAction}>
-                        <span className={styles.scheduleLabel}>{shipment.schedule}</span>
-                        <span className={styles.unpackPill}>UNPACK</span>
-                      </div>
-                    </div>
-                  </div>
-                </Link>
-              </article>
-            );
-          })}
+        <div className={styles.footerLinkRow}>
+          <Link href="/events/workshops" className={styles.viewAllWorkshopsLink}>
+            View all {total} workshops & full curriculum <span aria-hidden="true">↗</span>
+          </Link>
         </div>
       </div>
     </section>

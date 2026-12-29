@@ -1,8 +1,22 @@
 import type { Metadata } from "next";
-import { Anton, Anybody, Archivo_Black, Cuprum, Playfair_Display } from "next/font/google";
+import { Anton, Anybody, Archivo_Black, Cuprum, Orbitron, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import { RouteShutter } from "@/components/layout/RouteShutter";
 import { site } from "@/config/site";
 import "./globals.css";
+
+const orbitron = Orbitron({
+  weight: ["700", "800", "900"],
+  subsets: ["latin"],
+  variable: "--font-display-wide",
+  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  weight: ["500", "600", "700", "800"],
+  subsets: ["latin"],
+  variable: "--font-clean-sans",
+  display: "swap",
+});
 
 const archivoBlack = Archivo_Black({
   weight: "400",
@@ -57,7 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${archivoBlack.variable} ${anton.variable} ${anybody.variable} ${cuprum.variable} ${playfairDisplay.variable}`}
+      className={`${archivoBlack.variable} ${anton.variable} ${anybody.variable} ${cuprum.variable} ${playfairDisplay.variable} ${orbitron.variable} ${plusJakarta.variable}`}
     >
       <body>
         <RouteShutter />

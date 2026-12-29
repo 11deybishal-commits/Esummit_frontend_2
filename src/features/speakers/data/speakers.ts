@@ -5,7 +5,9 @@ export interface Speaker {
   company: string;
   edition: string;
   tag: string;
-  image: string;
+  image?: string;
+  cutoutImage?: string;
+  portraitVariant?: "male" | "female";
   shortBio: string;
   about: string[];
   highlights: string[];
@@ -13,6 +15,59 @@ export interface Speaker {
   tapeOffset: string;
   tapeTilt: number;
 }
+
+export const currentSpeakers: Speaker[] = [
+  {
+    slug: "gaurav-taneja",
+    name: "Gaurav Taneja",
+    role: "Flying Beast",
+    company: "CEO - Founder of Beast Life",
+    edition: "E-Summit '27",
+    tag: "Keynote '27",
+    image: "/images/speakers/gaurav-taneja-cutout.png",
+    cutoutImage: "/images/speakers/gaurav-taneja-cutout.png",
+    portraitVariant: "male",
+    shortBio:
+      "Commercial pilot, IIT Kharagpur alumnus, creator behind Flying Beast, and CEO & Founder of Beast Life.",
+    about: [
+      "Gaurav Taneja, widely known as Flying Beast, is a commercial airline captain, IIT Kharagpur Civil Engineering alumnus, and one of India's most influential digital creators.",
+      "He is the CEO and Founder of Beast Life, building a fast-growing nutrition and wellness brand backed by strong community trust and direct-to-consumer execution.",
+    ],
+    highlights: [
+      "CEO & Founder of Beast Life",
+      "Creator behind Flying Beast",
+      "IIT Kharagpur alumnus & commercial pilot",
+    ],
+    tilt: 0,
+    tapeOffset: "18%",
+    tapeTilt: -4,
+  },
+  {
+    slug: "kanika-tekriwal",
+    name: "Kanika Tekriwal",
+    role: "Shark Tank Judge",
+    company: "CEO - Founder of JetSetGo",
+    edition: "E-Summit '27",
+    tag: "Keynote '27",
+    image: "/images/speakers/kanika-tekriwal-cutout.png",
+    cutoutImage: "/images/speakers/kanika-tekriwal-cutout.png",
+    portraitVariant: "female",
+    shortBio:
+      "Aviation entrepreneur, Shark Tank India judge, and CEO & Founder of JetSetGo transforming private aviation in India.",
+    about: [
+      "Kanika Tekriwal is an Indian entrepreneur and investor who founded JetSetGo, India's pioneering private aviation marketplace and aircraft management company.",
+      "Recognized globally among Forbes 30 Under 30 and featured as a Shark on Shark Tank India, she champions bold execution, resilience, and building in capital-intensive industries.",
+    ],
+    highlights: [
+      "CEO & Founder of JetSetGo",
+      "Shark Tank India Judge",
+      "Pioneer in India's private aviation industry",
+    ],
+    tilt: 0,
+    tapeOffset: "48%",
+    tapeTilt: 4,
+  },
+];
 
 export const speakers: Speaker[] = [
   {
@@ -23,6 +78,7 @@ export const speakers: Speaker[] = [
     edition: "E-Summit",
     tag: "EdTech & AI",
     image: "/images/speakers/shridhar-mankar.webp",
+    cutoutImage: "/images/speakers/shridhar-mankar-cutout.png",
     shortBio:
       "Engineer, TEDx speaker, podcaster, and creator of 5 Minutes Engineering, simplifying computer science and AI for students across India.",
     about: [
@@ -47,6 +103,7 @@ export const speakers: Speaker[] = [
     edition: "E-Summit",
     tag: "EdTech Founder",
     image: "/images/speakers/vineet-khatri.webp",
+    cutoutImage: "/images/speakers/vineet-khatri-cutout.png",
     shortBio:
       "IIT Roorkee alumnus, author, and founder of ATP STAR—building scalable online and Kota-based prep for IIT-JEE and NEET aspirants.",
     about: [
@@ -71,6 +128,7 @@ export const speakers: Speaker[] = [
     edition: "E-Summit",
     tag: "FinTech & Media",
     image: "/images/speakers/anmol-sharma.webp",
+    cutoutImage: "/images/speakers/anmol-sharma-cutout.png",
     shortBio:
       "Financial content creator (@financebyanmoll), founder of Finlight, and NIT Jalandhar alumnus breaking down markets and business strategy.",
     about: [
@@ -95,6 +153,7 @@ export const speakers: Speaker[] = [
     edition: "E-Summit",
     tag: "Engineering Ed",
     image: "/images/speakers/sandesh-tikle.webp",
+    cutoutImage: "/images/speakers/sandesh-tikle-cutout.png",
     shortBio:
       "Veteran engineering educator with 25+ years of teaching experience and founder of Tikle's Academy, reaching over a million learners.",
     about: [
@@ -119,6 +178,7 @@ export const speakers: Speaker[] = [
     edition: "E-Summit",
     tag: "Industry & ESG",
     image: "/images/speakers/suhas-buddhe.webp",
+    cutoutImage: "/images/speakers/suhas-buddhe-cutout.png",
     shortBio:
       "Environmental scientist, industrial leader in Nagpur, and MD of Biocare India—associated with VIA and IIM Nagpur's incubation ecosystem.",
     about: [
@@ -143,6 +203,7 @@ export const speakers: Speaker[] = [
     edition: "E-Summit",
     tag: "Academia & Cloud",
     image: "/images/speakers/purushottam-assudani.webp",
+    cutoutImage: "/images/speakers/purushottam-assudani-cutout.png",
     shortBio:
       "Computer science academic and researcher specializing in cloud computing, distributed systems, and operating systems in Nagpur.",
     about: [
@@ -167,6 +228,7 @@ export const speakers: Speaker[] = [
     edition: "E-Summit",
     tag: "DeepTech & D2C",
     image: "/images/speakers/deepthi-nathala.webp",
+    cutoutImage: "/images/speakers/deepthi-nathala-cutout.png",
     shortBio:
       "IIT Madras alumna, Shark Tank India pitcher, and founder of Hecoll—engineering protective sustainable textiles with nanotechnology.",
     about: [
@@ -191,6 +253,7 @@ export const speakers: Speaker[] = [
     edition: "E-Summit",
     tag: "VLSI & Semiconductors",
     image: "/images/speakers/bhupendra-singh-reniwal.webp",
+    cutoutImage: "/images/speakers/bhupendra-singh-reniwal-cutout.png",
     shortBio:
       "Assistant Professor at IIT Jodhpur, former Intel, IBM & UST Global semiconductor engineer, and SIRE-2022 Fellow specializing in FinFET memory, STTRAMs, and AI hardware accelerators.",
     about: [
@@ -211,3 +274,5 @@ export const speakers: Speaker[] = [
     tapeTilt: -7,
   },
 ];
+
+export const allSpeakers: Speaker[] = [...currentSpeakers, ...speakers];

@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, type RefObject } from "react";
+import { useRef, type RefObject } from "react";
+import { CountdownTimer } from "./CountdownTimer";
 import Image from "next/image";
-import { ESummitLogo } from "./ESummitLogo";
+import { HomeScrollGears } from "./HomeScrollGears";
 import styles from "./HomeHero.module.css";
 
 export type ShutterState = "closed" | "opening" | "open";
@@ -10,43 +11,11 @@ export type ShutterState = "closed" | "opening" | "open";
 interface HomeHeroProps {
   shutterState?: ShutterState;
   headingRef?: RefObject<HTMLHeadingElement | null>;
+  dimmed?: boolean;
 }
 
-export function HomeHero({ shutterState = "open", headingRef }: HomeHeroProps) {
+export function HomeHero({ shutterState = "open", headingRef, dimmed = false }: HomeHeroProps) {
   const heroRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const hero = heroRef.current;
-    if (!hero) return;
-
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-
-    function updateScrollMotion() {
-      frame = 0;
-      if (!hero) return;
-      if (motionQuery.matches) {
-        hero.style.setProperty("--hero-bg-shift", "0px");
-        return;
-      }
-      const scrollY = Math.max(0, window.scrollY);
-      hero.style.setProperty("--hero-bg-shift", `${Math.min(scrollY * 0.14, 120).toFixed(2)}px`);
-    }
-
-    function handleScroll() {
-      if (!frame) frame = requestAnimationFrame(updateScrollMotion);
-    }
-
-    updateScrollMotion();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    motionQuery.addEventListener("change", updateScrollMotion);
-
-    return () => {
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", handleScroll);
-      motionQuery.removeEventListener("change", updateScrollMotion);
-    };
-  }, []);
 
   return (
     <section
@@ -57,61 +26,25 @@ export function HomeHero({ shutterState = "open", headingRef }: HomeHeroProps) {
       aria-hidden={shutterState !== "open"}
       inert={shutterState !== "open"}
     >
-      <div className={styles.heroBackdrop} aria-hidden="true" />
-      <div className={styles.garageScene} aria-hidden="true">
-        <div className={styles.workLamp}>
-          <span className={styles.lampCord} />
-          <span className={styles.lampShade} />
-          <span className={styles.lampBeam} />
-        </div>
-        <Image
-          src="/images/homepage/garage-tool-wall.svg"
-          alt=""
-          width={560}
-          height={600}
-          className={styles.toolWall}
-        />
-      </div>
+      <HomeScrollGears shutterState={shutterState} dimmed={dimmed} />
       <div id="hero-content" className={styles.heroMain}>
         <div className={styles.heroColumn}>
           <h1 id="home-heading" ref={headingRef} tabIndex={-1} className="sr-only">
-            E-Summit 2027 — The Garage Edition
+            E-Summit 2027 — Ground Zero: The Garage
           </h1>
 
-          <div className={styles.heroWordmark}>
-            <ESummitLogo variant="hero" />
+          <div className={styles.heroArtworkWrap}>
+            <Image
+              src="/images/homepage/hero-esummit-reference.png"
+              alt="E-Summit 2027 ? Ground Zero: The Garage"
+              width={1895}
+              height={800}
+              className={styles.heroArtwork}
+              priority
+            />
           </div>
 
-          <p className={styles.heroYear} aria-hidden="true">
-            2027
-          </p>
-
-          <div className={styles.editionBadge} aria-hidden="true">
-            <div className={styles.ribbonTeal}>
-              <span className={styles.tealStripesLeft} />
-              <span className={styles.tealStripesRight} />
-            </div>
-
-            <div className={styles.ribbonGold}>
-              <span className={styles.goldSheen} />
-              <span className={styles.goldInnerFrame} />
-              <span className={`${styles.rivet} ${styles.rivetTl}`} />
-              <span className={`${styles.rivet} ${styles.rivetTr}`} />
-              <span className={`${styles.rivet} ${styles.rivetBl}`} />
-              <span className={`${styles.rivet} ${styles.rivetBr}`} />
-            </div>
-
-            <p className={styles.editionText}>
-              <span className={styles.editionWord}>The</span>
-              <span className={styles.garageHousing}>
-                <span className={styles.garageGlow} aria-hidden="true">
-                  GARAGE
-                </span>
-                <span className={styles.garageWord}>GARAGE</span>
-              </span>
-              <span className={styles.editionWord}>edition</span>
-            </p>
-          </div>
+          <CountdownTimer />
         </div>
       </div>
     </section>

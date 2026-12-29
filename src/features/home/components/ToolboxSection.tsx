@@ -4,12 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useScrollReveal } from "@/features/home/hooks/useScrollReveal";
-import { AirPressureStation } from "./AirPressureStation";
-import { GlanceHeadingWordmark } from "./BlueprintHeadings";
 import type { ShutterState } from "./HomeHero";
 import styles from "./ToolboxSection.module.css";
 
 type ToolboxId = "about" | "events" | "workshops" | "speakers";
+type ClockPosition = "top" | "right" | "bottom" | "left";
 
 interface ToolboxItem {
   id: ToolboxId;
@@ -18,6 +17,8 @@ interface ToolboxItem {
   href: string;
   ctaLabel: string;
   side: "left" | "right";
+  clockPosition: ClockPosition;
+  scrollTargetId?: string;
   faceAsset: string;
   faceClassName: string;
 }
@@ -41,14 +42,15 @@ export function ToolboxSection({
 
   const items: ToolboxItem[] = [
     {
-      id: "about",
-      title: "ABOUT ESUMMIT",
-      description: "Get to know more about ESummit!",
-      href: "/about",
-      ctaLabel: "ABOUT",
+      id: "workshops",
+      title: "WORKSHOPS",
+      description: "Get to know about various workshops conducted in ESummit’27",
+      href: "/events/workshops",
+      ctaLabel: "ALL WORKSHOPS",
       side: "left",
-      faceAsset: "/images/homepage/toolbox/face-about.svg",
-      faceClassName: styles.faceAbout,
+      clockPosition: "top",
+      faceAsset: "/images/homepage/toolbox/face-workshops.svg",
+      faceClassName: styles.faceWorkshops,
     },
     {
       id: "events",
@@ -56,19 +58,10 @@ export function ToolboxSection({
       description: `Here are the ${eventCount} amazing Events in ESummit’27`,
       href: "/events",
       ctaLabel: "ALL EVENTS",
-      side: "right",
+      side: "left",
+      clockPosition: "left",
       faceAsset: "/images/homepage/toolbox/face-events.svg",
       faceClassName: styles.faceEvents,
-    },
-    {
-      id: "workshops",
-      title: "WORKSHOPS",
-      description: "Get to know about various workshops conducted in ESummit’27",
-      href: "/events/workshops",
-      ctaLabel: "ALL WORKSHOPS",
-      side: "left",
-      faceAsset: "/images/homepage/toolbox/face-workshops.svg",
-      faceClassName: styles.faceWorkshops,
     },
     {
       id: "speakers",
@@ -77,10 +70,32 @@ export function ToolboxSection({
       href: "/speakers",
       ctaLabel: "SPEAKERS",
       side: "right",
+      clockPosition: "right",
       faceAsset: "/images/homepage/toolbox/face-speakers.svg",
       faceClassName: styles.faceSpeakers,
     },
+    {
+      id: "about",
+      title: "ABOUT ESUMMIT",
+      description: "Explore our industry partners & summit legacy.",
+      href: "#industry-partners",
+      ctaLabel: "ABOUT",
+      side: "right",
+      clockPosition: "bottom",
+      scrollTargetId: "industry-partners",
+      faceAsset: "/images/homepage/toolbox/face-about.svg",
+      faceClassName: styles.faceAbout,
+    },
   ];
+
+  function scrollToPartners() {
+    setHoveredId(null);
+    setOpenId(null);
+    const target = document.getElementById("industry-partners");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
 
   useEffect(() => {
     if (!openId) return;
@@ -106,11 +121,6 @@ export function ToolboxSection({
       inert={shutterState !== "open"}
       data-spotlight={spotlightId !== null}
     >
-      <div className={styles.bayMarker} aria-hidden="true">
-        <span>SERVICE BAY / 01</span>
-      </div>
-      <AirPressureStation dimmed={spotlightId !== null} />
-
       <button
         type="button"
         className={styles.scrim}
@@ -123,8 +133,7 @@ export function ToolboxSection({
       <div className={styles.stage}>
         <header className={styles.header} data-reveal="">
           <h2 id="toolbox-heading" className={styles.heading}>
-            <span className="sr-only">Everything at a Glance</span>
-            <GlanceHeadingWordmark />
+            EVERYTHING AT A GLANCE
           </h2>
         </header>
 
@@ -157,6 +166,7 @@ export function ToolboxSection({
               <div
                 key={item.id}
                 className={styles.card}
+                data-clock={item.clockPosition}
                 data-reveal=""
                 data-stagger={index % 2 === 1 ? "right" : "left"}
                 data-focused={isFocused}
@@ -276,22 +286,21 @@ export function ToolboxSection({
                 </div>
 
                 <div className={`${styles.faceLettering} ${item.faceClassName}`} aria-hidden="true">
-                  <Image
-                    src={item.faceAsset}
-                    alt=""
-                    width={405}
-                    height={220}
-                    unoptimized
-                    className={styles.fillContain}
-                  />
+                  <span className={styles.clockLabel}>
+                    {item.clockPosition === "right" ? "SPEAKER SESSIONS" : item.clockPosition === "bottom" ? "ABOUT" : item.title}
+                  </span>
                 </div>
 
                 <button
                   type="button"
                   className={styles.triggerButton}
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  aria-label={`Open ${item.title} toolbox`}
+                  aria-expanded={item.scrollTargetId ? undefined : isOpen}
+                  aria-controls={item.scrollTargetId ? undefined : panelId}
+                  aria-label={
+                    item.scrollTargetId
+                      ? "Scroll to Industry Partners and About E-Summit"
+                      : `Open ${item.title} toolbox`
+                  }
                   onFocus={() => {
                     if (!openId) setHoveredId(item.id);
                   }}
@@ -299,6 +308,10 @@ export function ToolboxSection({
                     if (hoveredId === item.id) setHoveredId(null);
                   }}
                   onClick={() => {
+                    if (item.scrollTargetId) {
+                      scrollToPartners();
+                      return;
+                    }
                     setHoveredId(null);
                     setOpenId(item.id);
                   }}

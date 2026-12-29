@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Speaker } from "../data/speakers";
 import { HangingTie } from "./HangingTie";
+import { SpeakerWheelCard } from "./SpeakerWheelCard";
 import styles from "./SpeakersPage.module.css";
 
 const robotoSlab = Roboto_Slab({
@@ -52,14 +53,18 @@ export function SpeakerDetails({
                 </div>
 
                 <div className={styles.spotlightPhotoFrame}>
-                  <Image
-                    src={speaker.image}
-                    alt={speaker.name}
-                    fill
-                    sizes="(max-width: 760px) 84vw, 320px"
-                    className={styles.portrait}
-                    priority
-                  />
+                  {speaker.image ? (
+                    <Image
+                      src={speaker.image}
+                      alt={speaker.name}
+                      fill
+                      sizes="(max-width: 760px) 84vw, 320px"
+                      className={styles.portrait}
+                      priority
+                    />
+                  ) : (
+                    <SpeakerWheelCard speaker={speaker} hideCaption />
+                  )}
                 </div>
               </div>
 

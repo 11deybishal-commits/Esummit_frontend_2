@@ -1,0 +1,85 @@
+.reelShell {
+  position: relative;
+  width: 100%;
+  border-top: 2px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 11, 13, 0.72);
+  padding: 16px 0;
+  overflow: hidden;
+}
+
+.sprocketTrackTop,
+.sprocketTrackBottom {
+  width: 100%;
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(243, 234, 215, 0.25) 0 14px,
+    transparent 14px 32px
+  );
+}
+
+.sprocketTrackTop {
+  margin-bottom: 14px;
+}
+
+.sprocketTrackBottom {
+  margin-top: 14px;
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: filmReelScroll 42s linear infinite;
+  will-change: transform;
+}
+
+.reelShell:hover .marqueeTrack,
+.reelShell:focus-within .marqueeTrack {
+  animation-play-state: paused;
+}
+
+.marqueeGroup {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(16px, 2vw, 26px);
+  padding-right: clamp(16px, 2vw, 26px);
+}
+
+.reelItem {
+  display: block;
+  width: clamp(210px, 21vw, 285px);
+  flex-shrink: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.reelItem:focus-visible {
+  outline: 3px solid #f4b43a;
+  outline-offset: 4px;
+}
+
+@keyframes filmReelScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    overflow-x: auto;
+  }
+
+  .marqueeTrack {
+    animation: none;
+  }
+}

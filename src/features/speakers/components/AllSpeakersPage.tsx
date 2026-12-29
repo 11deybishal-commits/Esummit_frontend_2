@@ -1,8 +1,8 @@
 import { Roboto_Slab } from "next/font/google";
-import Image from "next/image";
 import Link from "next/link";
 import type { Speaker } from "../data/speakers";
-import { OurSpeakersWordmark } from "./OurSpeakersWordmark";
+import { SpeakerFilmReel } from "./SpeakerFilmReel";
+import { SpeakerWheelCard } from "./SpeakerWheelCard";
 import styles from "./SpeakersPage.module.css";
 
 const robotoSlab = Roboto_Slab({
@@ -11,75 +11,78 @@ const robotoSlab = Roboto_Slab({
   display: "swap",
 });
 
-function formatIndex(index: number) {
-  return String(index + 1).padStart(2, "0");
+interface AllSpeakersPageProps {
+  currentSpeakers: Speaker[];
+  pastSpeakers: Speaker[];
 }
 
-export function AllSpeakersPage({ speakers }: { speakers: Speaker[] }) {
+export function AllSpeakersPage({ currentSpeakers, pastSpeakers }: AllSpeakersPageProps) {
+  const leftSpeaker = currentSpeakers[0];
+  const rightSpeaker = currentSpeakers[1];
+
   return (
     <section
       className={`${styles.page} ${robotoSlab.className}`}
-      aria-labelledby="all-speakers-heading"
+      aria-labelledby="meet-speakers-heading"
     >
-      <div className={styles.pageDiamondBackdrop} aria-hidden="true" />
+      <div className={styles.pageGridBackdrop} aria-hidden="true" />
       <div className={styles.backdropVignette} aria-hidden="true" />
 
       <div className={styles.allSection}>
-        <header className={styles.allHeader}>
-          <h1 id="all-speakers-heading" className={styles.allTitle}>
-            <span className="sr-only">Our Past Speakers</span>
-            <OurSpeakersWordmark />
+        {/* ================= MEET OUR SPEAKERS (2027) ================= */}
+        <header className={styles.meetHeader}>
+          <h1 id="meet-speakers-heading" className={styles.redOutlineHeading}>
+            MEET OUR SPEAKERS
           </h1>
         </header>
 
-        <ul className={styles.simpleGrid} aria-label="Our past speakers">
-          {speakers.map((speaker, index) => (
-            <li key={speaker.slug} className={styles.simpleItem}>
-              <Link href={`/speakers/${speaker.slug}`} className={styles.simpleCard}>
-                <span className={styles.simpleCardShadow} aria-hidden="true" />
-                <span className={styles.simpleCardTape} aria-hidden="true" />
+        {leftSpeaker && rightSpeaker && (
+          <div className={styles.meetSpeakersStage}>
+            <div className={`${styles.featuredSideInfo} ${styles.featuredSideLeft}`}>
+              <h2 className={styles.featuredSpeakerName}>{leftSpeaker.name}</h2>
+              <p className={styles.featuredSpeakerRole}>{leftSpeaker.role}</p>
+              <p className={styles.featuredSpeakerCompany}>{leftSpeaker.company}</p>
+            </div>
 
-                <div className={styles.simpleCardBody}>
-                  <span className={`${styles.cardBracket} ${styles.cardBracketTl}`} aria-hidden="true" />
-                  <span className={`${styles.cardBracket} ${styles.cardBracketTr}`} aria-hidden="true" />
-                  <span className={`${styles.cardBracket} ${styles.cardBracketBl}`} aria-hidden="true" />
-                  <span className={`${styles.cardBracket} ${styles.cardBracketBr}`} aria-hidden="true" />
-
-                  <div className={styles.simpleMeta}>
-                    <span className={styles.stampIndex}>NO. {formatIndex(index)}</span>
-                    <span className={styles.stampTag}>{speaker.tag}</span>
-                  </div>
-
-                  <div className={styles.simplePhotoFrame}>
-                    <Image
-                      src={speaker.image}
-                      alt={speaker.name}
-                      fill
-                      sizes="(max-width: 600px) 84vw, (max-width: 1000px) 28vw, 260px"
-                      className={styles.portrait}
-                    />
-                  </div>
-
-                  <div className={styles.simpleDivider} aria-hidden="true" />
-
-                  <div className={styles.simpleInfo}>
-                    <h2 className={styles.simpleName}>{speaker.name}</h2>
-                    <p className={styles.simpleRole}>
-                      {speaker.role} · {speaker.company}
-                    </p>
-                  </div>
-
-                  <div className={styles.simpleFooter}>
-                    <span>VIEW DOSSIER</span>
-                    <span className={styles.simpleArrow} aria-hidden="true">
-                      ↗
-                    </span>
-                  </div>
-                </div>
+            <div className={styles.featuredCardsPair}>
+              <Link
+                href={`/speakers/${leftSpeaker.slug}`}
+                className={styles.featuredCardLink}
+                aria-label={`${leftSpeaker.name} — ${leftSpeaker.company}`}
+              >
+                <SpeakerWheelCard speaker={leftSpeaker} hideCaption />
               </Link>
-            </li>
-          ))}
-        </ul>
+
+              <Link
+                href={`/speakers/${rightSpeaker.slug}`}
+                className={styles.featuredCardLink}
+                aria-label={`${rightSpeaker.name} — ${rightSpeaker.company}`}
+              >
+                <SpeakerWheelCard speaker={rightSpeaker} hideCaption />
+              </Link>
+            </div>
+
+            <div className={`${styles.featuredSideInfo} ${styles.featuredSideRight}`}>
+              <h2 className={styles.featuredSpeakerName}>{rightSpeaker.name}</h2>
+              <p className={styles.featuredSpeakerRole}>{rightSpeaker.role}</p>
+              <p className={styles.featuredSpeakerCompany}>{rightSpeaker.company}</p>
+            </div>
+          </div>
+        )}
+
+        {/* ================= PAST SPEAKERS FILM REEL ================= */}
+        <section className={styles.pastSpeakersSection} aria-labelledby="past-speakers-heading">
+          <header className={styles.pastHeader}>
+            <h2 id="past-speakers-heading" className={styles.redOutlineHeading}>
+              PAST SPEAKERS
+            </h2>
+            <p className={styles.pastSubline}>
+              Entrepreneurs, educators, and industry leaders who shaped earlier editions of E-Summit at IIIT Nagpur.
+            </p>
+          </header>
+
+          <SpeakerFilmReel speakers={pastSpeakers} />
+        </section>
       </div>
     </section>
   );

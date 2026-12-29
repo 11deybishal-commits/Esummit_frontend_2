@@ -2,9 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { publicNavigation } from "@/config/navigation";
 import { markHomeEntered } from "@/features/home/state/shutter";
+import { ESummitLogo } from "@/features/home/components/ESummitLogo";
 import styles from "./Navbar.module.css";
 
 const primaryLinks = publicNavigation.filter(({ href }) =>
@@ -17,9 +19,20 @@ function isRouteActive(pathname: string, href: string) {
 
 export function Navbar() {
   const pathname = usePathname() || "/";
+  const isHome = pathname === "/";
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 40);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  const links = isHome
+    ? ["/", "/events", "/speakers", "/sponsors"].map((href) => publicNavigation.find((item) => item.href === href)!)
+    : primaryLinks;
 
   return (
-    <header className={`site-navbar ${styles.headerWrap}`}>
+    <header className={`site-navbar ${styles.headerWrap} ${isHome ? styles.homeHeader : ""}`} data-scrolled={scrolled}>
       <a href="#main" className={styles.skip}>
         Skip to content
       </a>
@@ -36,6 +49,11 @@ export function Navbar() {
             }
           }}
         >
+          {isHome && (
+            <span className={styles.summitLogo}>
+              <ESummitLogo variant="hero" />
+            </span>
+          )}
           <span className={styles.cellLogo}>
             <Image
               src="/images/events/e-cell-logo.png"
@@ -48,7 +66,7 @@ export function Navbar() {
         </Link>
 
         <nav id="primary-navigation" className={styles.nav} aria-label="Main navigation">
-          {primaryLinks.map(({ href, label }) => {
+          {links.map(({ href, label }) => {
             const active = isRouteActive(pathname, href);
             return (
               <Link
@@ -61,10 +79,9 @@ export function Navbar() {
               </Link>
             );
           })}
-          <Link href="/register" className={styles.registerLink}>
-            Register
-          </Link>
+          {!isHome && <Link href="/register" className={styles.registerLink}>Register</Link>}
         </nav>
+        {isHome && <Link href="/register" className={styles.registerLink}>Register</Link>}
       </div>
     </header>
   );

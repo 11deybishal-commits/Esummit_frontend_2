@@ -81,6 +81,18 @@
   white-space: nowrap;
 }
 
+.pageGridBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: #07080a;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
 .pageDiamondBackdrop {
   position: fixed;
   inset: -10% -4%;
@@ -1290,6 +1302,189 @@
     grid-template-columns: 1fr;
     max-width: 340px;
     margin: 0 auto;
+  }
+}
+
+/* ================= HOME OUR LEGACY FILM REEL ================= */
+.homeLegacyInner {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 3.5svh, 2.75rem);
+}
+
+.homeLegacyHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+/* ================= RED-OUTLINED INDUSTRIAL HEADING ================= */
+.redOutlineHeading {
+  margin: 0;
+  font-family: var(--font-display-wide), sans-serif;
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow:
+    -3px 2px 0 #d92626,
+    -1px -1px 0 #141414,
+    1px -1px 0 #141414,
+    1px 1px 0 #141414;
+}
+
+/* ================= /speakers MEET OUR SPEAKERS + PAST SPEAKERS ================= */
+.meetHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(2rem, 4.2vw, 3.25rem);
+}
+
+.meetSpeakersStage {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.72fr) minmax(0, 1.55fr) minmax(170px, 0.72fr);
+  align-items: center;
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  margin-bottom: clamp(4rem, 7vw, 6rem);
+}
+
+.featuredSideInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.featuredSideLeft {
+  text-align: left;
+  align-items: flex-start;
+  justify-self: end;
+  max-width: 240px;
+}
+
+.featuredSideRight {
+  text-align: left;
+  align-items: flex-start;
+  justify-self: start;
+  max-width: 240px;
+}
+
+.featuredSpeakerName {
+  margin: 0;
+  font-family: var(--font-anybody), sans-serif;
+  font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.featuredSpeakerRole {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-cuprum), sans-serif;
+  font-size: clamp(0.88rem, 1.05vw, 1rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.featuredSpeakerCompany {
+  margin: 0;
+  font-family: var(--font-cuprum), sans-serif;
+  font-size: clamp(0.85rem, 1vw, 0.96rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.featuredSpeakerLink {
+  margin-top: 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f3ead7;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(244, 180, 58, 0.55);
+  padding-bottom: 2px;
+}
+
+.featuredSpeakerLink:hover {
+  color: #f4b43a;
+  border-bottom-color: #f4b43a;
+}
+
+.featuredCardsPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+
+.featuredCardLink {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.featuredCardLink:focus-visible {
+  outline: 3px solid #f4b43a;
+  outline-offset: 6px;
+}
+
+.pastSpeakersSection {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.pastHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.7rem;
+}
+
+.pastSubline {
+  margin: 0;
+  max-width: 54ch;
+  color: rgba(243, 234, 215, 0.76);
+  font-family: var(--font-cuprum), sans-serif;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 960px) {
+  .meetSpeakersStage {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .featuredSideLeft,
+  .featuredSideRight {
+    text-align: center;
+    align-items: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .featuredCardsPair {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+    margin: 0 auto;
+    width: 100%;
   }
 }
 
