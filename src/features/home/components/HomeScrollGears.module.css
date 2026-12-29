@@ -35,7 +35,7 @@
   width: 25%;
   aspect-ratio: 1;
   opacity: 0.75;
-  transform: rotate(var(--gold-wheel-deg, 0deg));
+  animation: spinClockwise 18s linear infinite;
   will-change: transform;
   pointer-events: none;
   user-select: none;
@@ -53,10 +53,28 @@
   width: 100%;
   aspect-ratio: 1;
   opacity: 0.4;
-  transform: rotate(calc(116.54deg + var(--large-wheel-deg, 0deg)));
+  animation: spinCounterClockwise 38s linear infinite;
   will-change: transform;
   pointer-events: none;
   user-select: none;
+}
+
+@keyframes spinClockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinCounterClockwise {
+  from {
+    transform: rotate(116.54deg);
+  }
+  to {
+    transform: rotate(-243.46deg);
+  }
 }
 
 .gearImage {
@@ -93,6 +111,7 @@
   }
 
   .goldGear {
+    animation: none;
     transform: rotate(0deg);
   }
 
@@ -101,6 +120,7 @@
   }
 
   .largeGear {
+    animation: none;
     transform: rotate(116.54deg);
   }
 }
