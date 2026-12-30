@@ -859,7 +859,7 @@ export const domainBranches: DomainBranch[] = [
       {
         id: "bishal-dey",
         name: "Bishal",
-        roleLabel: "Senior Coordinator",
+        roleLabel: "Senior Member",
         rank: "SRC",
         subtitle: "Web & App",
         image: "/team/bishal-portrait.webp",
@@ -872,7 +872,7 @@ export const domainBranches: DomainBranch[] = [
       {
         id: "aditya-singh",
         name: "Aditya Singh",
-        roleLabel: "Senior Coordinator",
+        roleLabel: "Senior Member",
         rank: "SRC",
         subtitle: "Web & App",
         image: "/team/aditya%20Singh.webp",

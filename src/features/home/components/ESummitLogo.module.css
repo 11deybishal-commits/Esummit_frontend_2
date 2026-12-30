@@ -102,52 +102,61 @@
 
 /* Exact non-overlapping puzzle-piece slices of esummit-2027-logo.png */
 .clipE {
-  clip-path: polygon(0% 0%, 20.33% 0%, 20.33% 100%, 0% 100%);
+  clip-path: polygon(0% 0%, 21.51% 0%, 21.51% 100%, 0% 100%);
 }
 
 .clipS {
-  clip-path: polygon(20.33% 15%, 31.2% 15%, 31.2% 35.12%, 40.24% 35.12%, 40.24% 100%, 20.33% 100%);
+  clip-path: polygon(21.51% 15%, 31.2% 15%, 31.2% 35.12%, 40.45% 35.12%, 40.45% 100%, 21.51% 100%);
 }
 
 .clipCrane {
-  clip-path: polygon(20.33% 0%, 60.5% 0%, 60.5% 35.12%, 31.2% 35.12%, 31.2% 15%, 20.33% 15%);
+  clip-path: polygon(
+    21.51% 0%,
+    61.2% 0%,
+    61.2% 21.11%,
+    57.45% 21.11%,
+    57.45% 35.12%,
+    31.2% 35.12%,
+    31.2% 15%,
+    21.51% 15%
+  );
 }
 
 .clipUContainer {
-  clip-path: polygon(40.24% 35.12%, 54.45% 35.12%, 54.45% 100%, 40.24% 100%);
+  clip-path: polygon(40.45% 35.12%, 57.45% 35.12%, 57.45% 100%, 40.45% 100%);
 }
 
 .clipMTop {
-  clip-path: polygon(60.5% 0%, 76.88% 0%, 76.88% 60.5%, 54.45% 58%, 54.45% 35.12%, 60.5% 35.12%);
+  clip-path: polygon(57.45% 21.11%, 77.09% 21.11%, 77.09% 60.5%, 57.45% 58%);
 }
 
 .clipMBottom {
-  clip-path: polygon(54.45% 58%, 76.88% 60.5%, 76.88% 100%, 54.45% 100%);
+  clip-path: polygon(57.45% 58%, 77.09% 60.5%, 77.09% 100%, 57.45% 100%);
 }
 
 .clipIDot {
-  clip-path: polygon(76.88% 0%, 80.55% 0%, 80.55% 57.79%, 76.88% 57.79%);
+  clip-path: polygon(77.09% 36.33%, 83.45% 36.33%, 83.45% 59.52%, 77.09% 59.52%);
 }
 
 .clipIStem {
-  clip-path: polygon(76.88% 57.79%, 80.55% 57.79%, 80.55% 100%, 76.88% 100%);
+  clip-path: polygon(77.09% 59.52%, 83.45% 59.52%, 83.45% 100%, 77.09% 100%);
 }
 
 .clipT {
   clip-path: polygon(
-    80.55% 0%,
+    77.09% 0%,
     100% 0%,
-    100% 33.91%,
-    92.06% 33.91%,
-    92.06% 100%,
-    82.99% 100%,
-    82.99% 33.91%,
-    80.55% 33.91%
+    100% 34.78%,
+    92.36% 34.78%,
+    92.36% 100%,
+    83.45% 100%,
+    83.45% 36.33%,
+    77.09% 36.33%
   );
 }
 
 .clipYear {
-  clip-path: polygon(92.06% 33.91%, 100% 33.91%, 100% 100%, 92.06% 100%);
+  clip-path: polygon(92.36% 34.78%, 100% 34.78%, 100% 100%, 92.36% 100%);
 }
 
 /* Interactive hit zones */
@@ -158,14 +167,14 @@
   outline: none;
 }
 
-.hitE { left: 0%; top: 12%; width: 20.33%; height: 88%; }
-.hitS { left: 20.33%; top: 35%; width: 19.91%; height: 65%; }
-.hitCrane { left: 31%; top: 0%; width: 29.5%; height: 35%; }
-.hitU { left: 40.24%; top: 35%; width: 14.21%; height: 65%; }
-.hitM { left: 54.45%; top: 12%; width: 22.43%; height: 88%; }
-.hitI { left: 76.88%; top: 12%; width: 3.67%; height: 88%; }
-.hitT { left: 80.55%; top: 12%; width: 11.51%; height: 88%; }
-.hitYear { left: 92.06%; top: 34%; width: 7.94%; height: 66%; }
+.hitE { left: 0%; top: 12%; width: 21.51%; height: 88%; }
+.hitS { left: 21.51%; top: 35%; width: 18.94%; height: 65%; }
+.hitCrane { left: 31%; top: 0%; width: 30.2%; height: 22%; }
+.hitU { left: 40.45%; top: 35%; width: 17%; height: 65%; }
+.hitM { left: 57.45%; top: 21%; width: 19.64%; height: 79%; }
+.hitI { left: 77.09%; top: 36.33%; width: 6.36%; height: 63.67%; z-index: 11; }
+.hitT { left: 77.09%; top: 12%; width: 22.91%; height: 88%; z-index: 10; }
+.hitYear { left: 92.36%; top: 34.78%; width: 7.64%; height: 65.22%; z-index: 11; }
 
 /* Playful letter animations */
 .animE { transform-origin: 10% 70%; }
