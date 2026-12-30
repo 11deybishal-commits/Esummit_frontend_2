@@ -858,7 +858,7 @@ export const domainBranches: DomainBranch[] = [
       },
       {
         id: "bishal-dey",
-        name: "Bishal",
+        name: "Bishal Dey",
         roleLabel: "Senior Member",
         rank: "SRC",
         subtitle: "Web & App",

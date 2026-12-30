@@ -66,7 +66,7 @@ const memberPair: [DevEntry, DevEntry] = [
   {
     member: {
       id: "dev-bishal",
-      name: "Bishal",
+      name: "Bishal Dey",
       roleLabel: "Member",
       rank: "Lead",
       image: "/team/bishal-portrait.webp",
