@@ -11,38 +11,75 @@ import {
 import { SpeakerStyleMemberCard } from "./SpeakerStyleMemberCard";
 import styles from "./TeamPage.module.css";
 
-const DOMAIN_ORDER_IDS = [
-  "domain-ca",
+const SINGLE_CENTER_DOMAIN_ID = "domain-ca";
+
+const PAIRED_DOMAIN_ORDER_IDS = [
+  // 2-person domains
   "domain-corporate",
-  "domain-decor",
   "domain-design",
+  // 3-person domains
   "domain-events",
   "domain-hospi",
   "domain-logi",
   "domain-marketing",
-  "domain-multimedia",
   "domain-pr",
   "domain-stage-tech",
+  // 5-person domains (3 top + 2 centered below on both sides)
+  "domain-web-app",
+  "domain-decor",
 ];
 
+const FINAL_DOMAIN_ID = "domain-multimedia";
+
 import { HighwayCarSvg } from "./HighwayCarSvg";
+
+function renderDomainMembers(domain: DomainBranch) {
+  if (domain.members.length === 5) {
+    return (
+      <div className={styles.domainStaggeredWrap}>
+        <div className={styles.domainCardsRow}>
+          {domain.members.slice(0, 3).map((member) => (
+            <SpeakerStyleMemberCard key={member.id} member={member} size="domain" />
+          ))}
+        </div>
+        <div className={styles.domainCardsSubRow}>
+          {domain.members.slice(3).map((member) => (
+            <SpeakerStyleMemberCard key={member.id} member={member} size="domain" />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.domainCardsRow}>
+      {domain.members.map((member) => (
+        <SpeakerStyleMemberCard key={member.id} member={member} size="domain" />
+      ))}
+    </div>
+  );
+}
 
 export function TeamHighway() {
   const highwaySectionRef = useRef<HTMLDivElement>(null);
 
-  const orderedDomains: DomainBranch[] = DOMAIN_ORDER_IDS.map((id) =>
+  const singleCenterDomain = domainBranches.find(
+    (d) => d.id === SINGLE_CENTER_DOMAIN_ID,
+  );
+
+  const orderedPairedDomains: DomainBranch[] = PAIRED_DOMAIN_ORDER_IDS.map((id) =>
     domainBranches.find((d) => d.id === id),
   ).filter((d): d is DomainBranch => Boolean(d));
 
-  // First 10 domains alternate Left / Right across the highway; Stage & Tech anchors the finish.
+  // 2-person domains first, then 3-person domains alternate Left / Right across the highway.
   const pairedDomainRows: Array<{ left: DomainBranch; right: DomainBranch }> = [];
-  for (let i = 0; i < 10; i += 2) {
+  for (let i = 0; i < orderedPairedDomains.length; i += 2) {
     pairedDomainRows.push({
-      left: orderedDomains[i],
-      right: orderedDomains[i + 1],
+      left: orderedPairedDomains[i],
+      right: orderedPairedDomains[i + 1],
     });
   }
-  const finalDomain = orderedDomains[10];
+  const finalDomain = domainBranches.find((d) => d.id === FINAL_DOMAIN_ID);
 
   useEffect(() => {
     const highwayEl = highwaySectionRef.current;
@@ -192,13 +229,28 @@ export function TeamHighway() {
             </div>
           </section>
 
-          {/* SECTION 2: DOMAINS (SIDEWAYS LEFT & RIGHT ALONG THE HIGHWAY) */}
+          {/* SECTION 2: DOMAINS (1-PERSON CENTER -> 2-PERSON PAIRS -> 3-PERSON PAIRS -> 5-PERSON END) */}
           <section className={styles.highwayGroup} aria-labelledby="domains-heading">
             <div className={styles.acrossHeadingBar}>
               <h2 id="domains-heading" className={styles.sectionHeading}>
                 DOMAINS
               </h2>
             </div>
+
+            {singleCenterDomain && (
+              <div className={styles.centerHighwayDomain}>
+                <h3 className={styles.domainTitleCenter}>{singleCenterDomain.name}</h3>
+                <div className={styles.centerHighwayCards}>
+                  {singleCenterDomain.members.map((member) => (
+                    <SpeakerStyleMemberCard
+                      key={member.id}
+                      member={member}
+                      size="domain"
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className={styles.sideRowsStack}>
               {pairedDomainRows.map(({ left, right }) => (
@@ -209,30 +261,14 @@ export function TeamHighway() {
                 >
                   <div className={styles.leftLaneDomain}>
                     <h3 className={styles.domainTitle}>{left.name}</h3>
-                    <div className={styles.domainCardsRow}>
-                      {left.members.map((member) => (
-                        <SpeakerStyleMemberCard
-                          key={member.id}
-                          member={member}
-                          size="domain"
-                        />
-                      ))}
-                    </div>
+                    {renderDomainMembers(left)}
                   </div>
 
                   <div className={styles.highwaySpacer} aria-hidden="true" />
 
                   <div className={styles.rightLaneDomain}>
                     <h3 className={styles.domainTitle}>{right.name}</h3>
-                    <div className={styles.domainCardsRow}>
-                      {right.members.map((member) => (
-                        <SpeakerStyleMemberCard
-                          key={member.id}
-                          member={member}
-                          size="domain"
-                        />
-                      ))}
-                    </div>
+                    {renderDomainMembers(right)}
                   </div>
                 </div>
               ))}

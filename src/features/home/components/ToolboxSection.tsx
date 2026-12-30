@@ -291,31 +291,32 @@ export function ToolboxSection({
                   </span>
                 </div>
 
-                <button
-                  type="button"
-                  className={styles.triggerButton}
-                  aria-expanded={item.scrollTargetId ? undefined : isOpen}
-                  aria-controls={item.scrollTargetId ? undefined : panelId}
-                  aria-label={
-                    item.scrollTargetId
-                      ? "Scroll to Industry Partners and Sponsors"
-                      : `Open ${item.title} toolbox`
-                  }
-                  onFocus={() => {
-                    if (!openId) setHoveredId(item.id);
-                  }}
-                  onBlur={() => {
-                    if (hoveredId === item.id) setHoveredId(null);
-                  }}
-                  onClick={() => {
-                    if (item.scrollTargetId) {
-                      scrollToPartners();
-                      return;
-                    }
-                    setHoveredId(null);
-                    setOpenId(item.id);
-                  }}
-                />
+                {item.scrollTargetId ? (
+                  <button
+                    type="button"
+                    className={styles.triggerButton}
+                    aria-label="Scroll to Industry Partners and Sponsors"
+                    onFocus={() => {
+                      if (!openId) setHoveredId(item.id);
+                    }}
+                    onBlur={() => {
+                      if (hoveredId === item.id) setHoveredId(null);
+                    }}
+                    onClick={scrollToPartners}
+                  />
+                ) : (
+                  <Link
+                    href={item.href}
+                    className={styles.triggerButton}
+                    aria-label={`Go to ${item.title}`}
+                    onFocus={() => {
+                      if (!openId) setHoveredId(item.id);
+                    }}
+                    onBlur={() => {
+                      if (hoveredId === item.id) setHoveredId(null);
+                    }}
+                  />
+                )}
               </div>
             );
           })}

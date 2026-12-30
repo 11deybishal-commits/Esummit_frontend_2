@@ -126,15 +126,24 @@
 }
 
 .clipIDot {
-  clip-path: polygon(76.88% 0%, 82.99% 0%, 82.99% 57.79%, 76.88% 57.79%);
+  clip-path: polygon(76.88% 0%, 80.55% 0%, 80.55% 57.79%, 76.88% 57.79%);
 }
 
 .clipIStem {
-  clip-path: polygon(76.88% 57.79%, 82.99% 57.79%, 82.99% 100%, 76.88% 100%);
+  clip-path: polygon(76.88% 57.79%, 80.55% 57.79%, 80.55% 100%, 76.88% 100%);
 }
 
 .clipT {
-  clip-path: polygon(82.99% 0%, 100% 0%, 100% 33.91%, 92.06% 33.91%, 92.06% 100%, 82.99% 100%);
+  clip-path: polygon(
+    80.55% 0%,
+    100% 0%,
+    100% 33.91%,
+    92.06% 33.91%,
+    92.06% 100%,
+    82.99% 100%,
+    82.99% 33.91%,
+    80.55% 33.91%
+  );
 }
 
 .clipYear {
@@ -154,8 +163,8 @@
 .hitCrane { left: 31%; top: 0%; width: 29.5%; height: 35%; }
 .hitU { left: 40.24%; top: 35%; width: 14.21%; height: 65%; }
 .hitM { left: 54.45%; top: 12%; width: 22.43%; height: 88%; }
-.hitI { left: 76.88%; top: 12%; width: 6.11%; height: 88%; }
-.hitT { left: 82.99%; top: 12%; width: 9.07%; height: 88%; }
+.hitI { left: 76.88%; top: 12%; width: 3.67%; height: 88%; }
+.hitT { left: 80.55%; top: 12%; width: 11.51%; height: 88%; }
 .hitYear { left: 92.06%; top: 34%; width: 7.94%; height: 66%; }
 
 /* Playful letter animations */
