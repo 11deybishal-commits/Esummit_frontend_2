@@ -232,6 +232,36 @@
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
 }
 
+.hostDuoRow {
+  display: flex;
+  align-items: stretch;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.hostBadgeCompact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  width: clamp(114px, 11vw, 134px);
+  padding: 0.52rem 0.55rem 0.6rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+}
+
+.hostAvatarWrapCompact {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid rgba(241, 69, 0, 0.8);
+  background: #141518;
+}
+
 .hostAvatarWrap {
   width: 100%;
   aspect-ratio: 1 / 1;

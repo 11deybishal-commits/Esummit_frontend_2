@@ -1,5 +1,8 @@
+"use client";
+
 import { Roboto_Slab } from "next/font/google";
 import Link from "next/link";
+import { useState } from "react";
 import type { Speaker } from "../data/speakers";
 import { SpeakerFilmReel } from "./SpeakerFilmReel";
 import { SpeakerWheelCard } from "./SpeakerWheelCard";
@@ -19,6 +22,10 @@ interface AllSpeakersPageProps {
 export function AllSpeakersPage({ currentSpeakers, pastSpeakers }: AllSpeakersPageProps) {
   const leftSpeaker = currentSpeakers[0];
   const rightSpeaker = currentSpeakers[1];
+  const workshopSpeakers = currentSpeakers.slice(2, 6);
+  const [revealedLeft, setRevealedLeft] = useState(false);
+  const [revealedRight, setRevealedRight] = useState(false);
+  const bothRevealed = revealedLeft && revealedRight;
 
   return (
     <section
@@ -38,57 +45,118 @@ export function AllSpeakersPage({ currentSpeakers, pastSpeakers }: AllSpeakersPa
 
         {leftSpeaker && rightSpeaker && (
           <div className={styles.meetSpeakersStage}>
-            <div className={`${styles.featuredSideInfo} ${styles.featuredSideLeft}`}>
+            <div
+              className={`${styles.featuredSideInfo} ${styles.featuredSideLeft} ${
+                revealedLeft ? styles.featuredSideRevealed : styles.featuredSideHidden
+              }`}
+              aria-hidden={!revealedLeft}
+            >
               <h2 className={styles.featuredSpeakerName}>{leftSpeaker.name}</h2>
               <p className={styles.featuredSpeakerRole}>{leftSpeaker.role}</p>
               <p className={styles.featuredSpeakerCompany}>{leftSpeaker.company}</p>
-              <Link href="/register" className={styles.featuredRegisterBtn}>
+              <Link
+                href="/register"
+                className={styles.featuredRegisterBtn}
+                tabIndex={revealedLeft ? 0 : -1}
+              >
                 Register
               </Link>
             </div>
 
             <div className={styles.featuredCardsPair}>
-              <Link
-                href={`/speakers/${leftSpeaker.slug}`}
-                className={styles.featuredCardLink}
-                aria-label={`${leftSpeaker.name} — ${leftSpeaker.company}`}
-              >
-                <SpeakerWheelCard speaker={leftSpeaker} hideCaption />
-              </Link>
+              {revealedLeft ? (
+                <Link
+                  href={`/speakers/${leftSpeaker.slug}`}
+                  className={styles.featuredCardLink}
+                  aria-label={`${leftSpeaker.name} — ${leftSpeaker.company}`}
+                >
+                  <SpeakerWheelCard speaker={leftSpeaker} hideCaption />
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  className={`${styles.featuredCardLink} ${styles.revealCardBtn}`}
+                  onClick={() => setRevealedLeft(true)}
+                  aria-label="Reveal keynote speaker 1"
+                >
+                  <SpeakerWheelCard speaker={leftSpeaker} hideCaption silhouette />
+                  <span className={styles.revealPrompt}>CLICK TO REVEAL</span>
+                </button>
+              )}
 
-              <Link
-                href={`/speakers/${rightSpeaker.slug}`}
-                className={styles.featuredCardLink}
-                aria-label={`${rightSpeaker.name} — ${rightSpeaker.company}`}
-              >
-                <SpeakerWheelCard speaker={rightSpeaker} hideCaption />
-              </Link>
+              {revealedRight ? (
+                <Link
+                  href={`/speakers/${rightSpeaker.slug}`}
+                  className={styles.featuredCardLink}
+                  aria-label={`${rightSpeaker.name} — ${rightSpeaker.company}`}
+                >
+                  <SpeakerWheelCard speaker={rightSpeaker} hideCaption />
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  className={`${styles.featuredCardLink} ${styles.revealCardBtn}`}
+                  onClick={() => setRevealedRight(true)}
+                  aria-label="Reveal keynote speaker 2"
+                >
+                  <SpeakerWheelCard speaker={rightSpeaker} hideCaption silhouette />
+                  <span className={styles.revealPrompt}>CLICK TO REVEAL</span>
+                </button>
+              )}
             </div>
 
-            <div className={`${styles.featuredSideInfo} ${styles.featuredSideRight}`}>
+            <div
+              className={`${styles.featuredSideInfo} ${styles.featuredSideRight} ${
+                revealedRight ? styles.featuredSideRevealed : styles.featuredSideHidden
+              }`}
+              aria-hidden={!revealedRight}
+            >
               <h2 className={styles.featuredSpeakerName}>{rightSpeaker.name}</h2>
               <p className={styles.featuredSpeakerRole}>{rightSpeaker.role}</p>
               <p className={styles.featuredSpeakerCompany}>{rightSpeaker.company}</p>
-              <Link href="/register" className={styles.featuredRegisterBtn}>
+              <Link
+                href="/register"
+                className={styles.featuredRegisterBtn}
+                tabIndex={revealedRight ? 0 : -1}
+              >
                 Register
               </Link>
             </div>
           </div>
         )}
 
-        {/* ================= PAST SPEAKERS FILM REEL ================= */}
-        <section className={styles.pastSpeakersSection} aria-labelledby="past-speakers-heading">
-          <header className={styles.pastHeader}>
-            <h2 id="past-speakers-heading" className={styles.redOutlineHeading}>
-              PAST SPEAKERS
-            </h2>
-            <p className={styles.pastSubline}>
-              Entrepreneurs, educators, and industry leaders who shaped earlier editions of E-Summit at IIIT Nagpur.
-            </p>
-          </header>
+        {bothRevealed && (
+          <div className={styles.belowStageReveal}>
+            {workshopSpeakers.length > 0 && (
+              <div className={styles.featuredRowFour} aria-label="Featured workshop speakers">
+                {workshopSpeakers.map((speaker) => (
+                  <Link
+                    key={speaker.slug}
+                    href={`/speakers/${speaker.slug}`}
+                    className={styles.featuredCardLink}
+                    aria-label={`${speaker.name} — ${speaker.role}`}
+                  >
+                    <SpeakerWheelCard speaker={speaker} hideCaption={false} />
+                  </Link>
+                ))}
+              </div>
+            )}
 
-          <SpeakerFilmReel speakers={pastSpeakers} />
-        </section>
+            {/* ================= PAST SPEAKERS FILM REEL ================= */}
+            <section className={styles.pastSpeakersSection} aria-labelledby="past-speakers-heading">
+              <header className={styles.pastHeader}>
+                <h2 id="past-speakers-heading" className={styles.redOutlineHeading}>
+                  PAST SPEAKERS
+                </h2>
+                <p className={styles.pastSubline}>
+                  Entrepreneurs, educators, and industry leaders who shaped earlier editions of E-Summit at IIIT Nagpur.
+                </p>
+              </header>
+
+              <SpeakerFilmReel speakers={pastSpeakers} />
+            </section>
+          </div>
+        )}
       </div>
     </section>
   );

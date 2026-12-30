@@ -27,8 +27,8 @@ const DROP_CHOREOGRAPHY: Record<
   merger: { delayMs: 280, startY: "-142vh", driftX: "-38px", tumbleDeg: 15, joltDelayMs: 990 },
   "rebranding-wars": { delayMs: 350, startY: "-124vh", driftX: "42px", tumbleDeg: -13 },
   "startup-street": { delayMs: 440, startY: "-146vh", driftX: "-28px", tumbleDeg: 17, joltDelayMs: 1145 },
+  workshops: { delayMs: 515, startY: "-134vh", driftX: "54px", tumbleDeg: -18, joltDelayMs: 1145 },
   "nagpur-startup": { delayMs: 585, startY: "-148vh", driftX: "-52px", tumbleDeg: 14 },
-  workshops: { delayMs: 740, startY: "-150vh", driftX: "32px", tumbleDeg: -15 },
   arthniti: { delayMs: 810, startY: "-144vh", driftX: "-28px", tumbleDeg: -10 },
   "case-study": { delayMs: 880, startY: "-140vh", driftX: "30px", tumbleDeg: 10 },
 };

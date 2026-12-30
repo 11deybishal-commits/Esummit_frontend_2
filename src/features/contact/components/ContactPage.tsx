@@ -4,7 +4,7 @@ import styles from "./ContactPage.module.css";
 interface ContactMember {
   name: string;
   role: string;
-  phone: string;
+  phone?: string;
   email: string;
   image?: string;
   initials: string;
@@ -15,9 +15,32 @@ const contacts: ContactMember[] = [
     name: "Priya Basumatary",
     role: "General Contact",
     phone: "86381 79305",
-    email: "bt25cse056@iiitn.ac.in",
+    email: "esummit@iiitn.ac.in",
     image: "/images/team/ecell/priya-basumatary.webp",
     initials: "PB",
+  },
+  {
+    name: "Ankit Mehrotra",
+    role: "General Contact",
+    email: "esummit@iiitn.ac.in",
+    image: "/images/team/ecell/ankit-mehrotra.webp",
+    initials: "AM",
+  },
+  {
+    name: "Lakshit Verma",
+    role: "Technical Support",
+    phone: "81078 30244",
+    email: "esummit@iiitn.ac.in",
+    image: "/team/lakshit.webp",
+    initials: "LV",
+  },
+  {
+    name: "Balwant Yadav",
+    role: "Hospitality Team",
+    phone: "81035 41189",
+    email: "bt25ece052@iiitn.ac.in",
+    image: "/images/team/ecell/balwant-yadav.webp",
+    initials: "BY",
   },
   {
     name: "Harshit Soni",
@@ -34,22 +57,6 @@ const contacts: ContactMember[] = [
     email: "bt25csd003@iiitn.ac.in",
     image: "/images/team/ecell/udbhav-rajput.webp",
     initials: "UK",
-  },
-  {
-    name: "Balwant Yadav",
-    role: "Hospitality Team",
-    phone: "81035 41189",
-    email: "bt25ece052@iiitn.ac.in",
-    image: "/images/team/ecell/balwant-yadav.webp",
-    initials: "BY",
-  },
-  {
-    name: "Lakshit Verma",
-    role: "Technical Support",
-    phone: "81078 30244",
-    email: "bt25csh002@iiitn.ac.in",
-    image: "/team/lakshit.webp",
-    initials: "LV",
   },
 ];
 
@@ -87,10 +94,12 @@ export default function ContactPage() {
                 <p className={styles.role}>{contact.role}</p>
 
                 <div className={styles.details}>
-                  <a href={`tel:+91${contact.phone.replace(/\s+/g, "")}`}>
-                    <Phone size={15} aria-hidden="true" />
-                    <span>+91 {contact.phone}</span>
-                  </a>
+                  {contact.phone && (
+                    <a href={`tel:+91${contact.phone.replace(/\s+/g, "")}`}>
+                      <Phone size={15} aria-hidden="true" />
+                      <span>+91 {contact.phone}</span>
+                    </a>
+                  )}
                   <a href={`mailto:${contact.email}`}>
                     <Mail size={15} aria-hidden="true" />
                     <span>{contact.email}</span>

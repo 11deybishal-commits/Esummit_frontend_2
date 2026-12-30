@@ -67,6 +67,99 @@ export const currentSpeakers: Speaker[] = [
     tapeOffset: "48%",
     tapeTilt: 4,
   },
+  {
+    slug: "ankit-jha",
+    name: "Ankit Jha",
+    role: "Founder",
+    company: "DesiAISchool",
+    edition: "E-Summit '27",
+    tag: "Workshop & Keynote '27",
+    image: "/images/speakers/ankit-jha-cutout-v3.png",
+    cutoutImage: "/images/speakers/ankit-jha-cutout-v3.png",
+    portraitVariant: "male",
+    shortBio:
+      "Founder of DesiAISchool building practical AI content pipelines and automation education for creators and students.",
+    about: [
+      "Ankit Jha is the Founder of DesiAISchool, teaching creators and students how to build end-to-end AI workflows for content production and monetisation.",
+    ],
+    highlights: [
+      "Founder, DesiAISchool",
+      "AI Content Creation & Automation Speaker",
+    ],
+    tilt: 0,
+    tapeOffset: "24%",
+    tapeTilt: -3,
+  },
+  {
+    slug: "nandini-sharma",
+    name: "Nandini Sharma",
+    role: "Educator & Entrepreneur",
+    company: "Founder, ThisIsAlaska & 4x TEDx",
+    edition: "E-Summit '27",
+    tag: "Workshop & Keynote '27",
+    image: "/images/speakers/nandini-sharma-cutout-v2.png",
+    cutoutImage: "/images/speakers/nandini-sharma-cutout-v2.png",
+    portraitVariant: "female",
+    shortBio:
+      "DU Gold Medalist, 4x TEDx and Josh Talks speaker, educator, and CEO behind ThisIsAlaska and DesiAISchool with 1M+ followers.",
+    about: [
+      "Nandini Sharma is an educator, entrepreneur, DU Gold Medalist, and 4x TEDx & Josh Talks speaker with a 1M+ community, leading digital ventures across content, AI education, and creator monetisation.",
+    ],
+    highlights: [
+      "Educator & Entrepreneur (1M+ Followers)",
+      "DU Gold Medalist • 4x TEDx & Josh Talks",
+      "CEO, ThisIsAlaska & DesiAISchool",
+    ],
+    tilt: 0,
+    tapeOffset: "54%",
+    tapeTilt: 3,
+  },
+  {
+    slug: "anushri-laddha",
+    name: "Anushri Laddha",
+    role: "Finance Content Creator",
+    company: "IIITN Alumna • 250K+ Subscribers",
+    edition: "E-Summit '27",
+    tag: "Finance Speaker '27",
+    image: "/images/speakers/anushri-laddha-cutout-v2.png",
+    cutoutImage: "/images/speakers/anushri-laddha-cutout-v2.png",
+    portraitVariant: "female",
+    shortBio:
+      "IIIT Nagpur alumna and finance educator helping young professionals build practical money systems and market fluency.",
+    about: [
+      "Anushri Laddha is an IIIT Nagpur alumna from the first graduating batch and a prominent finance content creator with over 250k subscribers, focused on accessible personal finance and investing.",
+    ],
+    highlights: [
+      "Finance Content Creator (250K+ Subscribers)",
+      "IIIT Nagpur First-Batch Alumna",
+    ],
+    tilt: 0,
+    tapeOffset: "32%",
+    tapeTilt: -4,
+  },
+  {
+    slug: "kashish-sharma",
+    name: "Kashish Sharma",
+    role: "Microsoft MVP",
+    company: "Agentic AI & Cloud Technologist",
+    edition: "E-Summit '27",
+    tag: "AI Workshop '27",
+    image: "/images/speakers/kashish-sharma-cutout-v2.png",
+    cutoutImage: "/images/speakers/kashish-sharma-cutout-v2.png",
+    portraitVariant: "female",
+    shortBio:
+      "Microsoft MVP guiding developers and founders from zero to production-ready AI agents on Microsoft Foundry.",
+    about: [
+      "Kashish Sharma is a Microsoft Most Valuable Professional (MVP) specializing in generative AI, Microsoft Foundry, and applied developer enablement.",
+    ],
+    highlights: [
+      "Microsoft MVP",
+      "Lead Mentor, Build Your Own Agentic AI",
+    ],
+    tilt: 0,
+    tapeOffset: "62%",
+    tapeTilt: 4,
+  },
 ];
 
 export const speakers: Speaker[] = [

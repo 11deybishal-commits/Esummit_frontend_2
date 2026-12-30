@@ -145,10 +145,12 @@ export const leadershipPairs: LeadershipPair[] = [
       roleLabel: "Lead",
       rank: "Lead",
       subtitle: "E-Cell Core Council",
+      image: "/images/team/ecell/chirag-agrawal.webp",
       initials: "CA",
       tag: "PAIR 03",
       tier: "pairs",
       pairNumber: 3,
+      objectPosition: "center 18%",
     },
     coLead: {
       id: "tanmay-bansal",

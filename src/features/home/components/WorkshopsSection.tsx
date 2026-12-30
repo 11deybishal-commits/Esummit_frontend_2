@@ -146,24 +146,47 @@ export function WorkshopsSection({ shutterState = "open" }: WorkshopsSectionProp
                 </p>
               </div>
 
-              {activeWorkshop.speakerName && activeWorkshop.speakerImage && (
-                <div className={styles.hostBadge}>
-                  <div className={styles.hostAvatarWrap}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={activeWorkshop.speakerImage}
-                      alt={activeWorkshop.speakerName}
-                      className={styles.hostAvatar}
-                    />
-                  </div>
-                  <div className={styles.hostInfo}>
-                    <span className={styles.hostLabel}>HOSTED BY</span>
-                    <strong className={styles.hostName}>{activeWorkshop.speakerName}</strong>
-                    {activeWorkshop.speakerRole && (
-                      <span className={styles.hostRole}>{activeWorkshop.speakerRole}</span>
-                    )}
-                  </div>
+              {activeWorkshop.hosts && activeWorkshop.hosts.length > 0 ? (
+                <div className={styles.hostDuoRow}>
+                  {activeWorkshop.hosts.map((host) => (
+                    <div key={host.name} className={styles.hostBadgeCompact}>
+                      <div className={styles.hostAvatarWrapCompact}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={host.image}
+                          alt={host.name}
+                          className={styles.hostAvatar}
+                        />
+                      </div>
+                      <div className={styles.hostInfo}>
+                        <span className={styles.hostLabel}>HOSTED BY</span>
+                        <strong className={styles.hostName}>{host.name}</strong>
+                        <span className={styles.hostRole}>{host.role}</span>
+                      </div>
+                    </div>
+                  ))}
                 </div>
+              ) : (
+                activeWorkshop.speakerName &&
+                activeWorkshop.speakerImage && (
+                  <div className={styles.hostBadge}>
+                    <div className={styles.hostAvatarWrap}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={activeWorkshop.speakerImage}
+                        alt={activeWorkshop.speakerName}
+                        className={styles.hostAvatar}
+                      />
+                    </div>
+                    <div className={styles.hostInfo}>
+                      <span className={styles.hostLabel}>HOSTED BY</span>
+                      <strong className={styles.hostName}>{activeWorkshop.speakerName}</strong>
+                      {activeWorkshop.speakerRole && (
+                        <span className={styles.hostRole}>{activeWorkshop.speakerRole}</span>
+                      )}
+                    </div>
+                  </div>
+                )
               )}
             </div>
 

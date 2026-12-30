@@ -9,6 +9,7 @@ interface SpeakerWheelCardProps {
   speaker: Speaker;
   compact?: boolean;
   hideCaption?: boolean;
+  silhouette?: boolean;
 }
 
 function buildGearTeethPath(
@@ -187,12 +188,18 @@ export function SpeakerWheelCard({
   speaker,
   compact = false,
   hideCaption = true,
+  silhouette = false,
 }: SpeakerWheelCardProps) {
   const src = speaker.cutoutImage ?? speaker.image;
+  const allowSideOverflow = speaker.slug === "ankit-jha";
 
   return (
     <div className={compact ? styles.cardWrap : styles.cardWrapClassic}>
-      <div className={`${styles.card} ${compact ? styles.cardCompact : styles.cardClassic}`}>
+      <div
+        className={`${styles.card} ${compact ? styles.cardCompact : styles.cardClassic}`}
+        data-popout={allowSideOverflow ? "true" : undefined}
+        data-silhouette={silhouette ? "true" : undefined}
+      >
         {compact ? (
           <>
             {/* Clipped card slab with studio lighting & figure-8 chainring background */}

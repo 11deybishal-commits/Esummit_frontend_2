@@ -1,3 +1,9 @@
+export interface WorkshopHost {
+  name: string;
+  role: string;
+  image: string;
+}
+
 export interface Workshop {
   slug: string;
   title: string;
@@ -14,6 +20,7 @@ export interface Workshop {
   speakerName?: string;
   speakerRole?: string;
   speakerImage?: string;
+  hosts?: WorkshopHost[];
   prizePool?: string;
   registrationFee?: string;
   summary: string;
@@ -158,6 +165,18 @@ export const workshops: Workshop[] = [
     format: "Hands-on AI content pipeline & monetisation workshop",
     theme: "AI Content Creation & Monetisation",
     speaker: "Ankit Jha and Nandini Sharma",
+    hosts: [
+      {
+        name: "Ankit Jha",
+        role: "Founder, DesiAISchool",
+        image: "/images/workshops/ankit-jha.webp",
+      },
+      {
+        name: "Nandini Sharma",
+        role: "Educator & Entrepreneur",
+        image: "/images/workshops/nandini-sharma.webp",
+      },
+    ],
     registrationFee: "₹300 per participant",
     summary: "Set up an end-to-end AI content pipeline with Ankit Jha and Nandini Sharma, see real page use cases, and learn how to monetise content.",
     introduction: [

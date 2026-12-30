@@ -532,9 +532,9 @@ export const eventLayouts: Record<string, EventCanvasLayout> = {
   },
   workshops: {
     label: "WORKSHOPS",
-    rotation: -4.132696615384939,
-    x: 866,
-    y: 65,
+    rotation: 47.73241131794387,
+    x: 1410,
+    y: 170,
     labelX: 82,
     labelY: 144,
     labelWidth: 466,

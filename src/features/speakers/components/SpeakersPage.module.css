@@ -1365,6 +1365,64 @@
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 720ms ease;
+}
+
+.featuredSideHidden {
+  opacity: 0;
+  transform: translateY(14px);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.featuredSideRevealed {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.revealCardBtn {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: inherit;
+}
+
+.revealPrompt {
+  display: block;
+  margin-top: 10px;
+  text-align: center;
+  font-family: var(--font-cuprum), sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #ff6b35;
+  opacity: 0.85;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.revealCardBtn:hover .revealPrompt {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.belowStageReveal {
+  animation: belowRevealFadeIn 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes belowRevealFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .featuredSideLeft {
@@ -1461,13 +1519,29 @@
 .featuredCardsPair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1rem, 2vw, 1.75rem);
+  gap: clamp(1.75rem, 3.2vw, 2.75rem);
+}
+
+.featuredRowFour {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 232px));
+  justify-content: center;
+  gap: clamp(1.75rem, 2.8vw, 2.6rem);
+  width: 100%;
+  margin: 0 auto clamp(4rem, 7vw, 5.5rem);
 }
 
 .featuredCardLink {
+  position: relative;
+  z-index: 1;
   display: block;
   text-decoration: none;
   color: inherit;
+}
+
+.featuredCardLink:hover,
+.featuredCardLink:focus-visible {
+  z-index: 15;
 }
 
 .featuredCardLink:focus-visible {
@@ -1511,6 +1585,10 @@
     text-align: center;
     align-items: center;
   }
+
+  .featuredRowFour {
+    grid-template-columns: repeat(2, minmax(0, 240px));
+  }
 }
 
 @media (max-width: 600px) {
@@ -1519,6 +1597,10 @@
     max-width: 320px;
     margin: 0 auto;
     width: 100%;
+  }
+
+  .featuredRowFour {
+    grid-template-columns: minmax(0, 270px);
   }
 }
 
