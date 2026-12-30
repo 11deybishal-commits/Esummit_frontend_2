@@ -37,5 +37,6 @@ export interface SummitEvent {
   color: string;
   status: "draft" | "published";
   startDate?: string;
+  timing?: string;
   venue?: string;
 }

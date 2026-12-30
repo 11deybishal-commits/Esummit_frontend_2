@@ -9,7 +9,7 @@ import { markHomeEntered } from "@/features/home/state/shutter";
 import { ESummitLogo } from "@/features/home/components/ESummitLogo";
 import styles from "./Navbar.module.css";
 
-const navLinks = ["/", "/events", "/speakers", "/developers", "/team"].map(
+const navLinks = ["/", "/events", "/speakers", "/about", "/team"].map(
   (href) => publicNavigation.find((item) => item.href === href)!,
 );
 

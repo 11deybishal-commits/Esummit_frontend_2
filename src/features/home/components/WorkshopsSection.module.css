@@ -95,7 +95,7 @@
   font-family: var(--font-cuprum), sans-serif;
   font-size: 0.8rem;
   letter-spacing: 0.16em;
-  color: #f4b43a;
+  color: #ff6b35;
 }
 
 .peekTitle {
@@ -238,7 +238,7 @@
   border-radius: 10px;
   overflow: hidden;
   flex-shrink: 0;
-  border: 2px solid rgba(244, 180, 58, 0.75);
+  border: 2px solid rgba(241, 69, 0, 0.8);
   background: #141518;
 }
 
@@ -263,7 +263,7 @@
   font-family: var(--font-cuprum), sans-serif;
   font-size: 0.66rem;
   letter-spacing: 0.14em;
-  color: #f4b43a;
+  color: #ff6b35;
 }
 
 .hostName {
@@ -284,7 +284,7 @@
 .sessionTag {
   display: inline-block;
   margin-bottom: 0.25rem;
-  color: #f4b43a;
+  color: #ff6b35;
   font-family: var(--font-cuprum), sans-serif;
   font-size: 0.8rem;
   letter-spacing: 0.14em;
@@ -381,7 +381,7 @@
 }
 
 .boxNumber {
-  color: #f4b43a;
+  color: #ff6b35;
   font-family: var(--font-cuprum), sans-serif;
   font-size: 0.74rem;
   letter-spacing: 0.14em;

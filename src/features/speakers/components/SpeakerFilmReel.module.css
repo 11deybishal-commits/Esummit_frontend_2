@@ -44,7 +44,7 @@
 }
 
 .reelItem:focus-visible {
-  outline: 3px solid #f4b43a;
+  outline: 3px solid #f14500;
   outline-offset: 4px;
 }
 

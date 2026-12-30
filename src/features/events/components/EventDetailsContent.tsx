@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type CSSProperties } from "react";
 import type { SummitEvent } from "@/features/events/types/event";
 import styles from "./EventDetails.module.css";
 
@@ -12,246 +11,191 @@ export function EventDetailsContent({
   event: SummitEvent;
   bayLabel: string;
 }) {
-  const [showDetails, setShowDetails] = useState(false);
-
   const registerHref = event.unstopUrl ?? event.registrationUrl;
   const isExternalRegistration = Boolean(registerHref && /^https?:\/\//i.test(registerHref));
 
-  const prizePool = event.prizePool ?? {
-    total: "TBA",
-  };
+  const prizePool = event.prizePool ?? { total: "TBA" };
   const rules = event.rules ?? [];
   const organizers = event.organizers ?? [];
   const deadline = event.deadline ?? "To be announced";
-  const venue = event.venue ?? "To be announced";
+  const venue = event.venue ?? "IIIT Nagpur";
+  const timing = event.timing ?? event.startDate ?? "Schedule to be announced";
+  const details = event.details ?? [];
+  const registrationFee = event.highlights?.find((h) => h.label.toLowerCase().includes("fee"))?.value;
 
-  const titleWords = event.title.trim().split(/\s+/);
-  const subtitleDelay = 580 + titleWords.length * 110;
-  const ctaDelay = 760 + titleWords.length * 110;
+  const breakdownLines = [
+    prizePool.first && `1st: ${prizePool.first}`,
+    prizePool.second && `2nd: ${prizePool.second}`,
+    prizePool.third && `3rd: ${prizePool.third}`,
+  ].filter((line): line is string => Boolean(line));
 
-  if (!showDetails) {
-    return (
-      <div className={styles.introStage}>
-        <div className={styles.introTopMeta}>
-          <span className={styles.bayStamp}>{bayLabel} • IIIT NAGPUR</span>
-        </div>
+  return (
+    <div className={styles.eventDashboard}>
+      {/* Top Row: Overview + 4 Highlights + Flow (Left) | Quick Facts + Registration + Organizers (Right) */}
+      <div className={styles.dashGrid}>
+        <div className={styles.dashMain}>
+          <header className={styles.dashHeader}>
+            <div className={styles.dashBadges}>
+              <span className={styles.bayStamp}>{bayLabel} • E-SUMMIT ’27</span>
+              {event.subtitle && <span className={styles.dashTag}>{event.subtitle}</span>}
+            </div>
 
-        <div className={styles.introCenter}>
-          <p className={styles.presentsLine}>
-            <span
-              className={styles.wordReveal}
-              style={{ "--delay": "80ms" } as CSSProperties}
-            >
-              E-SUMMIT ’27
-            </span>
-            <span
-              className={`${styles.wordReveal} ${styles.presentsWord}`}
-              style={{ "--delay": "240ms" } as CSSProperties}
-            >
-              PRESENTS
-            </span>
-          </p>
+            <h1 id="event-title" className={styles.dashTitle}>
+              {event.title}
+            </h1>
 
-          <h1 id="event-title" className={styles.introTitle}>
-            {titleWords.map((word, index) => (
-              <span key={`${word}-${index}`} className={styles.titleWordClip}>
-                <span
-                  className={styles.titleWord}
-                  style={{ "--delay": `${400 + index * 110}ms` } as CSSProperties}
-                >
-                  {word}
-                </span>
-              </span>
-            ))}
-          </h1>
+            <p className={styles.dashLead}>{event.description}</p>
+          </header>
 
-          {event.subtitle && (
-            <p
-              className={styles.introSubtitle}
-              style={{ "--delay": `${subtitleDelay}ms` } as CSSProperties}
-            >
-              {event.subtitle}
-            </p>
+          {event.timeline.length > 0 && (
+            <section className={styles.glassCard} aria-labelledby="event-timeline">
+              <div className={styles.cardHeader}>
+                <h2 id="event-timeline">Event Flow</h2>
+                <span className={styles.cardCount}>{event.timeline.length} STAGES</span>
+              </div>
+              <ol className={styles.flowGrid}>
+                {event.timeline.map((item, idx) => (
+                  <li key={item.title} className={styles.flowStep}>
+                    <span className={styles.flowBadge}>
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <div className={styles.flowBody}>
+                      <h3>{item.title}</h3>
+                      <p>{item.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
           )}
         </div>
 
-        <div
-          className={styles.introBottom}
-          style={{ "--delay": `${ctaDelay}ms` } as CSSProperties}
-        >
-          <button
-            type="button"
-            className={styles.moreInfoHeroBtn}
-            onClick={() => setShowDetails(true)}
-          >
-            <span>More info</span>
-            <span aria-hidden="true">→</span>
-          </button>
-        </div>
-      </div>
-    );
-  }
+        <aside className={styles.dashSidebar} aria-label="Event quick facts and registration">
+          <div className={styles.sidebarCard}>
+            <div className={styles.ctaGroup}>
+              {registerHref ? (
+                <a
+                  href={registerHref}
+                  className={styles.dashRegisterBtn}
+                  target={isExternalRegistration ? "_blank" : undefined}
+                  rel={isExternalRegistration ? "noopener noreferrer" : undefined}
+                >
+                  <span>Register on Unstop</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <Link href="/register" className={styles.dashRegisterBtn}>
+                  <span>Register Now</span>
+                  <span aria-hidden="true">↗</span>
+                </Link>
+              )}
+              <Link href="/events" className={styles.dashSecondaryBtn}>
+                <span>← All Events</span>
+              </Link>
+            </div>
 
-  return (
-    <div className={styles.contentStack}>
-      <header className={styles.containerHeader}>
-        <div className={styles.headerMeta}>
-          <span className={styles.bayStamp}>{bayLabel} • E-SUMMIT ’27</span>
-          {event.subtitle && <span className={styles.subtitlePill}>{event.subtitle}</span>}
-        </div>
-        <h1 id="event-title" className={styles.eventTitle}>
-          {event.title}
-        </h1>
-      </header>
-
-      {/* Warm cream/parchment shipping manifest plate matching the yard theme */}
-      <div className={styles.manifestPlate}>
-        <div className={styles.manifestTopBar}>
-          <span className={styles.manifestLabel}>Event briefing</span>
-
-          <div className={styles.manifestQuickMeta}>
-            <span>
-              <strong>Prize:</strong> {prizePool.total}
-            </span>
-            <span>
-              <strong>Deadline:</strong> {deadline}
-            </span>
-          </div>
-        </div>
-
-        <div className={styles.manifestBody}>
-            <section className={styles.overviewPane} aria-label="Overview">
-              <p className={styles.descriptionText}>{event.description}</p>
-
-              <div className={styles.specsRow}>
-                {event.teamSize && <div className={styles.specCell}>
-                  <span className={styles.specLabel}>Team size</span>
-                  <strong className={styles.specValue}>{event.teamSize}</strong>
-                </div>}
-                <div className={styles.specCell}>
-                  <span className={styles.specLabel}>Total Prize Pool</span>
-                  <strong className={styles.specValue}>{prizePool.total}</strong>
-                </div>
-                {(prizePool.first || prizePool.second || prizePool.third) && <div className={styles.specCell}>
-                  <span className={styles.specLabel}>Prize distribution</span>
-                  <strong className={styles.specValue}>
-                    {[
-                      prizePool.first && `1st: ${prizePool.first}`,
-                      prizePool.second && `2nd: ${prizePool.second}`,
-                      prizePool.third && `3rd: ${prizePool.third}`,
-                    ].filter(Boolean).join(" • ")}
-                  </strong>
-                </div>}
-                {prizePool.note && <div className={styles.specCell}>
-                  <span className={styles.specLabel}>Prize distribution</span>
-                  <strong className={styles.specValue}>{prizePool.note}</strong>
-                </div>}
-                <div className={styles.specCell}>
-                  <span className={styles.specLabel}>Venue</span>
-                  <strong className={styles.specValue}>{venue}</strong>
-                </div>
-                {event.highlights?.map((item) => <div className={styles.specCell} key={item.label}>
-                  <span className={styles.specLabel}>{item.label}</span>
-                  <strong className={styles.specValue}>{item.value}</strong>
-                </div>)}
+            <dl className={styles.sidebarSpecs}>
+              <div className={styles.specRow}>
+                <dt>Prize Pool</dt>
+                <dd className={styles.prizeHighlight}>{prizePool.total}</dd>
               </div>
-            </section>
-
-          {event.details?.map((section) => <section className={styles.detailSection} key={section.title}>
-            <h2>{section.title}</h2>
-            <ul className={styles.detailList}>{section.points.map((point) => <li key={point}>{point}</li>)}</ul>
-          </section>)}
-
-          <section className={styles.detailSection} aria-labelledby="event-timeline">
-            <h2 id="event-timeline">Event flow</h2>
-            <div className={styles.paneScroll}>
-              {event.timeline.length > 0 ? (
-                <ol className={styles.timelineList}>
-                  {event.timeline.map((item, idx) => (
-                    <li key={item.title} className={styles.timelineItem}>
-                      <span className={styles.stageNum}>
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      <div>
-                        <h3>{item.title}</h3>
-                        <p>{item.description}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              ) : (
-                <p className={styles.emptyNote}>Timeline details will be announced soon.</p>
+              {registrationFee && (
+                <div className={styles.specRow}>
+                  <dt>Registration Fee</dt>
+                  <dd>{registrationFee}</dd>
+                </div>
               )}
-            </div>
-          </section>
-
-          <section className={styles.detailSection} aria-labelledby="event-rules">
-            <h2 id="event-rules">Rules & eligibility</h2>
-            <div className={styles.paneScroll}>
-              {rules.length > 0 ? (
-                <ol className={styles.rulesList}>
-                  {rules.map((rule) => (
-                    <li key={rule}>{rule}</li>
-                  ))}
-                </ol>
-              ) : (
-                <p className={styles.emptyNote}>Rules will be published soon.</p>
+              {breakdownLines.length > 0 && (
+                <div className={styles.specRow}>
+                  <dt>Breakdown</dt>
+                  <dd className={styles.breakdownStack}>
+                    {breakdownLines.map((line) => (
+                      <span key={line}>{line}</span>
+                    ))}
+                  </dd>
+                </div>
               )}
-            </div>
-          </section>
+              {prizePool.note && (
+                <div className={styles.specRow}>
+                  <dt>Distribution</dt>
+                  <dd>{prizePool.note}</dd>
+                </div>
+              )}
+              <div className={styles.specRow}>
+                <dt>Venue</dt>
+                <dd>{venue}</dd>
+              </div>
+              <div className={styles.specRow}>
+                <dt>Timing</dt>
+                <dd>{timing}</dd>
+              </div>
+              {event.teamSize && (
+                <div className={styles.specRow}>
+                  <dt>Team Size</dt>
+                  <dd>{event.teamSize}</dd>
+                </div>
+              )}
+              <div className={styles.specRow}>
+                <dt>Deadline</dt>
+                <dd>{deadline}</dd>
+              </div>
+            </dl>
 
-          <section className={styles.detailSection} aria-labelledby="event-contacts">
-            <h2 id="event-contacts">Contacts</h2>
-            <div className={styles.contactsGrid}>
+            <div className={styles.sidebarContacts}>
+              <h3 className={styles.contactsHeading}>Contacts</h3>
               {organizers.length > 0 ? (
-                organizers.map((organizer) => (
-                  <div
-                    key={`${organizer.name}-${organizer.role}`}
-                    className={styles.contactCard}
-                  >
-                    <span className={styles.contactRole}>{organizer.role}</span>
-                    <h3>{organizer.name}</h3>
-                    <p>{organizer.contact}</p>
-                  </div>
-                ))
+                <div className={styles.organizersStack}>
+                  {organizers.map((organizer) => (
+                    <div
+                      key={`${organizer.name}-${organizer.role}`}
+                      className={styles.organizerItem}
+                    >
+                      <span className={styles.organizerRole}>{organizer.role}</span>
+                      <strong>{organizer.name}</strong>
+                      <p>{organizer.contact}</p>
+                    </div>
+                  ))}
+                </div>
               ) : (
-                <p className={styles.emptyNote}>Organizer details coming soon.</p>
+                <p className={styles.organizerEmpty}>Organizer contacts will be announced soon.</p>
               )}
             </div>
-          </section>
+          </div>
+        </aside>
+      </div>
+
+      {/* Bottom Full-Width Row: Format & Rules of Playing (zero wasted empty columns) */}
+      {(details.length > 0 || rules.length > 0) && (
+        <div className={styles.bottomFullGrid}>
+          {details.map((section) => (
+            <article key={section.title} className={styles.glassCard}>
+              <h2 className={styles.subCardTitle}>{section.title}</h2>
+              <ul className={styles.compactList}>
+                {section.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+
+          {rules.length > 0 && (
+            <section
+              className={`${styles.glassCard} ${details.length % 2 === 0 ? styles.fullSpanCard : ""}`}
+              aria-labelledby="event-rules"
+            >
+              <div className={styles.cardHeader}>
+                <h2 id="event-rules">Rules of Playing &amp; Eligibility</h2>
+                <span className={styles.cardCount}>{rules.length} RULES</span>
+              </div>
+              <ul className={styles.rulesGrid}>
+                {rules.map((rule) => (
+                  <li key={rule}>{rule}</li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
-      </div>
-
-      {/* Black action pills matching the container screenshot */}
-      <div className={styles.actionsRow}>
-        {registerHref ? (
-          <a
-            href={registerHref}
-            className={styles.actionBtnPrimary}
-            target={isExternalRegistration ? "_blank" : undefined}
-            rel={isExternalRegistration ? "noopener noreferrer" : undefined}
-          >
-            <span>Register on Unstop</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        ) : (
-          <Link href="/register" className={styles.actionBtnPrimary}>
-            <span>Register on Unstop • Soon</span>
-            <span aria-hidden="true">↗</span>
-          </Link>
-        )}
-
-        <button
-          type="button"
-          className={styles.actionBtnSecondary}
-          onClick={() => {
-            setShowDetails(false);
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-        >
-          <span>← Summary</span>
-        </button>
-      </div>
+      )}
     </div>
   );
 }

@@ -648,7 +648,7 @@
 
 .simpleCard:hover .simpleCardShadow {
   transform: translate(11px, 12px);
-  border-color: #f4b43a;
+  border-color: #ff6b35;
 }
 
 .simpleCardTape {
@@ -1422,7 +1422,7 @@
 }
 
 .featuredSpeakerLink:hover {
-  color: #f4b43a;
+  color: #ff6b35;
   border-bottom-color: #f4b43a;
 }
 
@@ -1471,7 +1471,7 @@
 }
 
 .featuredCardLink:focus-visible {
-  outline: 3px solid #f4b43a;
+  outline: 3px solid #f14500;
   outline-offset: 6px;
 }
 

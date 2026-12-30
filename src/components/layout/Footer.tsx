@@ -9,7 +9,7 @@ const links = [
   { label: "Speakers", href: "/speakers" },
   { label: "Sponsors", href: "/#industry-partners" },
   { label: "Team", href: "/team" },
-  { label: "Our Developers", href: "/developers" },
+  { label: "Developers", href: "/developers" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -30,8 +30,15 @@ export function Footer() {
             <div className={styles.links}>{links.map(({ href, label }) => <Link href={href} key={href}>{label}</Link>)}</div>
           </nav>
           <div className={styles.visit}>
-            <h2>MEET US AT</h2>
-            <p>IIIT Nagpur<br />Nagpur, Maharashtra</p>
+            <h2>ADDRESS &amp; CONTACT</h2>
+            <p className={styles.addressHeading}>Indian Institute of Information Technology, Nagpur</p>
+            <p className={styles.addressText}>
+              Survey No. 140, 141/1 Behind Br. Sheshrao Wankhade Shetkari Sahkari Soot Girni,
+              Waranga, PO: Dongargaon (Butibori), District: Nagpur - 441108, Maharashtra, India.
+            </p>
+            <a href="mailto:esummit@iiitn.ac.in" className={styles.emailLink}>
+              esummit@iiitn.ac.in
+            </a>
             <Link href="/register" className={styles.register}>REGISTER <span aria-hidden="true">↗</span></Link>
           </div>
         </div>

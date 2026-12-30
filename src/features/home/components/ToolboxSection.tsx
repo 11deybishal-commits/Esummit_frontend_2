@@ -76,13 +76,12 @@ export function ToolboxSection({
     },
     {
       id: "about",
-      title: "SPONSORS",
-      description: "Explore our industry partners & summit sponsors.",
-      href: "#industry-partners",
-      ctaLabel: "SPONSORS",
+      title: "ABOUT",
+      description: "Discover the story, pillars, and numbers behind E-Summit ’27.",
+      href: "/about",
+      ctaLabel: "ABOUT",
       side: "right",
       clockPosition: "bottom",
-      scrollTargetId: "industry-partners",
       faceAsset: "/images/homepage/toolbox/face-about.svg",
       faceClassName: styles.faceAbout,
     },
@@ -287,7 +286,7 @@ export function ToolboxSection({
 
                 <div className={`${styles.faceLettering} ${item.faceClassName}`} aria-hidden="true">
                   <span className={styles.clockLabel}>
-                    {item.clockPosition === "right" ? "SPEAKER SESSIONS" : item.clockPosition === "bottom" ? "SPONSORS" : item.title}
+                    {item.clockPosition === "right" ? "SPEAKER SESSIONS" : item.title}
                   </span>
                 </div>
 
